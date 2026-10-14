@@ -1,6 +1,6 @@
 import { formatDate } from "@/components/farms/utils";
 import { AppNumberInput } from "@/components/shared/AppNumberInput";
-import { AppRadioGroup } from "@/components/shared/AppRadioGroup";
+import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppSelect } from "@/components/shared/AppSelect";
 import { AppTextInput } from "@/components/shared/AppTextInput";
 import { useCameraPhotos } from "@/components/shared/hooks";
@@ -83,10 +83,9 @@ export const MaterialForm = ({
         name="material"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <View className="gap-6">
-            <AppRadioGroup
+            <AppChipGroup
               label="Material"
               options={materialOptions}
-              columns={2}
               value={value}
               onChange={onChange}
               errorMessage={error?.message}
@@ -119,11 +118,10 @@ export const MaterialForm = ({
         control={control}
         name="materialState"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
-          <AppRadioGroup
+          <AppChipGroup
             label="Fresh or dry?"
             description="Fresh material is mostly water."
             options={materialStateOptions}
-            columns={2}
             value={value}
             onChange={onChange}
             errorMessage={error?.message}
@@ -136,10 +134,9 @@ export const MaterialForm = ({
         name="source"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <View className="gap-6">
-            <AppRadioGroup
+            <AppChipGroup
               label="Where did it come from?"
               options={materialSourceOptions}
-              columns={2}
               value={value}
               onChange={onChange}
               errorMessage={error?.message}
@@ -215,9 +212,8 @@ export const MaterialForm = ({
         control={control}
         name="coverage"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
-          <AppRadioGroup
+          <AppChipGroup
             label="How much of the area is covered?"
-            columns={2}
             options={coverageOptions}
             value={value}
             onChange={onChange}

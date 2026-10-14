@@ -53,6 +53,11 @@ export type AmountUnit = "kg" | "tonnes" | "other";
 
 export type CoverageLevel = "all" | "about_half" | "small_part";
 
+export type BaselineEvent =
+  "tilled" | "fertilizer_used" | "burned" | "compost_manure_used";
+
+export type TillageTool = "hand_hoe" | "animal_plow" | "tractor";
+
 export const CROPS = {
   hemp: "Hemp",
   maize: "Maize",

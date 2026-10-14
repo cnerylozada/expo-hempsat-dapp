@@ -1,9 +1,11 @@
 import type {
   AmountUnit,
+  BaselineEvent,
   CoverageLevel,
   MaterialSource,
   MaterialState,
   MulchMaterial,
+  TillageTool,
 } from "@/server/models";
 
 export const MULCH_MATERIALS: Record<MulchMaterial, string> = {
@@ -35,7 +37,28 @@ export const COVERAGE_LEVELS: Record<CoverageLevel, string> = {
   small_part: "A small part",
 };
 
-export const MAX_MULCH_PHOTOS = 10;
+export const BASELINE_EVENTS: Record<BaselineEvent, string> = {
+  tilled: "Plowed or hoed",
+  fertilizer_used: "Chemical fertilizer",
+  burned: "Burned something",
+  compost_manure_used: "Compost or manure",
+};
+
+// A form-only key: the chips need strings. The backend count is a number.
+export const TILLAGE_TIMES = {
+  "1": "1",
+  "2": "2",
+  "3": "3 or more",
+} as const;
+export type TillageTimes = keyof typeof TILLAGE_TIMES;
+
+export const TILLAGE_TOOLS: Record<TillageTool, string> = {
+  hand_hoe: "Hand hoe",
+  animal_plow: "Animal plow",
+  tractor: "Tractor",
+};
+
+export const MAX_MULCH_PHOTOS = 4;
 
 export const materialOptions = (
   Object.keys(MULCH_MATERIALS) as MulchMaterial[]
@@ -56,3 +79,11 @@ export const amountUnitOptions = (
 export const coverageOptions = (
   Object.keys(COVERAGE_LEVELS) as CoverageLevel[]
 ).map((value) => ({ value, label: COVERAGE_LEVELS[value] }));
+
+export const tillageTimesOptions = (
+  Object.keys(TILLAGE_TIMES) as TillageTimes[]
+).map((value) => ({ value, label: TILLAGE_TIMES[value] }));
+
+export const tillageToolOptions = (
+  Object.keys(TILLAGE_TOOLS) as TillageTool[]
+).map((value) => ({ value, label: TILLAGE_TOOLS[value] }));

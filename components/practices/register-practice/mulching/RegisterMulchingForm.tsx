@@ -33,7 +33,7 @@ const STEP_FIELDS: (keyof RegisterPracticeInput)[][] = [
     "coverage",
     "photoList",
   ],
-  ["baseline"],
+  ["tillageTimes", "tillageTool", "tillageArea"],
   [],
 ];
 
@@ -42,7 +42,7 @@ export const RegisterMulchingForm = () => {
   const [step, setStep] = useState(0);
   const isLast = step === STEPS.length - 1;
 
-  const { control, getValues, trigger, handleSubmit } =
+  const { control, getValues, setValue, trigger, handleSubmit } =
     useForm<RegisterPracticeInput>({
       resolver: zodResolver(registerPracticeSchema),
       mode: "all",
@@ -53,7 +53,6 @@ export const RegisterMulchingForm = () => {
         sourceDescription: "",
         unit: "kg",
         photoList: [],
-        baseline: "",
       },
     });
 
@@ -74,7 +73,13 @@ export const RegisterMulchingForm = () => {
 
         {step === 0 && <CropForm control={control} />}
         {step === 1 && <MaterialForm control={control} getValues={getValues} />}
-        {step === 2 && <BaselineForm control={control} />}
+        {step === 2 && (
+          <BaselineForm
+            control={control}
+            getValues={getValues}
+            setValue={setValue}
+          />
+        )}
         {isLast && <ReviewAndSignStep values={getValues()} />}
 
         <View className="gap-3" style={{ paddingBottom: bottom }}>

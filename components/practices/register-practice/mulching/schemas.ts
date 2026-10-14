@@ -7,6 +7,7 @@ import {
   type MaterialSource,
   type MaterialState,
   type MulchMaterial,
+  type TillageTool,
 } from "@/server/models";
 import { z } from "zod";
 import {
@@ -16,6 +17,9 @@ import {
   MATERIAL_STATES,
   MAX_MULCH_PHOTOS,
   MULCH_MATERIALS,
+  TILLAGE_TIMES,
+  type TillageTimes,
+  TILLAGE_TOOLS,
 } from "./models";
 
 export const registerPracticeSchema = z
@@ -53,10 +57,16 @@ export const registerPracticeSchema = z
       .array(areaPhotoSchema)
       .min(1, "At least 1 photo is required")
       .max(MAX_MULCH_PHOTOS, `At most ${MAX_MULCH_PHOTOS} photos allowed`),
-    // The field below is a placeholder until its step is designed.
-    baseline: z
-      .string({ message: "Baseline is required" })
-      .min(3, "Baseline must be at least 3 characters"),
+    // Asked only when "Plowed or hoed" is open; the checkbox itself is not data.
+    tillageTimes: z
+      .enum(Object.keys(TILLAGE_TIMES) as [TillageTimes, ...TillageTimes[]])
+      .optional(),
+    tillageTool: z
+      .enum(Object.keys(TILLAGE_TOOLS) as [TillageTool, ...TillageTool[]])
+      .optional(),
+    tillageArea: z
+      .enum(Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]])
+      .optional(),
   })
   // Only "other" has to say what the material was.
   .refine((data) => data.material !== "other" || !!data.materialOther.trim(), {
@@ -71,6 +81,19 @@ export const registerPracticeSchema = z
       message: "Say where it came from",
     },
   )
+  // Once tillage is filled in, all three answers are needed.
+  .superRefine((data, ctx) => {
+    const answers = [
+      ["tillageTimes", "How many times is required"],
+      ["tillageTool", "What you used is required"],
+      ["tillageArea", "How much of the area is required"],
+    ] as const;
+    if (!answers.some(([field]) => data[field])) return;
+    for (const [field, message] of answers) {
+      if (!data[field])
+        ctx.addIssue({ code: "custom", path: [field], message });
+    }
+  })
   // A text that no longer applies is sent empty, whatever was typed before.
   .transform((data) => ({
     ...data,

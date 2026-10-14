@@ -1,6 +1,6 @@
 import { cropOptions } from "@/components/areas/register-area/models";
 import { formatDate } from "@/components/farms/utils";
-import { AppRadioGroup } from "@/components/shared/AppRadioGroup";
+import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppSelect } from "@/components/shared/AppSelect";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
@@ -48,9 +48,8 @@ export const CropForm = ({
         name="plantedAt"
         render={({ field: { value, onChange } }) => (
           <View className="gap-6">
-            <AppRadioGroup
+            <AppChipGroup
               label="Is it planted yet?"
-              columns={2}
               options={[...PLANTED_OPTIONS]}
               value={value === null ? "no" : "yes"}
               onChange={(answer) =>

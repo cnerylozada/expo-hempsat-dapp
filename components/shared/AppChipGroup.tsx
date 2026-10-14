@@ -1,0 +1,86 @@
+import { Box } from "@/components/ui/box";
+import {
+  FormControl,
+  FormControlError,
+  FormControlErrorText,
+  FormControlLabel,
+  FormControlLabelText,
+} from "@/components/ui/form-control";
+import { Pressable } from "@/components/ui/pressable";
+import { Text } from "@/components/ui/text";
+
+export type AppChipOption<T extends string> = {
+  value: T;
+  label: string;
+};
+
+export type AppChipGroupProps<T extends string> = {
+  label: string;
+  description?: string;
+  options: AppChipOption<T>[];
+  value: T | undefined;
+  onChange: (value: T) => void;
+  errorMessage?: string;
+};
+
+// A lighter AppRadioGroup: one choice, shown as pills that wrap like inline
+// text, so short options need no column setting. Use AppRadioGroup when an
+// option needs a hint.
+export function AppChipGroup<T extends string>({
+  label,
+  description,
+  options,
+  value,
+  onChange,
+  errorMessage,
+}: AppChipGroupProps<T>) {
+  return (
+    <FormControl isInvalid={!!errorMessage}>
+      <FormControlLabel>
+        <FormControlLabelText>{label}</FormControlLabelText>
+      </FormControlLabel>
+
+      {description && (
+        <Text size="sm" className="text-muted-foreground">
+          {description}
+        </Text>
+      )}
+
+      <Box
+        accessibilityRole="radiogroup"
+        className="mt-3 flex-row flex-wrap gap-2"
+      >
+        {options.map((option) => {
+          const isSelected = value === option.value;
+
+          return (
+            <Pressable
+              key={option.value}
+              onPress={() => onChange(option.value)}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: isSelected }}
+              className={`rounded-full border px-4 py-2.5 active:opacity-70 ${
+                isSelected
+                  ? "border-primary bg-primary/10"
+                  : "border-border bg-card"
+              }`}
+            >
+              <Text
+                bold={isSelected}
+                className={isSelected ? "text-primary" : "text-foreground"}
+              >
+                {option.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </Box>
+
+      {errorMessage && (
+        <FormControlError>
+          <FormControlErrorText>{errorMessage}</FormControlErrorText>
+        </FormControlError>
+      )}
+    </FormControl>
+  );
+}

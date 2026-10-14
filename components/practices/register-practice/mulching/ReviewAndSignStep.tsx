@@ -5,10 +5,13 @@ import { CROPS } from "@/server/models";
 import { View } from "react-native";
 import {
   AMOUNT_UNITS,
+  BASELINE_EVENTS,
   COVERAGE_LEVELS,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MULCH_MATERIALS,
+  TILLAGE_TIMES,
+  TILLAGE_TOOLS,
 } from "./models";
 import type { RegisterPracticeInput } from "./schemas";
 
@@ -48,7 +51,12 @@ export const ReviewAndSignStep = ({
       />
       <FieldRow label="Coverage" value={COVERAGE_LEVELS[values.coverage]} />
       <FieldRow label="Photos" value={`${values.photoList.length}`} />
-      <FieldRow label="Baseline" value={values.baseline} />
+      {values.tillageTimes && values.tillageTool && values.tillageArea && (
+        <FieldRow
+          label={BASELINE_EVENTS.tilled}
+          value={`${TILLAGE_TIMES[values.tillageTimes]}x, ${TILLAGE_TOOLS[values.tillageTool].toLowerCase()}, ${COVERAGE_LEVELS[values.tillageArea].toLowerCase()}`}
+        />
+      )}
     </Box>
   </View>
 );
