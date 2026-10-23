@@ -28,12 +28,11 @@ const STEP_FIELDS: (keyof RegisterPracticeInput)[][] = [
     "materialState",
     "source",
     "sourceDescription",
-    "amount",
-    "unit",
+    "mulchInKg",
     "coverage",
     "photoList",
   ],
-  ["tillageTimes", "tillageTool", "tillageArea"],
+  ["tillage"],
   [],
 ];
 
@@ -51,7 +50,6 @@ export const RegisterMulchingForm = () => {
         startedAt: new Date(),
         materialOther: "",
         sourceDescription: "",
-        unit: "kg",
         photoList: [],
       },
     });

@@ -4,8 +4,6 @@ import { Box } from "@/components/ui/box";
 import { CROPS } from "@/server/models";
 import { View } from "react-native";
 import {
-  AMOUNT_UNITS,
-  BASELINE_EVENTS,
   COVERAGE_LEVELS,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
@@ -45,16 +43,13 @@ export const ReviewAndSignStep = ({
             : MATERIAL_SOURCES[values.source]
         }
       />
-      <FieldRow
-        label="Amount"
-        value={`${values.amount} ${AMOUNT_UNITS[values.unit]}`}
-      />
+      <FieldRow label="Amount" value={`${values.mulchInKg} kg`} />
       <FieldRow label="Coverage" value={COVERAGE_LEVELS[values.coverage]} />
       <FieldRow label="Photos" value={`${values.photoList.length}`} />
-      {values.tillageTimes && values.tillageTool && values.tillageArea && (
+      {values.tillage && (
         <FieldRow
-          label={BASELINE_EVENTS.tilled}
-          value={`${TILLAGE_TIMES[values.tillageTimes]}x, ${TILLAGE_TOOLS[values.tillageTool].toLowerCase()}, ${COVERAGE_LEVELS[values.tillageArea].toLowerCase()}`}
+          label="Plowed or hoed"
+          value={`${TILLAGE_TIMES[values.tillage.times]}x, ${TILLAGE_TOOLS[values.tillage.tool].toLowerCase()}, ${COVERAGE_LEVELS[values.tillage.area].toLowerCase()}`}
         />
       )}
     </Box>

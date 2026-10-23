@@ -1,7 +1,6 @@
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
 import {
   CROPS,
-  type AmountUnit,
   type CoverageLevel,
   type Crop,
   type MaterialSource,
@@ -11,7 +10,6 @@ import {
 } from "@/server/models";
 import { z } from "zod";
 import {
-  AMOUNT_UNITS,
   COVERAGE_LEVELS,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
@@ -43,12 +41,9 @@ export const registerPracticeSchema = z
       { message: "Where it came from is required" },
     ),
     sourceDescription: z.string(),
-    amount: z
+    mulchInKg: z
       .number({ message: "Amount is required" })
       .positive("Amount must be greater than 0"),
-    unit: z.enum(Object.keys(AMOUNT_UNITS) as [AmountUnit, ...AmountUnit[]], {
-      message: "Unit is required",
-    }),
     coverage: z.enum(
       Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]],
       { message: "Coverage is required" },
@@ -58,14 +53,21 @@ export const registerPracticeSchema = z
       .min(1, "At least 1 photo is required")
       .max(MAX_MULCH_PHOTOS, `At most ${MAX_MULCH_PHOTOS} photos allowed`),
     // Asked only when "Plowed or hoed" is open; the checkbox itself is not data.
-    tillageTimes: z
-      .enum(Object.keys(TILLAGE_TIMES) as [TillageTimes, ...TillageTimes[]])
-      .optional(),
-    tillageTool: z
-      .enum(Object.keys(TILLAGE_TOOLS) as [TillageTool, ...TillageTool[]])
-      .optional(),
-    tillageArea: z
-      .enum(Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]])
+    tillage: z
+      .object({
+        times: z.enum(
+          Object.keys(TILLAGE_TIMES) as [TillageTimes, ...TillageTimes[]],
+          { message: "How many times is required" },
+        ),
+        tool: z.enum(
+          Object.keys(TILLAGE_TOOLS) as [TillageTool, ...TillageTool[]],
+          { message: "What you used is required" },
+        ),
+        area: z.enum(
+          Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]],
+          { message: "How much of the area is required" },
+        ),
+      })
       .optional(),
   })
   // Only "other" has to say what the material was.
@@ -81,19 +83,6 @@ export const registerPracticeSchema = z
       message: "Say where it came from",
     },
   )
-  // Once tillage is filled in, all three answers are needed.
-  .superRefine((data, ctx) => {
-    const answers = [
-      ["tillageTimes", "How many times is required"],
-      ["tillageTool", "What you used is required"],
-      ["tillageArea", "How much of the area is required"],
-    ] as const;
-    if (!answers.some(([field]) => data[field])) return;
-    for (const [field, message] of answers) {
-      if (!data[field])
-        ctx.addIssue({ code: "custom", path: [field], message });
-    }
-  })
   // A text that no longer applies is sent empty, whatever was typed before.
   .transform((data) => ({
     ...data,

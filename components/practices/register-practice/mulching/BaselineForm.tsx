@@ -1,7 +1,6 @@
 import { AppCheckbox } from "@/components/shared/AppCheckbox";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { Text } from "@/components/ui/text";
-import type { BaselineEvent } from "@/server/models";
 import { useState } from "react";
 import {
   Control,
@@ -11,16 +10,22 @@ import {
 } from "react-hook-form";
 import { View } from "react-native";
 import {
-  BASELINE_EVENTS,
   coverageOptions,
   tillageTimesOptions,
   tillageToolOptions,
 } from "./models";
 import type { RegisterPracticeInput } from "./schemas";
 
-const BASELINE_EVENT_KEYS = Object.keys(BASELINE_EVENTS) as BaselineEvent[];
+// Each checkbox opens a group of fields; only this form uses them.
+const EVENTS = {
+  tillage: "Plowed or hoed",
+  fertilizer: "Chemical fertilizer",
+  burning: "Burned something",
+  compostOrManure: "Compost or manure",
+};
+type EventKey = keyof typeof EVENTS;
+const EVENT_KEYS = Object.keys(EVENTS) as EventKey[];
 
-// The checkboxes only open or close a group of fields; they are not data.
 export const BaselineForm = ({
   control,
   getValues,
@@ -30,19 +35,17 @@ export const BaselineForm = ({
   getValues: UseFormGetValues<RegisterPracticeInput>;
   setValue: UseFormSetValue<RegisterPracticeInput>;
 }) => {
-  const [open, setOpen] = useState<Record<BaselineEvent, boolean>>({
-    tilled: getValues("tillageTimes") !== undefined,
-    fertilizer_used: false,
-    burned: false,
-    compost_manure_used: false,
+  const [open, setOpen] = useState<Record<EventKey, boolean>>({
+    tillage: getValues("tillage") !== undefined,
+    fertilizer: false,
+    burning: false,
+    compostOrManure: false,
   });
 
-  const toggle = (event: BaselineEvent, isOpen: boolean) => {
+  const toggle = (event: EventKey, isOpen: boolean) => {
     setOpen((current) => ({ ...current, [event]: isOpen }));
-    if (event === "tilled" && !isOpen) {
-      setValue("tillageTimes", undefined);
-      setValue("tillageTool", undefined);
-      setValue("tillageArea", undefined);
+    if (event === "tillage" && !isOpen) {
+      setValue("tillage", undefined);
     }
   };
 
@@ -56,25 +59,25 @@ export const BaselineForm = ({
       </View>
 
       <View className="flex-row flex-wrap gap-3">
-        {BASELINE_EVENT_KEYS.map((event) => (
+        {EVENT_KEYS.map((event) => (
           <AppCheckbox
             key={event}
-            label={BASELINE_EVENTS[event]}
+            label={EVENTS[event]}
             value={open[event]}
             onChange={(isOpen) => toggle(event, isOpen)}
           />
         ))}
       </View>
 
-      {open.tilled && (
+      {open.tillage && (
         <View className="gap-4 rounded-xl border border-border bg-card p-4">
           <Text bold className="uppercase text-primary">
-            {BASELINE_EVENTS.tilled}
+            {EVENTS.tillage}
           </Text>
 
           <Controller
             control={control}
-            name="tillageTimes"
+            name="tillage.times"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <AppChipGroup
                 label="How many times?"
@@ -87,7 +90,7 @@ export const BaselineForm = ({
           />
           <Controller
             control={control}
-            name="tillageTool"
+            name="tillage.tool"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <AppChipGroup
                 label="What did you use?"
@@ -100,7 +103,7 @@ export const BaselineForm = ({
           />
           <Controller
             control={control}
-            name="tillageArea"
+            name="tillage.area"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <AppChipGroup
                 label="How much of the area?"

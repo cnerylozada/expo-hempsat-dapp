@@ -1,7 +1,6 @@
 import { formatDate } from "@/components/farms/utils";
 import { AppNumberInput } from "@/components/shared/AppNumberInput";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
-import { AppSelect } from "@/components/shared/AppSelect";
 import { AppTextInput } from "@/components/shared/AppTextInput";
 import { useCameraPhotos } from "@/components/shared/hooks";
 import { PhotoListField } from "@/components/shared/PhotoListField";
@@ -18,7 +17,6 @@ import {
 } from "react-hook-form";
 import { View } from "react-native";
 import {
-  amountUnitOptions,
   coverageOptions,
   materialOptions,
   materialSourceOptions,
@@ -165,48 +163,23 @@ export const MaterialForm = ({
         )}
       />
 
-      <View className="gap-2">
-        <Text bold className="text-foreground">
-          How much?
-        </Text>
-        <View className="flex-row items-start gap-3">
-          <View className="flex-1">
-            <Controller
-              control={control}
-              name="amount"
-              render={({
-                field: { value, onChange, onBlur },
-                fieldState: { error },
-              }) => (
-                <AppNumberInput
-                  placeholder="0"
-                  value={value}
-                  onChange={onChange}
-                  onBlur={onBlur}
-                  errorMessage={error?.message}
-                />
-              )}
-            />
-          </View>
-          <View className="flex-1">
-            <Controller
-              control={control}
-              name="unit"
-              render={({
-                field: { value, onChange },
-                fieldState: { error },
-              }) => (
-                <AppSelect
-                  options={amountUnitOptions}
-                  value={value}
-                  onChange={onChange}
-                  errorMessage={error?.message}
-                />
-              )}
-            />
-          </View>
-        </View>
-      </View>
+      <Controller
+        control={control}
+        name="mulchInKg"
+        render={({
+          field: { value, onChange, onBlur },
+          fieldState: { error },
+        }) => (
+          <AppNumberInput
+            label="How much, in kg?"
+            placeholder="0"
+            value={value}
+            onChange={onChange}
+            onBlur={onBlur}
+            errorMessage={error?.message}
+          />
+        )}
+      />
 
       <Controller
         control={control}
