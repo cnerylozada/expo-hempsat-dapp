@@ -1,4 +1,4 @@
-import { formatDate } from "@/components/farms/utils";
+import { formatDate } from "@/components/shared/utils";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { Box } from "@/components/ui/box";
 import { CROPS } from "@/server/models";

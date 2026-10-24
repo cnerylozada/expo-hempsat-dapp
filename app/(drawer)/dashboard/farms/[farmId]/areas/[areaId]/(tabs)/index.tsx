@@ -1,5 +1,5 @@
 import { useAuthedQuery } from "@/components/authedRequests";
-import { formatDate } from "@/components/farms/utils";
+import { formatDate } from "@/components/shared/utils";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { TILLAGE_PRACTICES } from "@/components/shared/models";

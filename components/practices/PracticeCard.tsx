@@ -1,5 +1,5 @@
 import { PRACTICE_COLORS, TILLAGE_PRACTICES } from "@/components/shared/models";
-import { formatDate } from "@/components/farms/utils";
+import { formatDate } from "@/components/shared/utils";
 import { AppButton } from "@/components/shared/AppButton";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
@@ -19,13 +19,6 @@ export type PracticeCardProps = {
   onPress: () => void;
 };
 
-// "2026-09-15" as a local date. new Date("2026-09-15") is midnight UTC, which
-// shows as the previous day west of Greenwich.
-const parseDay = (day: string) => {
-  const [year, month, date] = day.split("-").map(Number);
-  return new Date(year, month - 1, date);
-};
-
 export const PracticeCard = ({
   practiceSummary,
   onPress,
@@ -36,8 +29,8 @@ export const PracticeCard = ({
   if (!practice) return null;
 
   const crop = CROPS[practiceSummary.crop];
-  const period = `${formatDate(parseDay(started_at))} – ${
-    finished_at ? formatDate(parseDay(finished_at)) : "today"
+  const period = `${formatDate(new Date(started_at))} – ${
+    finished_at ? formatDate(new Date(finished_at)) : "today"
   }`;
   const tillage = TILLAGE_PRACTICES[tillage_practice].label;
   const isActive = finished_at === null;

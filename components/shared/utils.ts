@@ -67,3 +67,10 @@ export const formatArea = (squareMeters: number) =>
   squareMeters >= SQUARE_METERS_PER_HECTARE
     ? `${(squareMeters / SQUARE_METERS_PER_HECTARE).toFixed(2)} ha`
     : `${Math.round(squareMeters).toLocaleString()} m²`;
+
+export const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
