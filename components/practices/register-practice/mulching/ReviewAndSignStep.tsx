@@ -4,6 +4,7 @@ import { Box } from "@/components/ui/box";
 import { CROPS } from "@/server/models";
 import { View } from "react-native";
 import {
+  BASELINE_EVENTS,
   COVERAGE_LEVELS,
   FERTILIZER_TYPES,
   MATERIAL_SOURCES,
@@ -44,9 +45,12 @@ export const ReviewAndSignStep = ({
             : MATERIAL_SOURCES[values.source]
         }
       />
-      <FieldRow label="Amount" value={`${values.mulchInKg} kg`} />
+      <FieldRow label="Amount" value={`${values.mulchAmountInKg} kg`} />
       <FieldRow label="Coverage" value={COVERAGE_LEVELS[values.coverage]} />
       <FieldRow label="Photos" value={`${values.photoList.length}`} />
+      {values.baselineEvents.includes("none") && (
+        <FieldRow label="Since baseline" value={BASELINE_EVENTS.none} />
+      )}
       {values.tillage && (
         <FieldRow
           label="Plowed or hoed"

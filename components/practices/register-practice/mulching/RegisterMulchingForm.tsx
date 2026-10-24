@@ -1,5 +1,4 @@
 import { AppButton } from "@/components/shared/AppButton";
-import { SectionTitle } from "@/components/shared/SectionTitle";
 import { Stepper } from "@/components/shared/Stepper";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -28,11 +27,11 @@ const STEP_FIELDS: (keyof RegisterPracticeInput)[][] = [
     "materialState",
     "source",
     "sourceDescription",
-    "mulchInKg",
+    "mulchAmountInKg",
     "coverage",
     "photoList",
   ],
-  ["tillage", "fertilizer"],
+  ["baselineEvents", "tillage", "fertilizer"],
   [],
 ];
 
@@ -51,6 +50,7 @@ export const RegisterMulchingForm = () => {
         materialOther: "",
         sourceDescription: "",
         photoList: [],
+        baselineEvents: [],
       },
     });
 
@@ -59,7 +59,9 @@ export const RegisterMulchingForm = () => {
   };
 
   const onSubmit = (data: RegisterPracticeInput) => {
-    console.log(data);
+    // The ticked checkboxes only decided which groups were shown.
+    const { baselineEvents: _baselineEvents, ...payload } = data;
+    console.log(payload);
   };
 
   return (
@@ -67,17 +69,9 @@ export const RegisterMulchingForm = () => {
       <Stepper steps={STEPS} currentStep={step} onStepPress={goToStep} />
 
       <ScrollView className="flex-1" contentContainerClassName="gap-6">
-        <SectionTitle title={STEPS[step]} />
-
         {step === 0 && <CropForm control={control} />}
         {step === 1 && <MaterialForm control={control} getValues={getValues} />}
-        {step === 2 && (
-          <BaselineForm
-            control={control}
-            getValues={getValues}
-            setValue={setValue}
-          />
-        )}
+        {step === 2 && <BaselineForm control={control} setValue={setValue} />}
         {isLast && <ReviewAndSignStep values={getValues()} />}
 
         <View className="gap-3" style={{ paddingBottom: bottom }}>

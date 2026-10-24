@@ -1,6 +1,6 @@
 import type {
-  FertilizerType,
   CoverageLevel,
+  FertilizerType,
   MaterialSource,
   MaterialState,
   MulchMaterial,
@@ -29,6 +29,15 @@ export const COVERAGE_LEVELS: Record<CoverageLevel, string> = {
   about_half: "About half",
   small_part: "A small part",
 };
+
+export const BASELINE_EVENTS = {
+  tillage: "Plowed or hoed",
+  fertilizer: "Chemical fertilizer",
+  burning: "Burned something",
+  compostOrManure: "Compost or manure",
+  none: "None of these",
+} as const;
+export type BaselineEvent = keyof typeof BASELINE_EVENTS;
 
 export const TILLAGE_TIMES = {
   1: "1",

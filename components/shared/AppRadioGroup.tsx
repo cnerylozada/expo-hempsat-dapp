@@ -39,7 +39,7 @@ export function AppRadioGroup<T extends string>({
 }: AppRadioGroupProps<T>) {
   return (
     <FormControl isInvalid={!!errorMessage}>
-      <FormControlLabel>
+      <FormControlLabel className="mb-0">
         <FormControlLabelText>{label}</FormControlLabelText>
       </FormControlLabel>
 
@@ -49,7 +49,7 @@ export function AppRadioGroup<T extends string>({
         </Text>
       )}
 
-      <RadioGroup value={value} onChange={onChange} className="mt-3 gap-3">
+      <RadioGroup value={value} onChange={onChange} className="mt-2 gap-3">
         {options.map((option) => {
           const isSelected = value === option.value;
 

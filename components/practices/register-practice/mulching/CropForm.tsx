@@ -1,11 +1,8 @@
 import { cropOptions } from "@/components/areas/register-area/models";
-import { formatDate } from "@/components/farms/utils";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
+import { AppDateInput } from "@/components/shared/AppDateInput";
 import { AppSelect } from "@/components/shared/AppSelect";
-import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import DateTimePicker from "@react-native-community/datetimepicker";
-import { useState } from "react";
 import { Control, Controller } from "react-hook-form";
 import { View } from "react-native";
 import type { RegisterPracticeInput } from "./schemas";
@@ -20,8 +17,6 @@ export const CropForm = ({
 }: {
   control: Control<RegisterPracticeInput>;
 }) => {
-  const [showPicker, setShowPicker] = useState(false);
-
   return (
     <View className="gap-6">
       <Text className="text-muted-foreground">
@@ -63,30 +58,12 @@ export const CropForm = ({
                 check-in.
               </Text>
             ) : (
-              <View className="items-start gap-2">
-                <Text bold className="text-foreground">
-                  Planting date
-                </Text>
-                <Pressable
-                  onPress={() => setShowPicker(true)}
-                  className="h-10 justify-center self-stretch rounded border border-border px-3"
-                >
-                  <Text className="text-foreground">{formatDate(value)}</Text>
-                </Pressable>
-                {/* The system's own date picker, the same component on both
-                  platforms. */}
-                {showPicker && (
-                  <DateTimePicker
-                    value={value}
-                    mode="date"
-                    maximumDate={new Date()}
-                    onChange={(_, date) => {
-                      setShowPicker(false);
-                      if (date) onChange(date);
-                    }}
-                  />
-                )}
-              </View>
+              <AppDateInput
+                label="Planting date"
+                value={value}
+                onChange={onChange}
+                maximumDate={new Date()}
+              />
             )}
           </View>
         )}

@@ -37,11 +37,11 @@ export function AppNumberInput({
   return (
     <FormControl isInvalid={!!errorMessage}>
       {label && (
-        <FormControlLabel>
+        <FormControlLabel className="mb-0">
           <FormControlLabelText>{label}</FormControlLabelText>
         </FormControlLabel>
       )}
-      <Input>
+      <Input className={label ? "mt-2" : undefined}>
         <InputField
           placeholder={placeholder}
           value={value !== undefined ? String(value) : ""}

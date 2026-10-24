@@ -36,7 +36,7 @@ export function AppChipGroup<T extends string | number>({
 }: AppChipGroupProps<T>) {
   return (
     <FormControl isInvalid={!!errorMessage}>
-      <FormControlLabel>
+      <FormControlLabel className="mb-0">
         <FormControlLabelText>{label}</FormControlLabelText>
       </FormControlLabel>
 
@@ -48,7 +48,7 @@ export function AppChipGroup<T extends string | number>({
 
       <Box
         accessibilityRole="radiogroup"
-        className="mt-3 flex-row flex-wrap gap-2"
+        className="mt-2 flex-row flex-wrap gap-2"
       >
         {options.map((option) => {
           const isSelected = value === option.value;

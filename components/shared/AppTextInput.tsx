@@ -29,10 +29,10 @@ export function AppTextInput({
 }: AppTextInputProps) {
   return (
     <FormControl isInvalid={!!errorMessage}>
-      <FormControlLabel>
+      <FormControlLabel className="mb-0">
         <FormControlLabelText>{label}</FormControlLabelText>
       </FormControlLabel>
-      <Input className={multiline ? "h-24 items-start py-2" : undefined}>
+      <Input className={multiline ? "mt-2 h-24 items-start py-2" : "mt-2"}>
         <InputField
           placeholder={placeholder}
           value={value}

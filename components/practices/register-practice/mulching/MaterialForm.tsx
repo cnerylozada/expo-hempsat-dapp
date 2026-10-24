@@ -1,13 +1,9 @@
-import { formatDate } from "@/components/farms/utils";
-import { AppNumberInput } from "@/components/shared/AppNumberInput";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
+import { AppNumberInput } from "@/components/shared/AppNumberInput";
+import { AppDateInput } from "@/components/shared/AppDateInput";
 import { AppTextInput } from "@/components/shared/AppTextInput";
 import { useCameraPhotos } from "@/components/shared/hooks";
 import { PhotoListField } from "@/components/shared/PhotoListField";
-import { Pressable } from "@/components/ui/pressable";
-import { Text } from "@/components/ui/text";
-import DateTimePicker from "@react-native-community/datetimepicker";
-import { useState } from "react";
 import {
   Control,
   Controller,
@@ -32,7 +28,6 @@ export const MaterialForm = ({
   control: Control<RegisterPracticeInput>;
   getValues: UseFormGetValues<RegisterPracticeInput>;
 }) => {
-  const [showPicker, setShowPicker] = useState(false);
   const { errors } = useFormState({ control });
   const { fields, append, remove } = useFieldArray({
     control,
@@ -51,28 +46,12 @@ export const MaterialForm = ({
         control={control}
         name="startedAt"
         render={({ field: { value, onChange } }) => (
-          <View className="items-start gap-2">
-            <Text bold className="text-foreground">
-              Date applied
-            </Text>
-            <Pressable
-              onPress={() => setShowPicker(true)}
-              className="h-10 justify-center self-stretch rounded border border-border px-3"
-            >
-              <Text className="text-foreground">{formatDate(value)}</Text>
-            </Pressable>
-            {showPicker && (
-              <DateTimePicker
-                value={value}
-                mode="date"
-                maximumDate={new Date()}
-                onChange={(_, date) => {
-                  setShowPicker(false);
-                  if (date) onChange(date);
-                }}
-              />
-            )}
-          </View>
+          <AppDateInput
+            label="Date applied"
+            value={value}
+            onChange={onChange}
+            maximumDate={new Date()}
+          />
         )}
       />
 
@@ -165,7 +144,7 @@ export const MaterialForm = ({
 
       <Controller
         control={control}
-        name="mulchInKg"
+        name="mulchAmountInKg"
         render={({
           field: { value, onChange, onBlur },
           fieldState: { error },

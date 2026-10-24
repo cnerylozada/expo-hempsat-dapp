@@ -11,6 +11,8 @@ import {
 } from "@/server/models";
 import { z } from "zod";
 import {
+  BASELINE_EVENTS,
+  type BaselineEvent,
   COVERAGE_LEVELS,
   FERTILIZER_TYPES,
   MATERIAL_SOURCES,
@@ -42,7 +44,7 @@ export const registerPracticeSchema = z
       { message: "Where it came from is required" },
     ),
     sourceDescription: z.string(),
-    mulchInKg: z
+    mulchAmountInKg: z
       .number({ message: "Amount is required" })
       .positive("Amount must be greater than 0"),
     coverage: z.enum(
@@ -53,6 +55,14 @@ export const registerPracticeSchema = z
       .array(areaPhotoSchema)
       .min(1, "At least 1 photo is required")
       .max(MAX_MULCH_PHOTOS, `At most ${MAX_MULCH_PHOTOS} photos allowed`),
+    // What the user ticked in "Did any of these happen?". Only the form reads it.
+    baselineEvents: z
+      .array(
+        z.enum(
+          Object.keys(BASELINE_EVENTS) as [BaselineEvent, ...BaselineEvent[]],
+        ),
+      )
+      .min(1, "Pick at least one option"),
     fertilizer: z
       .object({
         type: z.enum(

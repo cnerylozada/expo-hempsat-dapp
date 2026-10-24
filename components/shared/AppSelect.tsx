@@ -54,7 +54,7 @@ export function AppSelect<T extends string>({
   return (
     <FormControl isInvalid={!!errorMessage}>
       {label && (
-        <FormControlLabel>
+        <FormControlLabel className="mb-0">
           <FormControlLabelText>{label}</FormControlLabelText>
         </FormControlLabel>
       )}
@@ -65,14 +65,10 @@ export function AppSelect<T extends string>({
         </Text>
       )}
 
-      {/* selectedValue only takes the value; SelectInput derives the shown
-       * label from whichever SelectItem below matches it. */}
       <Select
         selectedValue={value}
-        // Select types this as a plain string, but it can only ever be one of
-        // the `options` values rendered below.
         onValueChange={(nextValue) => onChange(nextValue as T)}
-        className={label ? "mt-3" : undefined}
+        className="mt-2"
       >
         <SelectTrigger variant="outline" size="sm">
           <SelectInput placeholder={placeholder} className="flex-1" />

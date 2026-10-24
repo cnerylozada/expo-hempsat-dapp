@@ -3,16 +3,16 @@ import { AppTextInput } from "@/components/shared/AppTextInput";
 import { AppCheckbox } from "@/components/shared/AppCheckbox";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { Text } from "@/components/ui/text";
-import { useState } from "react";
 import {
   Control,
   Controller,
   useWatch,
-  UseFormGetValues,
   UseFormSetValue,
 } from "react-hook-form";
 import { View } from "react-native";
 import {
+  BASELINE_EVENTS,
+  type BaselineEvent,
   coverageOptions,
   fertilizerTypeOptions,
   tillageTimesOptions,
@@ -20,37 +20,32 @@ import {
 } from "./models";
 import type { RegisterPracticeInput } from "./schemas";
 
-// Each checkbox opens a group of fields; only this form uses them.
-const EVENTS = {
-  tillage: "Plowed or hoed",
-  fertilizer: "Chemical fertilizer",
-  burning: "Burned something",
-  compostOrManure: "Compost or manure",
-};
-type EventKey = keyof typeof EVENTS;
-const EVENT_KEYS = Object.keys(EVENTS) as EventKey[];
+const EVENT_KEYS = Object.keys(BASELINE_EVENTS) as BaselineEvent[];
 
 export const BaselineForm = ({
   control,
-  getValues,
   setValue,
 }: {
   control: Control<RegisterPracticeInput>;
-  getValues: UseFormGetValues<RegisterPracticeInput>;
   setValue: UseFormSetValue<RegisterPracticeInput>;
 }) => {
-  const [open, setOpen] = useState<Record<EventKey, boolean>>({
-    tillage: getValues("tillage") !== undefined,
-    fertilizer: getValues("fertilizer") !== undefined,
-    burning: false,
-    compostOrManure: false,
-  });
+  const events = useWatch({ control, name: "baselineEvents" });
 
-  const toggle = (event: EventKey, isOpen: boolean) => {
-    setOpen((current) => ({ ...current, [event]: isOpen }));
-    // Closing a group forgets its answers, so they are not sent.
-    if (!isOpen && (event === "tillage" || event === "fertilizer")) {
-      setValue(event, undefined);
+  // "None of these" excludes the rest. Closing a group forgets its answers,
+  // so they are not sent.
+  const toggle = (
+    event: BaselineEvent,
+    isOn: boolean,
+    onChange: (events: BaselineEvent[]) => void,
+  ) => {
+    const others = events.filter((e) => e !== event && e !== "none");
+    if (event === "none") onChange(isOn ? ["none"] : []);
+    else onChange(isOn ? [...others, event] : others);
+
+    if (event === "none" ? isOn : !isOn) {
+      const closed = event === "none" ? ["tillage", "fertilizer"] : [event];
+      if (closed.includes("tillage")) setValue("tillage", undefined);
+      if (closed.includes("fertilizer")) setValue("fertilizer", undefined);
     }
   };
 
@@ -65,21 +60,34 @@ export const BaselineForm = ({
         </Text>
       </View>
 
-      <View className="flex-row flex-wrap gap-3">
-        {EVENT_KEYS.map((event) => (
-          <AppCheckbox
-            key={event}
-            label={EVENTS[event]}
-            value={open[event]}
-            onChange={(isOpen) => toggle(event, isOpen)}
-          />
-        ))}
-      </View>
+      <Controller
+        control={control}
+        name="baselineEvents"
+        render={({ field: { onChange }, fieldState: { error } }) => (
+          <View className="gap-1">
+            <View className="flex-row flex-wrap gap-3">
+              {EVENT_KEYS.map((event) => (
+                <AppCheckbox
+                  key={event}
+                  label={BASELINE_EVENTS[event]}
+                  value={events.includes(event)}
+                  onChange={(isOn) => toggle(event, isOn, onChange)}
+                />
+              ))}
+            </View>
+            {error?.message && (
+              <Text className="text-xs font-body text-destructive">
+                {error.message}
+              </Text>
+            )}
+          </View>
+        )}
+      />
 
-      {open.tillage && (
+      {events.includes("tillage") && (
         <View className="gap-4 rounded-xl border border-border bg-card p-4">
           <Text bold className="uppercase text-primary">
-            {EVENTS.tillage}
+            {BASELINE_EVENTS.tillage}
           </Text>
 
           <Controller
@@ -124,10 +132,10 @@ export const BaselineForm = ({
         </View>
       )}
 
-      {open.fertilizer && (
+      {events.includes("fertilizer") && (
         <View className="gap-4 rounded-xl border border-border bg-card p-4">
           <Text bold className="uppercase text-primary">
-            {EVENTS.fertilizer}
+            {BASELINE_EVENTS.fertilizer}
           </Text>
 
           <Controller
