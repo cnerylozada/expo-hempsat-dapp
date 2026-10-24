@@ -5,6 +5,7 @@ import { CROPS } from "@/server/models";
 import { View } from "react-native";
 import {
   COVERAGE_LEVELS,
+  FERTILIZER_TYPES,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MULCH_MATERIALS,
@@ -50,6 +51,16 @@ export const ReviewAndSignStep = ({
         <FieldRow
           label="Plowed or hoed"
           value={`${TILLAGE_TIMES[values.tillage.times]}x, ${TILLAGE_TOOLS[values.tillage.tool].toLowerCase()}, ${COVERAGE_LEVELS[values.tillage.area].toLowerCase()}`}
+        />
+      )}
+      {values.fertilizer && (
+        <FieldRow
+          label="Chemical fertilizer"
+          value={`${
+            values.fertilizer.type === "other"
+              ? values.fertilizer.other
+              : FERTILIZER_TYPES[values.fertilizer.type]
+          }, ${values.fertilizer.amountInKg} kg`}
         />
       )}
     </Box>

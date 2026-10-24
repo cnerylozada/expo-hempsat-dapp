@@ -3,6 +3,7 @@ import {
   CROPS,
   type CoverageLevel,
   type Crop,
+  type FertilizerType,
   type MaterialSource,
   type MaterialState,
   type MulchMaterial,
@@ -11,13 +12,13 @@ import {
 import { z } from "zod";
 import {
   COVERAGE_LEVELS,
+  FERTILIZER_TYPES,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MAX_MULCH_PHOTOS,
   MULCH_MATERIALS,
-  TILLAGE_TIMES,
-  type TillageTimes,
   TILLAGE_TOOLS,
+  tillageTimes,
 } from "./models";
 
 export const registerPracticeSchema = z
@@ -52,13 +53,36 @@ export const registerPracticeSchema = z
       .array(areaPhotoSchema)
       .min(1, "At least 1 photo is required")
       .max(MAX_MULCH_PHOTOS, `At most ${MAX_MULCH_PHOTOS} photos allowed`),
-    // Asked only when "Plowed or hoed" is open; the checkbox itself is not data.
+    fertilizer: z
+      .object({
+        type: z.enum(
+          Object.keys(FERTILIZER_TYPES) as [
+            FertilizerType,
+            ...FertilizerType[],
+          ],
+          { message: "Which fertilizer is required" },
+        ),
+        other: z.string().optional(),
+        amountInKg: z
+          .number({ message: "Amount is required" })
+          .positive("Amount must be greater than 0"),
+      })
+      // Only "other" has to name the product.
+      .refine((data) => data.type !== "other" || !!data.other?.trim(), {
+        path: ["other"],
+        message: "Say which product it was",
+      })
+      // Left out, not set to undefined, so the key stays optional like the form's.
+      .transform(({ other, ...data }) => ({
+        ...data,
+        ...(data.type === "other" ? { other } : {}),
+      }))
+      .optional(),
     tillage: z
       .object({
-        times: z.enum(
-          Object.keys(TILLAGE_TIMES) as [TillageTimes, ...TillageTimes[]],
-          { message: "How many times is required" },
-        ),
+        times: z.literal(tillageTimes, {
+          message: "How many times is required",
+        }),
         tool: z.enum(
           Object.keys(TILLAGE_TOOLS) as [TillageTool, ...TillageTool[]],
           { message: "What you used is required" },

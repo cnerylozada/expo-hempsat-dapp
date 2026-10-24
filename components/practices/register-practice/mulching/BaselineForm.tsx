@@ -1,3 +1,5 @@
+import { AppNumberInput } from "@/components/shared/AppNumberInput";
+import { AppTextInput } from "@/components/shared/AppTextInput";
 import { AppCheckbox } from "@/components/shared/AppCheckbox";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { Text } from "@/components/ui/text";
@@ -5,12 +7,14 @@ import { useState } from "react";
 import {
   Control,
   Controller,
+  useWatch,
   UseFormGetValues,
   UseFormSetValue,
 } from "react-hook-form";
 import { View } from "react-native";
 import {
   coverageOptions,
+  fertilizerTypeOptions,
   tillageTimesOptions,
   tillageToolOptions,
 } from "./models";
@@ -37,17 +41,20 @@ export const BaselineForm = ({
 }) => {
   const [open, setOpen] = useState<Record<EventKey, boolean>>({
     tillage: getValues("tillage") !== undefined,
-    fertilizer: false,
+    fertilizer: getValues("fertilizer") !== undefined,
     burning: false,
     compostOrManure: false,
   });
 
   const toggle = (event: EventKey, isOpen: boolean) => {
     setOpen((current) => ({ ...current, [event]: isOpen }));
-    if (event === "tillage" && !isOpen) {
-      setValue("tillage", undefined);
+    // Closing a group forgets its answers, so they are not sent.
+    if (!isOpen && (event === "tillage" || event === "fertilizer")) {
+      setValue(event, undefined);
     }
   };
+
+  const fertilizerType = useWatch({ control, name: "fertilizer.type" });
 
   return (
     <View className="gap-4">
@@ -110,6 +117,64 @@ export const BaselineForm = ({
                 options={coverageOptions}
                 value={value}
                 onChange={onChange}
+                errorMessage={error?.message}
+              />
+            )}
+          />
+        </View>
+      )}
+
+      {open.fertilizer && (
+        <View className="gap-4 rounded-xl border border-border bg-card p-4">
+          <Text bold className="uppercase text-primary">
+            {EVENTS.fertilizer}
+          </Text>
+
+          <Controller
+            control={control}
+            name="fertilizer.type"
+            render={({ field: { value, onChange }, fieldState: { error } }) => (
+              <AppChipGroup
+                label="Which one?"
+                options={fertilizerTypeOptions}
+                value={value}
+                onChange={onChange}
+                errorMessage={error?.message}
+              />
+            )}
+          />
+          {fertilizerType === "other" && (
+            <Controller
+              control={control}
+              name="fertilizer.other"
+              render={({
+                field: { value, onChange, onBlur },
+                fieldState: { error },
+              }) => (
+                <AppTextInput
+                  label="Product name"
+                  placeholder="e.g. Ammonium sulfate"
+                  value={value ?? ""}
+                  onChangeText={onChange}
+                  onBlur={onBlur}
+                  errorMessage={error?.message}
+                />
+              )}
+            />
+          )}
+          <Controller
+            control={control}
+            name="fertilizer.amountInKg"
+            render={({
+              field: { value, onChange, onBlur },
+              fieldState: { error },
+            }) => (
+              <AppNumberInput
+                label="How much, in kg?"
+                placeholder="0"
+                value={value}
+                onChange={onChange}
+                onBlur={onBlur}
                 errorMessage={error?.message}
               />
             )}

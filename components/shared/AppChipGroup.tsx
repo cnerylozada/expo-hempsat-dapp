@@ -9,12 +9,12 @@ import {
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 
-export type AppChipOption<T extends string> = {
+export type AppChipOption<T extends string | number> = {
   value: T;
   label: string;
 };
 
-export type AppChipGroupProps<T extends string> = {
+export type AppChipGroupProps<T extends string | number> = {
   label: string;
   description?: string;
   options: AppChipOption<T>[];
@@ -26,7 +26,7 @@ export type AppChipGroupProps<T extends string> = {
 // A lighter AppRadioGroup: one choice, shown as pills that wrap like inline
 // text, so short options need no column setting. Use AppRadioGroup when an
 // option needs a hint.
-export function AppChipGroup<T extends string>({
+export function AppChipGroup<T extends string | number>({
   label,
   description,
   options,
@@ -55,7 +55,7 @@ export function AppChipGroup<T extends string>({
 
           return (
             <Pressable
-              key={option.value}
+              key={String(option.value)}
               onPress={() => onChange(option.value)}
               accessibilityRole="radio"
               accessibilityState={{ checked: isSelected }}

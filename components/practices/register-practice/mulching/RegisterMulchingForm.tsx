@@ -32,7 +32,7 @@ const STEP_FIELDS: (keyof RegisterPracticeInput)[][] = [
     "coverage",
     "photoList",
   ],
-  ["tillage"],
+  ["tillage", "fertilizer"],
   [],
 ];
 

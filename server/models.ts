@@ -51,6 +51,8 @@ export type MaterialSource = "this_farm" | "brought_in";
 
 export type CoverageLevel = "all" | "about_half" | "small_part";
 
+export type FertilizerType = "urea" | "npk" | "other";
+
 export type TillageTool = "hand_hoe" | "animal_plow" | "tractor";
 
 export const CROPS = {
