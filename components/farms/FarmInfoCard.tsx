@@ -1,7 +1,7 @@
-import { formatDate } from "@/components/shared/utils";
 import { FieldRow } from "@/components/shared/FieldRow";
+import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
-import { IFarm } from "@/server/models";
+import { IFarm } from "@/server/models/farms";
 
 export type FarmInfoCardProps = {
   farm: IFarm;

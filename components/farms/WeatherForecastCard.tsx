@@ -1,7 +1,7 @@
 import { Badge, BadgeText } from "@/components/ui/badge";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
-import { IForecast } from "@/server/models";
+import { IForecast } from "@/server/models/farms";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { cssInterop } from "nativewind";
 import { getDayLabel, getWeatherInfo } from "./utils";

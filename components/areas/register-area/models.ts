@@ -1,5 +1,5 @@
 import { TILLAGE_PRACTICES } from "@/components/shared/models";
-import { Crop, CROPS, type TillagePractice } from "@/server/models";
+import { Crop, CROPS, type TillagePractice } from "@/server/models/farms";
 
 export const tillagePracticeOptions = (
   Object.keys(TILLAGE_PRACTICES) as TillagePractice[]

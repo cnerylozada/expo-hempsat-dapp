@@ -15,7 +15,7 @@ import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import { usePhoto } from "@/providers/PhotoProvider";
 import { createFarm } from "@/server/farms";
-import { CreateFarmInput } from "@/server/models";
+import { CreateFarmInput } from "@/server/models/farms";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";

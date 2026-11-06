@@ -1,12 +1,12 @@
-import { formatDate } from "@/components/shared/utils";
 import {
   formatArea,
+  formatDate,
   polygonAreaInSquareMeters,
 } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import { IAreaSummary } from "@/server/models";
+import { IAreaSummary } from "@/server/models/farms";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { cssInterop } from "nativewind";
 

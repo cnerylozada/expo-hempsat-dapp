@@ -1,4 +1,4 @@
-import { IForecast } from "@/server/models";
+import { IForecast } from "@/server/models/farms";
 import { fetchWeatherApi } from "openmeteo";
 
 const FORECAST_DAYS = 5;
@@ -29,10 +29,10 @@ export const fetchFiveDayForecast = async (
   return Array.from({ length: FORECAST_DAYS }, (_, i) => {
     const hourStart = i * 24;
     const humidity = Math.round(
-      Array.from({ length: 24 }, (_, h) => humidityValues[hourStart + h]).reduce(
-        (sum, val) => sum + val,
-        0,
-      ) / 24,
+      Array.from(
+        { length: 24 },
+        (_, h) => humidityValues[hourStart + h],
+      ).reduce((sum, val) => sum + val, 0) / 24,
     );
     return {
       date: new Date(

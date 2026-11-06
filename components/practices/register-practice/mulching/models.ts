@@ -5,7 +5,7 @@ import type {
   MaterialState,
   MulchMaterial,
   TillageTool,
-} from "@/server/models";
+} from "@/server/models/practices";
 
 export const MULCH_MATERIALS: Record<MulchMaterial, string> = {
   crop_residue: "Crop residue",

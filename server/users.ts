@@ -1,5 +1,5 @@
 import { throwIfNotOk } from "@/server/http";
-import { IUser } from "@/server/models";
+import { IUser } from "@/server/models/farms";
 
 export const getMyUser = async (token: string | null) => {
   const response = await fetch(`${process.env.EXPO_PUBLIC_API_URL}/users/me`, {

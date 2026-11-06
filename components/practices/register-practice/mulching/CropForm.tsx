@@ -46,13 +46,13 @@ export const CropForm = ({
             <AppChipGroup
               label="Is it planted yet?"
               options={[...PLANTED_OPTIONS]}
-              value={value === null ? "no" : "yes"}
+              value={value ? "yes" : "no"}
               onChange={(answer) =>
                 onChange(answer === "no" ? null : new Date())
               }
             />
 
-            {value === null ? (
+            {!value ? (
               <Text size="sm" className="text-muted-foreground">
                 Not planted yet? You&apos;ll record the planting date in a
                 check-in.

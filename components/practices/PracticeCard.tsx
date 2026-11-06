@@ -1,10 +1,11 @@
+import { AppButton } from "@/components/shared/AppButton";
 import { PRACTICE_COLORS, TILLAGE_PRACTICES } from "@/components/shared/models";
 import { formatDate } from "@/components/shared/utils";
-import { AppButton } from "@/components/shared/AppButton";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import { CROPS, IPracticeSummary } from "@/server/models";
+import { CROPS } from "@/server/models/farms";
+import { IPracticeSummary } from "@/server/models/practices";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { cssInterop } from "nativewind";
 import { PracticeLabel } from "./PracticeLabel";
@@ -23,17 +24,19 @@ export const PracticeCard = ({
   practiceSummary,
   onPress,
 }: PracticeCardProps) => {
-  const { type, started_at, finished_at, tillage_practice } = practiceSummary;
+  const { type, startedAt, finishedAt, tillagePractice } = practiceSummary;
   const practice = PRACTICES.find((p) => p.id === type);
   // A type the app doesn't know yet has nothing to draw.
   if (!practice) return null;
 
   const crop = CROPS[practiceSummary.crop];
-  const period = `${formatDate(new Date(started_at))} – ${
-    finished_at ? formatDate(new Date(finished_at)) : "today"
+  const period = `Practice started ${formatDate(startedAt)} · ${
+    finishedAt
+      ? `Practice finished ${formatDate(finishedAt)}`
+      : "Practice not finished yet"
   }`;
-  const tillage = TILLAGE_PRACTICES[tillage_practice].label;
-  const isActive = finished_at === null;
+  const tillage = TILLAGE_PRACTICES[tillagePractice].label;
+  const isActive = finishedAt === null;
 
   const content = (
     <>

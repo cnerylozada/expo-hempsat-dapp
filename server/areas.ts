@@ -5,10 +5,10 @@ import {
   IAreaSummary,
   IRawAreaDetail,
   IRawAreaSummary,
-} from "@/server/models";
+} from "@/server/models/farms";
 import { appendPhotos } from "@/server/utils";
 
-export const getAreasByFarmId = async (
+export const getAreaListByFarmId = async (
   token: string | null,
   farmId: string,
 ) => {
@@ -22,16 +22,13 @@ export const getAreasByFarmId = async (
 
   await throwIfNotOk(response);
 
-  const rawFarmAreaList: IRawAreaSummary[] = await response.json();
-  const farmAreaList: IAreaSummary[] = rawFarmAreaList.map((rawFarmArea) => ({
-    ...rawFarmArea,
-    createdAt: new Date(rawFarmArea.created_at),
+  const rawAreaList: IRawAreaSummary[] = await response.json();
+  const areaList: IAreaSummary[] = rawAreaList.map((rawArea) => ({
+    ...rawArea,
+    createdAt: new Date(rawArea.created_at),
   }));
 
-  return farmAreaList.sort(
-    (current, nextItem) =>
-      nextItem.createdAt.getTime() - current.createdAt.getTime(),
-  );
+  return areaList;
 };
 
 export const getAreaById = async (
@@ -82,7 +79,7 @@ export const addNewAreaInFarm = async (
   formData.append("boundaries", JSON.stringify(areaBody.boundaries));
   formData.append("attestationSignature", areaBody.attestationSignature!);
 
-  appendPhotos(formData, "images", areaBody.photoList, "area");
+  appendPhotos(formData, "photoList", areaBody.photoList, "area");
 
   const response = await fetch(
     `${process.env.EXPO_PUBLIC_API_URL}/areas/${farmId}`,

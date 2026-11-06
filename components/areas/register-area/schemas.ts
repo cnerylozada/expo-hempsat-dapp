@@ -1,6 +1,6 @@
 import { TILLAGE_PRACTICES } from "@/components/shared/models";
 import { photoShape } from "@/components/shared/schemas";
-import { CROPS, type Crop, type TillagePractice } from "@/server/models";
+import { CROPS, type Crop, type TillagePractice } from "@/server/models/farms";
 import { z } from "zod";
 import { MAX_AREA_PHOTOS } from "./models";
 

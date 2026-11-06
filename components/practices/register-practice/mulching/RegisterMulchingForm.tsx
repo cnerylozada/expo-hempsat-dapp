@@ -1,6 +1,14 @@
+import { useAuthedMutation } from "@/components/authedRequests";
 import { AppButton } from "@/components/shared/AppButton";
+import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Stepper } from "@/components/shared/Stepper";
+import { queryKeys } from "@/libs/queryKeys";
+import { useAuth } from "@/providers/AuthProvider";
+import type { CreateMulchingInput } from "@/server/models/practices";
+import { addNewMulchingInArea } from "@/server/practices";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { KeyboardAvoidingView, ScrollView, View } from "react-native";
@@ -35,7 +43,16 @@ const STEP_FIELDS: (keyof RegisterPracticeInput)[][] = [
   [],
 ];
 
-export const RegisterMulchingForm = () => {
+export const RegisterMulchingForm = ({
+  farmId,
+  areaId,
+}: {
+  farmId: string;
+  areaId: string;
+}) => {
+  const { token } = useAuth();
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const { bottom } = useSafeAreaInsets();
   const [step, setStep] = useState(0);
   const isLast = step === STEPS.length - 1;
@@ -58,10 +75,23 @@ export const RegisterMulchingForm = () => {
     if (await trigger(STEP_FIELDS[step])) setStep(target);
   };
 
+  const mutation = useAuthedMutation({
+    mutationFn: (data: CreateMulchingInput) =>
+      addNewMulchingInArea(token, areaId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.practices.byAreaId(areaId),
+      });
+      router.dismissTo({
+        pathname: "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/(tabs)",
+        params: { farmId, areaId },
+      });
+    },
+  });
+
   const onSubmit = (data: RegisterPracticeInput) => {
-    // The ticked checkboxes only decided which groups were shown.
     const { baselineEvents: _baselineEvents, ...payload } = data;
-    console.log(payload);
+    mutation.mutate(payload);
   };
 
   return (
@@ -74,11 +104,20 @@ export const RegisterMulchingForm = () => {
         {step === 2 && <BaselineForm control={control} setValue={setValue} />}
         {isLast && <ReviewAndSignStep values={getValues()} />}
 
+        {mutation.isError && (
+          <StatusBanner
+            theme="error"
+            title="The practice could not be saved"
+            description={mutation.error.message}
+          />
+        )}
+
         <View className="gap-3" style={{ paddingBottom: bottom }}>
           {isLast ? (
             <AppButton
-              text="Sign and save"
-              icon="wallet-outline"
+              text={mutation.isPending ? "Saving practice..." : "Save practice"}
+              icon={mutation.isPending ? undefined : "checkmark-outline"}
+              disabled={mutation.isPending}
               onPress={handleSubmit(onSubmit)}
             />
           ) : (

@@ -1,14 +1,13 @@
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
+import { CROPS, type Crop } from "@/server/models/farms";
 import {
-  CROPS,
   type CoverageLevel,
-  type Crop,
   type FertilizerType,
   type MaterialSource,
   type MaterialState,
   type MulchMaterial,
   type TillageTool,
-} from "@/server/models";
+} from "@/server/models/practices";
 import { z } from "zod";
 import {
   BASELINE_EVENTS,
@@ -34,7 +33,7 @@ export const registerPracticeSchema = z
       Object.keys(MULCH_MATERIALS) as [MulchMaterial, ...MulchMaterial[]],
       { message: "Material is required" },
     ),
-    materialOther: z.string(),
+    materialOther: z.string().optional(),
     materialState: z.enum(
       Object.keys(MATERIAL_STATES) as [MaterialState, ...MaterialState[]],
       { message: "Fresh or dry is required" },
@@ -43,7 +42,7 @@ export const registerPracticeSchema = z
       Object.keys(MATERIAL_SOURCES) as [MaterialSource, ...MaterialSource[]],
       { message: "Where it came from is required" },
     ),
-    sourceDescription: z.string(),
+    sourceDescription: z.string().optional(),
     mulchAmountInKg: z
       .number({ message: "Amount is required" })
       .positive("Amount must be greater than 0"),
@@ -55,7 +54,6 @@ export const registerPracticeSchema = z
       .array(areaPhotoSchema)
       .min(1, "At least 1 photo is required")
       .max(MAX_MULCH_PHOTOS, `At most ${MAX_MULCH_PHOTOS} photos allowed`),
-    // What the user ticked in "Did any of these happen?". Only the form reads it.
     baselineEvents: z
       .array(
         z.enum(
@@ -82,11 +80,6 @@ export const registerPracticeSchema = z
         path: ["other"],
         message: "Say which product it was",
       })
-      // Left out, not set to undefined, so the key stays optional like the form's.
-      .transform(({ other, ...data }) => ({
-        ...data,
-        ...(data.type === "other" ? { other } : {}),
-      }))
       .optional(),
     tillage: z
       .object({
@@ -105,24 +98,17 @@ export const registerPracticeSchema = z
       .optional(),
   })
   // Only "other" has to say what the material was.
-  .refine((data) => data.material !== "other" || !!data.materialOther.trim(), {
+  .refine((data) => data.material !== "other" || !!data.materialOther?.trim(), {
     path: ["materialOther"],
     message: "Say what the material was",
   })
   // Only "brought in" has to say where the material came from.
   .refine(
-    (data) => data.source !== "brought_in" || !!data.sourceDescription.trim(),
+    (data) => data.source !== "brought_in" || !!data.sourceDescription?.trim(),
     {
       path: ["sourceDescription"],
       message: "Say where it came from",
     },
-  )
-  // A text that no longer applies is sent empty, whatever was typed before.
-  .transform((data) => ({
-    ...data,
-    materialOther: data.material === "other" ? data.materialOther : "",
-    sourceDescription:
-      data.source === "brought_in" ? data.sourceDescription : "",
-  }));
+  );
 
 export type RegisterPracticeInput = z.infer<typeof registerPracticeSchema>;

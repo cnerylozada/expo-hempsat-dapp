@@ -11,7 +11,7 @@ import { FlowProgress } from "@/components/shared/FlowProgress";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { BottomSheet, BottomSheetRef } from "@/components/ui/bottomsheet";
-import type { PracticeType } from "@/server/models";
+import type { PracticeType } from "@/server/models/practices";
 import { router, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
 import { ScrollView, View } from "react-native";

@@ -1,4 +1,5 @@
-import type { PracticeType, TillagePractice } from "@/server/models";
+import type { TillagePractice } from "@/server/models/farms";
+import type { PracticeType } from "@/server/models/practices";
 
 export const TILLAGE_PRACTICES: Record<
   TillagePractice,

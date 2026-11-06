@@ -7,7 +7,7 @@ import {
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import { IUser } from "@/server/models";
+import { IUser } from "@/server/models/farms";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { IDCard } from "./IDCard";
 

@@ -8,7 +8,7 @@ import { SectionTitle } from "@/components/shared/SectionTitle";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import { getAreasByFarmId } from "@/server/areas";
+import { getAreaListByFarmId } from "@/server/areas";
 import { getMyFarmById } from "@/server/farms";
 import { Link, useGlobalSearchParams, useNavigation } from "expo-router";
 import { useEffect } from "react";
@@ -38,7 +38,7 @@ export default function MyFarm() {
     refetch: refetchAreaList,
     isRefetching: isAreaListRefetching,
   } = useAuthedQuery(queryKeys.areas.byFarmId(farmId), () =>
-    getAreasByFarmId(token, farmId),
+    getAreaListByFarmId(token, farmId),
   );
 
   useEffect(() => {

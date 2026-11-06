@@ -1,7 +1,7 @@
 import { FieldRow } from "@/components/shared/FieldRow";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
-import { IFarm } from "@/server/models";
+import { IFarm } from "@/server/models/farms";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { cssInterop } from "nativewind";
 import { Image } from "react-native";

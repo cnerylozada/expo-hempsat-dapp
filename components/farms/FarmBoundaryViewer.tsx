@@ -1,7 +1,7 @@
 import { AppButton } from "@/components/shared/AppButton";
 import { MapHeader } from "@/components/shared/MapHeader";
 import { BOUNDARY_COLOR } from "@/components/shared/utils";
-import { IAreaSummary } from "@/server/models";
+import { IAreaSummary } from "@/server/models/farms";
 import { useRef, useState } from "react";
 import { Modal, View } from "react-native";
 import MapView, { LatLng, Polygon, PROVIDER_GOOGLE } from "react-native-maps";

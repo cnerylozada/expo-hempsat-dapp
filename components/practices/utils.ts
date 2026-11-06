@@ -1,5 +1,5 @@
 import type { FlowStep } from "@/components/shared/FlowProgress";
-import type { PracticeType } from "@/server/models";
+import type { PracticeType } from "@/server/models/practices";
 
 export type PracticeInfo = {
   id: PracticeType;

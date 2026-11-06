@@ -5,7 +5,7 @@ import { AppButton } from "@/components/shared/AppButton";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import { getPracticesByAreaId } from "@/server/practices";
+import { getPracticeListByAreaId } from "@/server/practices";
 import { Link, router, useGlobalSearchParams } from "expo-router";
 import { FlatList, View } from "react-native";
 
@@ -19,7 +19,7 @@ export default function AreaPractices() {
 
   const { data, isLoading, isError, error, refetch, isRefetching } =
     useAuthedQuery(queryKeys.practices.byAreaId(areaId), () =>
-      getPracticesByAreaId(token, areaId),
+      getPracticeListByAreaId(token, areaId),
     );
 
   if (isLoading || isRefetching) return <LoadingScreen />;

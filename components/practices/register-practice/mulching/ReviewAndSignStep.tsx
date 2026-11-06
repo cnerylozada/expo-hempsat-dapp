@@ -1,7 +1,7 @@
-import { formatDate } from "@/components/shared/utils";
 import { FieldRow } from "@/components/shared/FieldRow";
+import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
-import { CROPS } from "@/server/models";
+import { CROPS } from "@/server/models/farms";
 import { View } from "react-native";
 import {
   BASELINE_EVENTS,
@@ -32,7 +32,7 @@ export const ReviewAndSignStep = ({
         label="Material"
         value={
           values.material === "other"
-            ? values.materialOther
+            ? (values.materialOther ?? "")
             : MULCH_MATERIALS[values.material]
         }
       />
@@ -41,7 +41,7 @@ export const ReviewAndSignStep = ({
         label="Source"
         value={
           values.source === "brought_in"
-            ? values.sourceDescription
+            ? (values.sourceDescription ?? "")
             : MATERIAL_SOURCES[values.source]
         }
       />

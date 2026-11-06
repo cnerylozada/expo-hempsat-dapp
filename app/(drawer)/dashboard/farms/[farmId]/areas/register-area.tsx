@@ -23,8 +23,8 @@ import { PhotoListField } from "@/components/shared/PhotoListField";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import { addNewAreaInFarm, getAreasByFarmId } from "@/server/areas";
-import { CreateAreaInput } from "@/server/models";
+import { addNewAreaInFarm, getAreaListByFarmId } from "@/server/areas";
+import { CreateAreaInput } from "@/server/models/farms";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -50,7 +50,7 @@ export default function RegisterAreaForm() {
     error,
     refetch,
   } = useAuthedQuery(queryKeys.areas.byFarmId(farmId), () =>
-    getAreasByFarmId(token, farmId),
+    getAreaListByFarmId(token, farmId),
   );
 
   const {

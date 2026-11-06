@@ -79,7 +79,7 @@ export const MaterialForm = ({
                   <AppTextInput
                     label="What was it?"
                     placeholder="e.g. Wood chips"
-                    value={value}
+                    value={value ?? ""}
                     onChangeText={onChange}
                     onBlur={onBlur}
                     errorMessage={error?.message}
@@ -130,7 +130,7 @@ export const MaterialForm = ({
                   <AppTextInput
                     label="Where from?"
                     placeholder="e.g. Neighbor's farm, 2 km away"
-                    value={value}
+                    value={value ?? ""}
                     onChangeText={onChange}
                     onBlur={onBlur}
                     errorMessage={error?.message}
