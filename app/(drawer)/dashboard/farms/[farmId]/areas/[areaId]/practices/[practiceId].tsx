@@ -1,5 +1,6 @@
 import { useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { MulchingStartDetails } from "@/components/practices/details/MulchingStartDetails";
 import { PracticeCard } from "@/components/practices/PracticeCard";
 import { PRACTICE_FLOW_STEPS } from "@/components/practices/utils";
 import { ScreenLayout } from "@/components/ScreenLayout";
@@ -83,6 +84,13 @@ export default function PracticeDetail() {
 
             {!practice.finishedAt && (
               <AppButton text="Add a check-in" icon="add-circle-outline" />
+            )}
+
+            {practice.type === "mulching" && (
+              <MulchingStartDetails
+                details={practice.details}
+                photoList={practice.photoList}
+              />
             )}
           </>
         )}
