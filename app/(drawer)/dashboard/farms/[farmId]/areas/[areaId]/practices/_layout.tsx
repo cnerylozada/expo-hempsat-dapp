@@ -16,7 +16,7 @@ export default function PracticesLayout() {
         name="register-practice"
         options={{ title: "Register your practice" }}
       />
-      <Stack.Screen name="[practiceId]" />
+      <Stack.Screen name="[practiceId]" options={{ title: "Your practice" }} />
     </Stack>
   );
 }

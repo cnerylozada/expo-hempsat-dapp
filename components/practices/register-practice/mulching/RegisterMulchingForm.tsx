@@ -4,7 +4,7 @@ import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Stepper } from "@/components/shared/Stepper";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import type { CreateMulchingInput } from "@/server/models/practices";
+import type { CreateMulchingInput } from "@/server/models/practices_type/mulching";
 import { registerMulchingPracticeInArea } from "@/server/practices_type/mulching";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";

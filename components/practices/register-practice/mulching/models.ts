@@ -1,9 +1,11 @@
 import type {
-  CoverageLevel,
-  FertilizerType,
   MaterialSource,
   MaterialState,
   MulchMaterial,
+} from "@/server/models/practices_type/mulching";
+import type {
+  CoverageLevel,
+  FertilizerType,
   TillageTool,
 } from "@/server/models/practices";
 

@@ -1,23 +1,17 @@
-import type { RegisterPracticeInput } from "@/components/practices/register-practice/mulching/schemas";
 import type { Crop, TillagePractice } from "@/server/models/farms";
+import type {
+  IMulchingDetails,
+  IRawMulchingDetails,
+} from "@/server/models/practices_type/mulching";
 
+// Column types of the practices table (coverage_level is also used by mulching_practices).
 export type PracticeType = "mulching" | "organic_amendments" | "cover_crops";
-
-export type MulchMaterial =
-  "crop_residue" | "straw_or_hay" | "leaves_and_cuttings" | "other";
-
-export type MaterialState = "fresh_green" | "dry";
-
-export type MaterialSource = "this_farm" | "brought_in";
 
 export type CoverageLevel = "all" | "about_half" | "small_part";
 
 export type FertilizerType = "urea" | "npk" | "other";
 
 export type TillageTool = "hand_hoe" | "animal_plow" | "tractor";
-
-// baselineEvents only decides which groups the form shows, it is not sent.
-export type CreateMulchingInput = Omit<RegisterPracticeInput, "baselineEvents">;
 
 export interface IRawPracticeSummary {
   id: string;
@@ -37,4 +31,20 @@ export interface IPracticeSummary extends Omit<
   finishedAt: Date | null; // null while the practice is still active
   tillagePractice: TillagePractice;
   createdAt: Date;
+}
+
+// `details` is the only part that changes per practice type (each type has its
+// own table); add ICoverCropsDetails and the others to these unions later.
+export type IRawPracticeDetails = IRawMulchingDetails;
+export type IPracticeDetails = IMulchingDetails;
+
+// The practices row plus its details and the signed photo urls.
+export interface IRawPractice extends Omit<IRawPracticeSummary, "created_at"> {
+  details: IRawPracticeDetails;
+  photoList: string[];
+}
+
+export interface IPractice extends Omit<IPracticeSummary, "createdAt"> {
+  details: IPracticeDetails;
+  photoList: string[];
 }

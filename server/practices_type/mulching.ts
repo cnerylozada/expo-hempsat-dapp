@@ -1,5 +1,6 @@
 import { throwIfNotOk } from "@/server/http";
-import { CreateMulchingInput } from "@/server/models/practices";
+import { IPractice, IRawPractice } from "@/server/models/practices";
+import { CreateMulchingInput } from "@/server/models/practices_type/mulching";
 import { appendPhotos } from "@/server/utils";
 
 export const getMulchingPracticeById = async (
@@ -16,6 +17,30 @@ export const getMulchingPracticeById = async (
   );
 
   await throwIfNotOk(response);
+
+  const rawPractice: IRawPractice = await response.json();
+  const practice: IPractice = {
+    id: rawPractice.id,
+    type: rawPractice.type,
+    crop: rawPractice.crop,
+    startedAt: new Date(rawPractice.started_at),
+    finishedAt: rawPractice.finished_at
+      ? new Date(rawPractice.finished_at)
+      : null,
+    tillagePractice: rawPractice.tillage_practice,
+    details: {
+      material: rawPractice.details.material,
+      materialOther: rawPractice.details.material_other,
+      materialState: rawPractice.details.material_state,
+      source: rawPractice.details.source,
+      sourceDescription: rawPractice.details.source_description,
+      mulchAmountInKg: rawPractice.details.mulch_amount_in_kg,
+      coverage: rawPractice.details.coverage,
+    },
+    photoList: rawPractice.photoList,
+  };
+
+  return practice;
 };
 
 export const registerMulchingPracticeInArea = async (

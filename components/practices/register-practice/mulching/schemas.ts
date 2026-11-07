@@ -1,11 +1,13 @@
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
 import { CROPS, type Crop } from "@/server/models/farms";
 import {
-  type CoverageLevel,
-  type FertilizerType,
   type MaterialSource,
   type MaterialState,
   type MulchMaterial,
+} from "@/server/models/practices_type/mulching";
+import {
+  type CoverageLevel,
+  type FertilizerType,
   type TillageTool,
 } from "@/server/models/practices";
 import { z } from "zod";
