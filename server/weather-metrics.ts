@@ -3,7 +3,7 @@ import { fetchWeatherApi } from "openmeteo";
 
 const FORECAST_DAYS = 5;
 
-export const fetchFiveDayForecast = async (
+export const getFiveDayForecastList = async (
   latitude: number,
   longitude: number,
 ): Promise<IForecast[]> => {

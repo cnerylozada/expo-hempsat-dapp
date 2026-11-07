@@ -62,7 +62,7 @@ export const getAreaById = async (
   return areaDetail;
 };
 
-export const addNewAreaInFarm = async (
+export const registerAreaInFarm = async (
   token: string | null,
   farmId: string,
   areaBody: CreateAreaInput,

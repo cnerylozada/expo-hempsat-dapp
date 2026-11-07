@@ -14,7 +14,7 @@ import { StatusBanner } from "@/components/shared/StatusBanner";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import { usePhoto } from "@/providers/PhotoProvider";
-import { createFarm } from "@/server/farms";
+import { registerFarm } from "@/server/farms";
 import { CreateFarmInput } from "@/server/models/farms";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -60,7 +60,7 @@ export default function CreateFarm() {
   });
 
   const mutation = useAuthedMutation({
-    mutationFn: (data: CreateFarmInput) => createFarm(token, data),
+    mutationFn: (data: CreateFarmInput) => registerFarm(token, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.farms.myFarms });
       reset();

@@ -5,7 +5,7 @@ import { Stepper } from "@/components/shared/Stepper";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import type { CreateMulchingInput } from "@/server/models/practices";
-import { addNewMulchingInArea } from "@/server/practices";
+import { registerMulchingPracticeInArea } from "@/server/practices_type/mulching";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
@@ -77,7 +77,7 @@ export const RegisterMulchingForm = ({
 
   const mutation = useAuthedMutation({
     mutationFn: (data: CreateMulchingInput) =>
-      addNewMulchingInArea(token, areaId, data),
+      registerMulchingPracticeInArea(token, areaId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.practices.byAreaId(areaId),

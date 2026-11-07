@@ -7,7 +7,7 @@ import { polygonCenter } from "@/components/shared/utils";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import { getMyFarmById } from "@/server/farms";
-import { fetchFiveDayForecast } from "@/server/weather-metrics";
+import { getFiveDayForecastList } from "@/server/weather-metrics";
 import { useQuery } from "@tanstack/react-query";
 import { useGlobalSearchParams } from "expo-router";
 import { View } from "react-native";
@@ -40,7 +40,7 @@ export default function FarmConditions() {
     queryKey: queryKeys.weather.forecast,
     queryFn: () => {
       if (!center) throw new Error("Farm not found");
-      return fetchFiveDayForecast(center.latitude, center.longitude);
+      return getFiveDayForecastList(center.latitude, center.longitude);
     },
     enabled: !!center,
   });

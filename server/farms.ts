@@ -40,7 +40,7 @@ export const getMyFarmById = async (token: string | null, id: string) => {
   return farm;
 };
 
-export const createFarm = async (
+export const registerFarm = async (
   token: string | null,
   farmBody: CreateFarmInput,
 ) => {

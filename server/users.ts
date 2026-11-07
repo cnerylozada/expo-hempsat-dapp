@@ -13,7 +13,7 @@ export const getMyUser = async (token: string | null) => {
   return user;
 };
 
-export const saveUserIdentification = async (
+export const registerUserIdentification = async (
   token: string | null,
   inquiryId: string,
 ) => {

@@ -23,7 +23,7 @@ import { PhotoListField } from "@/components/shared/PhotoListField";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import { addNewAreaInFarm, getAreaListByFarmId } from "@/server/areas";
+import { registerAreaInFarm, getAreaListByFarmId } from "@/server/areas";
 import { CreateAreaInput } from "@/server/models/farms";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -82,7 +82,7 @@ export default function RegisterAreaForm() {
 
   const mutation = useAuthedMutation({
     mutationFn: (data: CreateAreaInput) =>
-      addNewAreaInFarm(token, farmId, data),
+      registerAreaInFarm(token, farmId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.areas.byFarmId(farmId),

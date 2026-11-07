@@ -6,7 +6,7 @@ import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Text } from "@/components/ui/text";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import { getMyUser, saveUserIdentification } from "@/server/users";
+import { getMyUser, registerUserIdentification } from "@/server/users";
 import { useQueryClient } from "@tanstack/react-query";
 import { Redirect, useRouter } from "expo-router";
 import { useState } from "react";
@@ -35,7 +35,7 @@ export default function ValidateIDCardScreen() {
   const queryClient = useQueryClient();
 
   const mutation = useAuthedMutation({
-    mutationFn: (id: string) => saveUserIdentification(token, id),
+    mutationFn: (id: string) => registerUserIdentification(token, id),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: queryKeys.users.myUser,
