@@ -52,7 +52,7 @@ export const getAreaById = async (
     name: rawAreaDetail.name,
     description: rawAreaDetail.description,
     boundaries: rawAreaDetail.boundaries,
-    photos: rawAreaDetail.photos,
+    photoList: rawAreaDetail.photoList,
     tillagePractice: rawAreaDetail.tillage_practice,
     crop: rawAreaDetail.crop,
     monthsUnderPractice: rawAreaDetail.months_under_practice,
@@ -65,21 +65,23 @@ export const getAreaById = async (
 export const registerAreaInFarm = async (
   token: string | null,
   farmId: string,
-  areaBody: CreateAreaInput,
+  requestBody: CreateAreaInput,
 ) => {
   const formData = new FormData();
-  formData.append("name", areaBody.name);
-  formData.append("description", areaBody.description);
-  formData.append("tillagePractice", areaBody.tillagePractice);
-  formData.append("crop", areaBody.crop);
+  formData.append("name", requestBody.name);
+  formData.append("description", requestBody.description);
+  formData.append("tillagePractice", requestBody.tillagePractice);
+  formData.append("crop", requestBody.crop);
   formData.append(
     "monthsUnderPractice",
-    String(areaBody.yearsUnderPractice * 12 + areaBody.monthsUnderPractice),
+    String(
+      requestBody.yearsUnderPractice * 12 + requestBody.monthsUnderPractice,
+    ),
   );
-  formData.append("boundaries", JSON.stringify(areaBody.boundaries));
-  formData.append("attestationSignature", areaBody.attestationSignature!);
+  formData.append("boundaries", JSON.stringify(requestBody.boundaries));
+  formData.append("attestationSignature", requestBody.attestationSignature!);
 
-  appendPhotos(formData, "photoList", areaBody.photoList, "area");
+  appendPhotos(formData, "photoList", requestBody.photoList, "area");
 
   const response = await fetch(
     `${process.env.EXPO_PUBLIC_API_URL}/areas/${farmId}`,

@@ -21,10 +21,10 @@ type PhotoListItem = {
   fileSizeInMB: number;
 };
 
-type PhotoListErrors = FieldErrors<{ photos: PhotoListItem[] }>["photos"];
+type PhotoListErrors = FieldErrors<{ photoList: PhotoListItem[] }>["photoList"];
 
 export type PhotoListFieldProps = {
-  photos: PhotoListItem[];
+  photoList: PhotoListItem[];
   maxPhotos: number;
   errors?: PhotoListErrors;
   onRemovePhoto: (index: number) => void;
@@ -32,7 +32,7 @@ export type PhotoListFieldProps = {
 };
 
 export function PhotoListField({
-  photos,
+  photoList,
   maxPhotos,
   errors,
   onRemovePhoto,
@@ -54,7 +54,7 @@ export function PhotoListField({
       />
 
       <Box className="gap-4">
-        {photos.map((photo, index) => {
+        {photoList.map((photo, index) => {
           const photoError = errors?.[index];
           const messages = [
             photoError?.message,
@@ -107,7 +107,7 @@ export function PhotoListField({
         })}
 
         <View className="gap-1">
-          {photos.length < maxPhotos && (
+          {photoList.length < maxPhotos && (
             <AppButton
               text="Take a photo"
               icon="camera-outline"

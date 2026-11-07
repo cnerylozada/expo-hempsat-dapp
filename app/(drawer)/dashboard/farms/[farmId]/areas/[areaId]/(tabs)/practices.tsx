@@ -24,18 +24,36 @@ export default function AreaPractices() {
 
   if (isLoading || isRefetching) return <LoadingScreen />;
 
+  // A practice with no finish date is still running; only one at a time.
+  const hasActivePractice = data?.some((p) => p.finishedAt === null) ?? false;
+
   return (
     <View className="flex-1 gap-6">
-      <Link
-        href={{
-          pathname:
-            "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/practices/register-summary",
-          params: { farmId, areaId },
-        }}
-        asChild
-      >
-        <AppButton text="Start a new practice" icon="add-circle-outline" />
-      </Link>
+      {hasActivePractice ? (
+        <View className="gap-3">
+          <AppButton
+            text="Start a new practice"
+            icon="add-circle-outline"
+            disabled
+          />
+          <StatusBanner
+            theme="warning"
+            title="A practice is in progress"
+            description="Finish it before starting a new one."
+          />
+        </View>
+      ) : (
+        <Link
+          href={{
+            pathname:
+              "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/practices/register-summary",
+            params: { farmId, areaId },
+          }}
+          asChild
+        >
+          <AppButton text="Start a new practice" icon="add-circle-outline" />
+        </Link>
+      )}
 
       {isError && (
         <StatusBanner

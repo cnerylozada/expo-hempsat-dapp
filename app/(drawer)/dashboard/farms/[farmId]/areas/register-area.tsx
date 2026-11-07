@@ -218,7 +218,7 @@ export default function RegisterAreaForm() {
 
         <PhotoListField
           label="Upload photos of this area"
-          photos={fields}
+          photoList={fields}
           maxPhotos={MAX_AREA_PHOTOS}
           errors={errors.photoList}
           onRemovePhoto={remove}

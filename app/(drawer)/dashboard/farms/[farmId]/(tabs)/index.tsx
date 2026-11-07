@@ -96,10 +96,10 @@ export default function MyFarm() {
         )}
       </View>
 
-      <View className="flex-1">
-        <SectionTitle title="Areas defined in this farm" icon="flower" />
+      <View className="flex-1 gap-6">
+        <View className="gap-3">
+          <SectionTitle title="Areas defined in this farm" icon="flower" />
 
-        <View className="mt-3 mb-6">
           <Link
             href={{
               pathname:

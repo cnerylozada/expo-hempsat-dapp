@@ -75,7 +75,7 @@ export interface IRawAreaDetail extends Pick<
   tillage_practice: TillagePractice;
   months_under_practice: number;
   attestation_signature: string;
-  photos: string[];
+  photoList: string[];
 }
 
 export interface IAreaDetail extends Omit<

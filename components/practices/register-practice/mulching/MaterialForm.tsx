@@ -176,7 +176,7 @@ export const MaterialForm = ({
 
       <PhotoListField
         label="Photos of the mulch"
-        photos={fields}
+        photoList={fields}
         maxPhotos={MAX_MULCH_PHOTOS}
         errors={errors.photoList}
         onRemovePhoto={remove}

@@ -97,7 +97,7 @@ export default function CreateFarm() {
 
         <PhotoListField
           label="Upload photos of title deeds"
-          photos={fields}
+          photoList={fields}
           maxPhotos={MAX_TITLE_DEED_PHOTOS}
           errors={errors.titleDeedPhotoList}
           onRemovePhoto={remove}

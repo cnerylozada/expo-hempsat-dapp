@@ -2,37 +2,53 @@ import { throwIfNotOk } from "@/server/http";
 import { CreateMulchingInput } from "@/server/models/practices";
 import { appendPhotos } from "@/server/utils";
 
+export const getMulchingPracticeById = async (
+  token: string | null,
+  areaId: string,
+  practiceId: string,
+) => {
+  const response = await fetch(
+    `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/mulching/${practiceId}`,
+    {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+
+  await throwIfNotOk(response);
+};
+
 export const registerMulchingPracticeInArea = async (
   token: string | null,
   areaId: string,
-  mulchingBody: CreateMulchingInput,
+  requestBody: CreateMulchingInput,
 ) => {
   const formData = new FormData();
-  formData.append("crop", mulchingBody.crop);
-  if (mulchingBody.plantedAt) {
-    formData.append("plantedAt", mulchingBody.plantedAt.toISOString());
+  formData.append("crop", requestBody.crop);
+  if (requestBody.plantedAt) {
+    formData.append("plantedAt", requestBody.plantedAt.toISOString());
   }
-  formData.append("startedAt", mulchingBody.startedAt.toISOString());
-  formData.append("material", mulchingBody.material);
-  if (mulchingBody.material === "other" && mulchingBody.materialOther) {
-    formData.append("materialOther", mulchingBody.materialOther);
+  formData.append("startedAt", requestBody.startedAt.toISOString());
+  formData.append("material", requestBody.material);
+  if (requestBody.material === "other" && requestBody.materialOther) {
+    formData.append("materialOther", requestBody.materialOther);
   }
-  formData.append("materialState", mulchingBody.materialState);
-  formData.append("source", mulchingBody.source);
-  if (mulchingBody.source === "brought_in" && mulchingBody.sourceDescription) {
-    formData.append("sourceDescription", mulchingBody.sourceDescription);
+  formData.append("materialState", requestBody.materialState);
+  formData.append("source", requestBody.source);
+  if (requestBody.source === "brought_in" && requestBody.sourceDescription) {
+    formData.append("sourceDescription", requestBody.sourceDescription);
   }
-  formData.append("mulchAmountInKg", String(mulchingBody.mulchAmountInKg));
-  formData.append("coverage", mulchingBody.coverage);
-  if (mulchingBody.tillage) {
-    formData.append("tillage", JSON.stringify(mulchingBody.tillage));
+  formData.append("mulchAmountInKg", String(requestBody.mulchAmountInKg));
+  formData.append("coverage", requestBody.coverage);
+  if (requestBody.tillage) {
+    formData.append("tillage", JSON.stringify(requestBody.tillage));
   }
-  if (mulchingBody.fertilizer) {
-    formData.append("fertilizer", JSON.stringify(mulchingBody.fertilizer));
+  if (requestBody.fertilizer) {
+    formData.append("fertilizer", JSON.stringify(requestBody.fertilizer));
   }
   formData.append("attestationSignature", "xxx");
 
-  appendPhotos(formData, "photoList", mulchingBody.photoList, "mulching");
+  appendPhotos(formData, "photoList", requestBody.photoList, "mulching");
 
   const response = await fetch(
     `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/mulching`,

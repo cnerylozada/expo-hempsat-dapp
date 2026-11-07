@@ -15,19 +15,6 @@ import { useGlobalSearchParams, useNavigation } from "expo-router";
 import { useEffect } from "react";
 import { ScrollView } from "react-native";
 
-const plural = (count: number, unit: string) =>
-  `${count} ${unit}${count === 1 ? "" : "s"}`;
-
-// The server keeps the time under practice as one total number of months.
-const formatTimeUnderPractice = (totalMonths: number) => {
-  const years = Math.floor(totalMonths / 12);
-  const months = totalMonths % 12;
-  const parts = [];
-  if (years) parts.push(plural(years, "year"));
-  if (months) parts.push(plural(months, "month"));
-  return parts.length ? parts.join(", ") : "Less than a month";
-};
-
 export default function AreaDetail() {
   const { farmId, areaId } = useGlobalSearchParams<{
     farmId: string;
@@ -84,16 +71,16 @@ export default function AreaDetail() {
                 value={TILLAGE_PRACTICES[area.tillagePractice].label}
               />
               <FieldRow
-                label="Practicing"
-                value={formatTimeUnderPractice(area.monthsUnderPractice)}
+                label="Months practicing"
+                value={String(area.monthsUnderPractice)}
               />
               <FieldRow label="Registered" value={formatDate(area.createdAt)} />
             </Box>
 
-            {area.photos.length > 0 && (
+            {area.photoList.length > 0 && (
               <>
                 <SectionTitle title="Photos" icon="images-outline" />
-                <PhotoGallery uris={area.photos} />
+                <PhotoGallery uris={area.photoList} />
               </>
             )}
           </>

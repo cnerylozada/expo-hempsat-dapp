@@ -3,11 +3,11 @@
 export const appendPhotos = (
   formData: FormData,
   fieldName: string,
-  photos: { uri: string }[],
+  photoList: { uri: string }[],
   namePrefix: string,
 ) => {
   const timestamp = Date.now();
-  photos.forEach((photo, index) => {
+  photoList.forEach((photo, index) => {
     const extension = photo.uri.split(".").pop() ?? "jpg";
     formData.append(fieldName, {
       uri: photo.uri,

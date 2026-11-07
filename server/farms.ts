@@ -42,16 +42,16 @@ export const getMyFarmById = async (token: string | null, id: string) => {
 
 export const registerFarm = async (
   token: string | null,
-  farmBody: CreateFarmInput,
+  requestBody: CreateFarmInput,
 ) => {
   const formData = new FormData();
-  formData.append("name", String(farmBody.name));
-  formData.append("boundaries", JSON.stringify(farmBody.boundaries));
+  formData.append("name", String(requestBody.name));
+  formData.append("boundaries", JSON.stringify(requestBody.boundaries));
 
   appendPhotos(
     formData,
     "photoList",
-    farmBody.titleDeedPhotoList,
+    requestBody.titleDeedPhotoList,
     "title-deed",
   );
 

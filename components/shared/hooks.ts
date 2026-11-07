@@ -7,7 +7,7 @@ export type UseCameraPhotosOptions = {
   // A getter rather than a number: it runs inside the focus callback, so it
   // must read the form's current value, not the one from the last render.
   getPhotoCount: () => number;
-  onAddPhotos: (photos: IPhotoItem[]) => void;
+  onAddPhotos: (photoList: IPhotoItem[]) => void;
 };
 
 // The camera route is a separate screen, so photos come back through
