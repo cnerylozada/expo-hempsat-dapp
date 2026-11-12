@@ -1,4 +1,5 @@
 import type { FlowStep } from "@/components/shared/FlowProgress";
+import type Ionicons from "@expo/vector-icons/Ionicons";
 import type { PracticeType } from "@/server/models/practices";
 
 export type PracticeInfo = {
@@ -41,15 +42,46 @@ export const PRACTICE_RULES = [
   "Once you sign it, the start of the practice can't be changed.",
 ];
 
+// Why the app offers only these practices, for WhyPracticesSheet.
+export const WHY_THESE_PRACTICES: {
+  icon: React.ComponentProps<typeof Ionicons>["name"];
+  title: string;
+  description: string;
+}[] = [
+  {
+    icon: "checkmark-circle-outline",
+    title: "Easy to start",
+    description: "Use what you already have. No special tools or machines.",
+  },
+  {
+    icon: "globe-outline",
+    title: "Works on any farm",
+    description:
+      "The same chance for every farmer, in Peru, India or Kenya, on your own land.",
+  },
+  {
+    icon: "time-outline",
+    title: "Quick to begin",
+    description: "Start counting toward credits from your very first season.",
+  },
+  {
+    icon: "layers-outline",
+    title: "Several wins in one",
+    description:
+      "Each practice also counts no burning, less plowing and less chemical fertilizer.",
+  },
+];
+
 export const PRACTICES: PracticeInfo[] = [
   {
     id: "mulching",
-    name: "Mulching",
-    summary: "Cover the soil with residue, straw or leaves.",
+    name: "Mulch & keep crop residue",
+    summary:
+      "Cover the soil with residue, straw or leaves instead of burning them.",
     info: {
-      title: "What is mulching?",
+      title: "Mulch & keep crop residue",
       about:
-        "You cover the bare soil with crop residue, straw or leaves. The cover keeps water in, holds the soil in place and slowly feeds it.",
+        "You cover bare soil with crop residue, straw or leaves, and you keep your residue instead of burning it. The cover keeps water in, holds the soil in place and slowly feeds it.",
       benefits: [
         "Less water lost from the soil.",
         "Rain and wind carry less soil away.",
@@ -65,19 +97,20 @@ export const PRACTICES: PracticeInfo[] = [
   },
   {
     id: "organic_amendments",
-    name: "Organic amendments",
-    summary: "Add compost or manure to feed the soil.",
+    name: "Compost & manure",
+    summary:
+      "Feed the soil with compost or manure instead of chemical fertilizer.",
     info: {
-      title: "What are organic amendments?",
+      title: "Compost & manure",
       about:
-        "You spread compost, manure or other organic matter on the soil. It adds nutrients and gives the soil life a place to grow.",
+        "You spread compost or manure on the soil. It feeds the soil and replaces part of your chemical fertilizer.",
       benefits: [
-        "Richer soil with more organic matter.",
-        "Plants get nutrients over a longer time.",
-        "Soil holds water better.",
+        "Feeds the living soil.",
+        "Holds more water.",
+        "Less chemical fertilizer needed.",
       ],
       asks: [
-        { label: "Type", value: "Compost or manure" },
+        { label: "What", value: "Compost or manure" },
         { label: "Amount", value: "Kg or tonnes" },
         { label: "Coverage", value: "How much ground" },
         { label: "Photos", value: "1 to 10" },
@@ -86,20 +119,21 @@ export const PRACTICES: PracticeInfo[] = [
   },
   {
     id: "cover_crops",
-    name: "Cover crops",
-    summary: "Grow plants that protect the soil between harvests.",
+    name: "Cover crops & beans",
+    summary: "Grow beans, clover or other plants between or with your crops.",
     info: {
-      title: "What are cover crops?",
+      title: "Cover crops & beans",
       about:
-        "You sow plants that are not for harvest between your main crops. Their roots and leaves protect the soil while it rests.",
+        "You grow beans, clover or other plants between harvests or alongside your crop. Their roots and leaves protect and feed the soil.",
       benefits: [
-        "Roots hold the soil in place.",
-        "Fewer weeds between harvests.",
-        "Some plants add nitrogen back to the soil.",
+        "The soil is never left bare.",
+        "Beans and clover add nitrogen for free.",
+        "Fewer weeds come up.",
       ],
       asks: [
-        { label: "Species", value: "What you sowed" },
-        { label: "Sowing date", value: "When you sowed" },
+        { label: "Plants", value: "Which ones" },
+        { label: "Seed", value: "Kg or tonnes" },
+        { label: "Sown on", value: "The date" },
         { label: "Coverage", value: "How much ground" },
         { label: "Photos", value: "1 to 10" },
       ],
