@@ -1,13 +1,13 @@
-import { AppNumberInput } from "@/components/shared/AppNumberInput";
-import { AppTextInput } from "@/components/shared/AppTextInput";
 import { AppCheckbox } from "@/components/shared/AppCheckbox";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
+import { AppNumberInput } from "@/components/shared/AppNumberInput";
+import { AppTextInput } from "@/components/shared/AppTextInput";
 import { Text } from "@/components/ui/text";
 import {
   Control,
   Controller,
-  useWatch,
   UseFormSetValue,
+  useWatch,
 } from "react-hook-form";
 import { View } from "react-native";
 import {
@@ -16,7 +16,6 @@ import {
   coverageOptions,
   fertilizerTypeOptions,
   tillageTimesOptions,
-  tillageToolOptions,
 } from "./models";
 import type { RegisterPracticeInput } from "./schemas";
 
@@ -97,19 +96,6 @@ export const BaselineForm = ({
               <AppChipGroup
                 label="How many times?"
                 options={tillageTimesOptions}
-                value={value}
-                onChange={onChange}
-                errorMessage={error?.message}
-              />
-            )}
-          />
-          <Controller
-            control={control}
-            name="tillage.tool"
-            render={({ field: { value, onChange }, fieldState: { error } }) => (
-              <AppChipGroup
-                label="What did you use?"
-                options={tillageToolOptions}
                 value={value}
                 onChange={onChange}
                 errorMessage={error?.message}

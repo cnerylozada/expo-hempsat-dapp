@@ -1,15 +1,14 @@
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
 import { CROPS, type Crop } from "@/server/models/farms";
 import {
+  type CoverageLevel,
+  type FertilizerType,
+} from "@/server/models/practices";
+import {
   type MaterialSource,
   type MaterialState,
   type MulchMaterial,
 } from "@/server/models/practices_type/mulching";
-import {
-  type CoverageLevel,
-  type FertilizerType,
-  type TillageTool,
-} from "@/server/models/practices";
 import { z } from "zod";
 import {
   BASELINE_EVENTS,
@@ -20,7 +19,6 @@ import {
   MATERIAL_STATES,
   MAX_MULCH_PHOTOS,
   MULCH_MATERIALS,
-  TILLAGE_TOOLS,
   tillageTimes,
 } from "./models";
 
@@ -88,10 +86,6 @@ export const registerPracticeSchema = z
         times: z.literal(tillageTimes, {
           message: "How many times is required",
         }),
-        tool: z.enum(
-          Object.keys(TILLAGE_TOOLS) as [TillageTool, ...TillageTool[]],
-          { message: "What you used is required" },
-        ),
         area: z.enum(
           Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]],
           { message: "How much of the area is required" },

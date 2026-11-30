@@ -1,13 +1,9 @@
+import type { CoverageLevel, FertilizerType } from "@/server/models/practices";
 import type {
   MaterialSource,
   MaterialState,
   MulchMaterial,
 } from "@/server/models/practices_type/mulching";
-import type {
-  CoverageLevel,
-  FertilizerType,
-  TillageTool,
-} from "@/server/models/practices";
 
 export const MULCH_MATERIALS: Record<MulchMaterial, string> = {
   crop_residue: "Crop residue",
@@ -36,7 +32,6 @@ export const BASELINE_EVENTS = {
   tillage: "Plowed or hoed",
   fertilizer: "Chemical fertilizer",
   burning: "Burned something",
-  compostOrManure: "Compost or manure",
   none: "None of these",
 } as const;
 export type BaselineEvent = keyof typeof BASELINE_EVENTS;
@@ -47,12 +42,6 @@ export const TILLAGE_TIMES = {
   3: "3 or more",
 } as const;
 export type TillageTimes = keyof typeof TILLAGE_TIMES;
-
-export const TILLAGE_TOOLS: Record<TillageTool, string> = {
-  hand_hoe: "Hand hoe",
-  animal_plow: "Animal plow",
-  tractor: "Tractor",
-};
 
 export const FERTILIZER_TYPES: Record<FertilizerType, string> = {
   urea: "Urea",
@@ -87,10 +76,6 @@ export const tillageTimesOptions = tillageTimes.map((value) => ({
   value,
   label: TILLAGE_TIMES[value],
 }));
-
-export const tillageToolOptions = (
-  Object.keys(TILLAGE_TOOLS) as TillageTool[]
-).map((value) => ({ value, label: TILLAGE_TOOLS[value] }));
 
 export const fertilizerTypeOptions = (
   Object.keys(FERTILIZER_TYPES) as FertilizerType[]

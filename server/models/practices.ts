@@ -11,8 +11,6 @@ export type CoverageLevel = "all" | "about_half" | "small_part";
 
 export type FertilizerType = "urea" | "npk" | "other";
 
-export type TillageTool = "hand_hoe" | "animal_plow" | "tractor";
-
 export interface IRawPracticeSummary {
   id: string;
   type: PracticeType;

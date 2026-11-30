@@ -10,8 +10,6 @@ import {
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MULCH_MATERIALS,
-  TILLAGE_TIMES,
-  TILLAGE_TOOLS,
 } from "./models";
 import type { RegisterPracticeInput } from "./schemas";
 
@@ -50,12 +48,6 @@ export const ReviewAndSignStep = ({
       <FieldRow label="Photos" value={`${values.photoList.length}`} />
       {values.baselineEvents.includes("none") && (
         <FieldRow label="Since baseline" value={BASELINE_EVENTS.none} />
-      )}
-      {values.tillage && (
-        <FieldRow
-          label="Plowed or hoed"
-          value={`${TILLAGE_TIMES[values.tillage.times]}x, ${TILLAGE_TOOLS[values.tillage.tool].toLowerCase()}, ${COVERAGE_LEVELS[values.tillage.area].toLowerCase()}`}
-        />
       )}
       {values.fertilizer && (
         <FieldRow
