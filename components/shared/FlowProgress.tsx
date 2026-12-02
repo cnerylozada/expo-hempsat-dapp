@@ -92,7 +92,7 @@ const List = ({
             )}
           </Box>
 
-          <Box className={`flex-1 gap-0.5 ${isLast ? "" : "pb-5"}`}>
+          <Box className={`flex-1 gap-1 ${isLast ? "" : "pb-6"}`}>
             <Text bold className="text-foreground">
               {step.title}
             </Text>
@@ -128,7 +128,7 @@ const Compact = ({
 
     <Box className="flex-row">
       {steps.map((step, index) => (
-        <Box key={step.title} className="flex-1 items-center gap-0.5">
+        <Box key={step.title} className="flex-1 items-center gap-1">
           <Text
             size="sm"
             bold

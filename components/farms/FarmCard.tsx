@@ -1,5 +1,3 @@
-import { Icon } from "@/components/ui/icon";
-import { ChevronRight } from "lucide-react-native";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
@@ -30,15 +28,11 @@ export const FarmCard = ({
         className="h-40 w-full"
       />
 
-      <Box className="flex-row items-center gap-4 p-4">
-        <Box className="flex-1 gap-1.5">
-          <FieldRow label="Name" value={name} emphasis truncate />
-          <FieldRow label="Parcel ID" value={parcelId} emphasis />
-          <FieldRow label="Address" value={address} truncate />
-          <FieldRow label="Country" value={country} />
-        </Box>
-
-        <Icon as={ChevronRight} size="md" className="text-muted-foreground" />
+      <Box className="gap-2 p-4">
+        <FieldRow label="Name" value={name} emphasis truncate />
+        <FieldRow label="Parcel ID" value={parcelId} emphasis />
+        <FieldRow label="Address" value={address} truncate />
+        <FieldRow label="Country" value={country} />
       </Box>
     </Pressable>
   );

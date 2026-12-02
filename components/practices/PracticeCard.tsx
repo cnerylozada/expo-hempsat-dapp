@@ -44,7 +44,7 @@ export const PracticeCard = ({
         <PracticeLabel name={practice.name} color={PRACTICE_COLORS[type]} />
 
         {isActive && (
-          <Box className="flex-row items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1">
+          <Box className="flex-row items-center gap-2 rounded-full bg-primary/10 px-3 py-1">
             <Box className="h-2 w-2 rounded-full bg-primary" />
             <Text size="xs" bold className="text-primary">
               In progress

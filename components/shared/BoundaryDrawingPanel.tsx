@@ -35,7 +35,7 @@ export type BoundaryDrawingPanelProps = {
 
 // "LABEL value" inline; `flex-1` keeps both stats aligned as two columns.
 const InfoItem = ({ label, value }: { label: string; value: string }) => (
-  <Box className="flex-1 flex-row items-baseline gap-1.5">
+  <Box className="flex-1 flex-row items-baseline gap-2">
     <Text size="2xs" className="uppercase tracking-wide text-muted-foreground">
       {label}
     </Text>
@@ -71,7 +71,7 @@ export const BoundaryDrawingPanel = ({
       <TouchableOpacity
         onPress={onCycleMapType}
         accessibilityRole="button"
-        className="flex-row items-center gap-1.5 self-end rounded-full border border-border bg-background/80 px-3 py-2"
+        className="flex-row items-center gap-2 self-end rounded-full border border-border bg-background/80 px-3 py-2"
       >
         <Icon
           as={MAP_TYPE_DISPLAY[mapType].icon}

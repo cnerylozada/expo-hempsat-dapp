@@ -59,7 +59,7 @@ export function AppChipGroup<T extends string | number>({
               onPress={() => onChange(option.value)}
               accessibilityRole="radio"
               accessibilityState={{ checked: isSelected }}
-              className={`rounded-full border px-4 py-2.5 active:opacity-70 ${
+              className={`rounded-full border px-4 py-3 active:opacity-70 ${
                 isSelected
                   ? "border-primary bg-primary/10"
                   : "border-border bg-card"

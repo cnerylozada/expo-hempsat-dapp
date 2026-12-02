@@ -13,7 +13,7 @@ export type ReasonRowProps = {
 
 const SIZES = {
   md: {
-    row: "items-start gap-2.5",
+    row: "items-start gap-3",
     circle: "h-8 w-8",
     icon: "sm",
     title: "sm",
@@ -45,7 +45,7 @@ export function ReasonRow({
       >
         <Icon as={icon} size={s.icon} className="text-primary" />
       </Box>
-      <Box className="flex-1 gap-0.5">
+      <Box className="flex-1 gap-1">
         <Text size={s.title} bold className="text-foreground">
           {title}
         </Text>

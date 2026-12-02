@@ -1,4 +1,3 @@
-import { CirclePlus, RefreshCw } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { FarmCard } from "@/components/farms/FarmCard";
 import { LoadingScreen } from "@/components/LoadingScreen";
@@ -9,8 +8,13 @@ import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import { getMyFarmList } from "@/server/farms";
 import { Link } from "expo-router";
+import { CirclePlus, RefreshCw } from "lucide-react-native";
 import { FlatList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+// The space between cards is its own view: a `gap` in the list's content
+// container did not show up next to the inline paddingBottom.
+const CardSeparator = () => <View className="h-6" />;
 
 export default function FarmsScreen() {
   const { token } = useAuth();
@@ -51,8 +55,8 @@ export default function FarmsScreen() {
           ) : (
             <FlatList
               className="flex-1"
-              contentContainerClassName="gap-6"
               contentContainerStyle={{ paddingBottom: bottom }}
+              ItemSeparatorComponent={CardSeparator}
               data={data}
               keyExtractor={(item) => item.id}
               renderItem={({ item }) => (

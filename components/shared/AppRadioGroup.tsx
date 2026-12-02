@@ -73,7 +73,7 @@ export function AppRadioGroup<T extends string>({
                 )}
               </RadioIndicator>
 
-              <Box className="flex-1 gap-0.5">
+              <Box className="flex-1 gap-1">
                 <RadioLabel className={isSelected ? "text-primary" : undefined}>
                   {option.label}
                 </RadioLabel>

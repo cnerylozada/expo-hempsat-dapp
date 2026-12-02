@@ -17,7 +17,7 @@ import { Text } from "@/components/ui/text";
 import { IAreaSummary } from "@/server/models/farms";
 
 const Stat = ({ icon, text }: { icon: LucideIcon; text: string }) => (
-  <Box className="flex-row items-center gap-1.5 rounded-full bg-muted px-2.5 py-1">
+  <Box className="flex-row items-center gap-2 rounded-full bg-muted px-3 py-1">
     <Icon as={icon} size="sm" className="text-muted-foreground" />
     <Text size="xs" className="text-foreground">
       {text}
@@ -47,7 +47,7 @@ export const AreaCard = ({
             <Icon as={Leaf} size="lg" className="text-primary" />
           </Box>
 
-          <Box className="flex-1 gap-0.5">
+          <Box className="flex-1 gap-1">
             <Text bold numberOfLines={1} className="text-foreground">
               {name}
             </Text>

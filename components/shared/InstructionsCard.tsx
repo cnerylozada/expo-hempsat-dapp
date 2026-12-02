@@ -25,9 +25,9 @@ export function InstructionsCard({
         </Text>
       </Box>
 
-      <Box className="gap-2.5">
+      <Box className="gap-3">
         {items.map((item, index) => (
-          <Box key={index} className="flex-row items-start gap-2.5">
+          <Box key={index} className="flex-row items-start gap-3">
             <Box className="h-5 w-5 items-center justify-center rounded-full bg-muted">
               <Text size="xs" bold className="text-muted-foreground">
                 {index + 1}

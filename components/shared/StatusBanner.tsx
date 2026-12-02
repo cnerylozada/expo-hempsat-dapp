@@ -74,7 +74,7 @@ export function StatusBanner({
       <Box className="flex-1 flex-row items-start gap-3 p-3">
         <Icon as={icon} size="md" className={tint} />
 
-        <Box className="flex-1 gap-0.5">
+        <Box className="flex-1 gap-1">
           <Text bold className="text-foreground">
             {title}
           </Text>
@@ -92,7 +92,7 @@ export function StatusBanner({
             accessibilityRole="button"
             className={
               action.label
-                ? `flex-row items-center gap-1.5 rounded-md px-2 py-1 ${surface}`
+                ? `flex-row items-center gap-2 rounded-md px-2 py-1 ${surface}`
                 : undefined
             }
           >

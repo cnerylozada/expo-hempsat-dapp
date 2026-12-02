@@ -75,7 +75,7 @@ export const PhotoGallery = ({ uris }: PhotoGalleryProps) => {
         )}
         FooterComponent={({ imageIndex }) =>
           uris.length > 1 ? (
-            <Box className="items-center pb-10">
+            <Box className="items-center pb-8">
               <Text size="sm" className="text-white">
                 {imageIndex + 1} / {uris.length}
               </Text>
