@@ -1,7 +1,8 @@
-import { ActivityIndicator, View } from "react-native";
+import { Spinner } from "@/components/ui/spinner";
+import { View } from "react-native";
 
 export const LoadingScreen = () => (
   <View className="flex-1 justify-center items-center">
-    <ActivityIndicator size="large" />
+    <Spinner size="large" />
   </View>
 );

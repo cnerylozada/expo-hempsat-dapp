@@ -1,3 +1,4 @@
+import { CirclePlus, RefreshCw } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { PracticeCard } from "@/components/practices/PracticeCard";
@@ -31,11 +32,7 @@ export default function AreaPractices() {
     <View className="flex-1 gap-6">
       {hasActivePractice ? (
         <View className="gap-3">
-          <AppButton
-            text="Start a new practice"
-            icon="add-circle-outline"
-            disabled
-          />
+          <AppButton text="Start a new practice" icon={CirclePlus} disabled />
           <StatusBanner
             theme="warning"
             title="A practice is in progress"
@@ -51,7 +48,7 @@ export default function AreaPractices() {
           }}
           asChild
         >
-          <AppButton text="Start a new practice" icon="add-circle-outline" />
+          <AppButton text="Start a new practice" icon={CirclePlus} />
         </Link>
       )}
 
@@ -61,7 +58,7 @@ export default function AreaPractices() {
           title="Something went wrong"
           description={error.message}
           action={{
-            icon: "refresh",
+            icon: RefreshCw,
             label: isRefetching ? "Retrying..." : "Retry",
             onPress: () => refetch(),
           }}

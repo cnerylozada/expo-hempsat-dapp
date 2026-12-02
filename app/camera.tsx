@@ -1,7 +1,15 @@
+import { Icon } from "@/components/ui/icon";
+import {
+  CircleArrowLeft,
+  CircleCheck,
+  CirclePlus,
+  CircleX,
+  Images,
+  LockOpen,
+} from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { Text } from "@/components/ui/text";
 import { IPhotoItem, usePhoto } from "@/providers/PhotoProvider";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { getInfoAsync } from "expo-file-system/legacy";
 import { launchImageLibraryAsync } from "expo-image-picker";
@@ -20,7 +28,7 @@ const GoBackButton = () => {
           router.back();
         }}
       >
-        <Ionicons name="arrow-back-circle" size={32} color={"white"} />
+        <Icon as={CircleArrowLeft} size={32} color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -53,7 +61,7 @@ const GalleryButton = () => {
   return (
     <View className="absolute left-4 bottom-20">
       <TouchableOpacity onPress={onSelectImages}>
-        <Ionicons name="images" size={32} color={"white"} />
+        <Icon as={Images} size={32} color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -70,7 +78,7 @@ const ShutterButton = ({
         onPress={onTakePhoto}
         className="bg-black/40 rounded-full"
       >
-        <Ionicons name="add-circle-sharp" size={48} color={"white"} />
+        <Icon as={CirclePlus} size={48} color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -89,7 +97,7 @@ const ConfirmPhotoButton = ({ photoTaken }: { photoTaken: IPhotoItem }) => {
         }}
         className="bg-black/40 rounded-full"
       >
-        <Ionicons name="checkmark-circle" size={48} color={"white"} />
+        <Icon as={CircleCheck} size={48} color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -99,7 +107,7 @@ const DiscardPhotoButton = ({ onPress }: { onPress: () => void }) => {
   return (
     <View className="absolute bottom-20 right-4 items-center">
       <TouchableOpacity onPress={onPress} className="bg-black/40 rounded-full">
-        <Ionicons name="close-circle" size={48} color={"white"} />
+        <Icon as={CircleX} size={48} color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -164,7 +172,7 @@ export default function CameraScreen() {
           <AppButton
             onPress={onRequestAccess}
             text="Grant permission"
-            icon="lock-open-outline"
+            icon={LockOpen}
           />
         </View>
       </View>

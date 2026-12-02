@@ -1,3 +1,5 @@
+import { Icon } from "@/components/ui/icon";
+import { ChevronDown } from "lucide-react-native";
 import {
   FormControl,
   FormControlError,
@@ -17,15 +19,9 @@ import {
   SelectTrigger,
 } from "@/components/ui/select";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 
 // Icons are not styled by NativeWind unless they opt in, same as gluestack does
 // for its own UIIcon in components/ui/button/index.tsx.
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-
 export type AppSelectOption<T extends string> = {
   value: T;
   label: string;
@@ -72,8 +68,8 @@ export function AppSelect<T extends string>({
       >
         <SelectTrigger variant="outline" size="sm">
           <SelectInput placeholder={placeholder} className="flex-1" />
-          <Ionicons
-            name="chevron-down"
+          <Icon
+            as={ChevronDown}
             size={18}
             className="mr-3 text-foreground/50"
           />

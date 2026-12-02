@@ -1,3 +1,4 @@
+import { Map } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { AppButton } from "@/components/shared/AppButton";
 import { BoundaryDrawingMap } from "@/components/shared/BoundaryDrawingMap";
@@ -54,7 +55,7 @@ export function AreaBoundaryField({
     <Box className="gap-3">
       <InstructionsCard
         title="Define this area's boundary"
-        icon="map-outline"
+        icon={Map}
         items={TIPS}
       />
 
@@ -69,7 +70,7 @@ export function AreaBoundaryField({
       <View className="gap-1">
         <AppButton
           text={"Draw area boundary"}
-          icon="map-outline"
+          icon={Map}
           onPress={() => setIsDrawing(true)}
         />
 

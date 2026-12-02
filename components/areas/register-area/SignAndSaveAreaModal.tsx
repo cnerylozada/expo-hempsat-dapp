@@ -1,3 +1,4 @@
+import { Wallet } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { AppModal } from "@/components/shared/AppModal";
 import { StatusBanner } from "@/components/shared/StatusBanner";
@@ -40,7 +41,7 @@ export function SignAndSaveAreaModal({
         <>
           <AppButton
             text={BUTTON_TEXT[step]}
-            icon={isBusy ? undefined : "wallet-outline"}
+            icon={isBusy ? undefined : Wallet}
             onPress={onSignAndSave}
             disabled={isBusy}
           />

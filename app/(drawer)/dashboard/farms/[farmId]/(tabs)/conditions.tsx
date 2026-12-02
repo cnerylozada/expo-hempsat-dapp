@@ -1,3 +1,4 @@
+import { CloudSun, RefreshCw } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { WeatherForecastCard } from "@/components/farms/WeatherForecastCard";
 import { LoadingScreen } from "@/components/LoadingScreen";
@@ -55,7 +56,7 @@ export default function FarmConditions() {
 
   return (
     <View className="flex-1 gap-3">
-      <SectionTitle title="5-day forecast" icon="partly-sunny-outline" />
+      <SectionTitle title="5-day forecast" icon={CloudSun} />
 
       {isFarmError && (
         <StatusBanner
@@ -63,7 +64,7 @@ export default function FarmConditions() {
           title="Something went wrong"
           description={farmError.message}
           action={{
-            icon: "refresh",
+            icon: RefreshCw,
             label: "Retry",
             onPress: () => refetchFarm(),
           }}
@@ -75,7 +76,7 @@ export default function FarmConditions() {
           title="Could not load forecast"
           description={forecastError.message}
           action={{
-            icon: "refresh",
+            icon: RefreshCw,
             label: "Retry",
             onPress: () => refetchForecast(),
           }}

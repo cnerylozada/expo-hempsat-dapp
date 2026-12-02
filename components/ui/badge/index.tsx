@@ -1,16 +1,12 @@
 'use client';
-import React, { useMemo } from 'react';
-import { Text, View } from 'react-native';
-import { UIIcon } from '@gluestack-ui/core/icon/creator';
-import { tva } from '@gluestack-ui/utils/nativewind-utils';
-import {
-  withStyleContext,
-  useStyleContext,
-} from '@gluestack-ui/utils/nativewind-utils';
-import { cssInterop } from 'nativewind';
+import { PrimitiveIcon, UIIcon } from '@gluestack-ui/core/icon/creator';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
-
+import { tva, useStyleContext, withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
+import { styled } from 'nativewind';
+import React from 'react';
+import { Text, View } from 'react-native';
 import { Svg } from 'react-native-svg';
+
 const SCOPE = 'BADGE';
 
 const badgeStyle = tva({
@@ -51,19 +47,6 @@ const badgeIconStyle = tva({
 });
 
 const ContextView = withStyleContext(View, SCOPE);
-
-cssInterop(UIIcon, {
-  className: {
-    target: 'style',
-    nativeStyleToProp: {
-      height: true,
-      width: true,
-      fill: true,
-      color: 'classNameColor',
-      stroke: true,
-    },
-  },
-});
 
 type IBadgeProps = React.ComponentPropsWithoutRef<typeof ContextView> &
   VariantProps<typeof badgeStyle>;
@@ -108,10 +91,24 @@ const BadgeText = React.forwardRef<
   );
 });
 
-type IBadgeIconProps = React.ComponentPropsWithoutRef<typeof UIIcon> &
+type IBadgeIconProps = React.ComponentPropsWithoutRef<typeof PrimitiveIcon> &
   VariantProps<typeof badgeIconStyle> & {
     size?: number;
-  };
+};
+  
+const StyledUIIcon = styled(UIIcon, {
+  className: {
+    target: 'style',
+    nativeStyleToProp: {
+      height: true,
+      width: true,
+      fill: true,
+      color: 'classNameColor',
+      stroke: true,
+    },
+  },
+});
+
 
 const BadgeIcon = React.forwardRef<
   React.ComponentRef<typeof Svg>,
@@ -121,7 +118,7 @@ const BadgeIcon = React.forwardRef<
 
   if (typeof size === 'number') {
     return (
-      <UIIcon
+      <StyledUIIcon
         ref={ref}
         {...props}
         className={badgeIconStyle({ class: className })}
@@ -133,7 +130,7 @@ const BadgeIcon = React.forwardRef<
     size === undefined
   ) {
     return (
-      <UIIcon
+      <StyledUIIcon
         ref={ref}
         {...props}
         className={badgeIconStyle({ class: className })}
@@ -141,7 +138,7 @@ const BadgeIcon = React.forwardRef<
     );
   }
   return (
-    <UIIcon
+    <StyledUIIcon
       className={badgeIconStyle({
         parentVariants: {
           variant: parentVariant,

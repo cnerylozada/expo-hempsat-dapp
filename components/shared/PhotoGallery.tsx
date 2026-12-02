@@ -1,7 +1,8 @@
+import { Icon } from "@/components/ui/icon";
+import { X } from "lucide-react-native";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import { Image, ScrollView } from "react-native";
 import ImageViewing from "react-native-image-viewing";
@@ -68,7 +69,7 @@ export const PhotoGallery = ({ uris }: PhotoGalleryProps) => {
               accessibilityLabel="Close photos"
               className="p-3 active:opacity-70"
             >
-              <Ionicons name="close" size={28} color="white" />
+              <Icon as={X} size={28} color="white" />
             </Pressable>
           </Box>
         )}

@@ -1,18 +1,19 @@
+import { Icon } from "@/components/ui/icon";
+import {
+  CircleCheck,
+  Info,
+  TriangleAlert,
+  type LucideIcon,
+} from "lucide-react-native";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 
 // Icons are not styled by NativeWind unless they opt in, same as gluestack does
 // for its own UIIcon in components/ui/button/index.tsx.
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-
 export type StatusBannerTheme = "success" | "warning" | "error";
 
-type IconName = React.ComponentProps<typeof Ionicons>["name"];
+type IconName = LucideIcon;
 
 type ThemeConfig = {
   icon: IconName;
@@ -25,19 +26,19 @@ type ThemeConfig = {
 // `bg-${color}` template would generate nothing.
 const themes: Record<StatusBannerTheme, ThemeConfig> = {
   success: {
-    icon: "checkmark-circle",
+    icon: CircleCheck,
     surface: "bg-green-600/10",
     accent: "bg-green-600",
     tint: "text-green-600",
   },
   warning: {
-    icon: "information-circle",
+    icon: Info,
     surface: "bg-amber-500/10",
     accent: "bg-amber-500",
     tint: "text-amber-500",
   },
   error: {
-    icon: "warning",
+    icon: TriangleAlert,
     surface: "bg-destructive/10",
     accent: "bg-destructive",
     tint: "text-destructive",
@@ -71,7 +72,7 @@ export function StatusBanner({
       <Box className={`w-1.5 ${accent}`} />
 
       <Box className="flex-1 flex-row items-start gap-3 p-3">
-        <Ionicons name={icon} size={20} className={tint} />
+        <Icon as={icon} size={20} className={tint} />
 
         <Box className="flex-1 gap-0.5">
           <Text bold className="text-foreground">
@@ -96,7 +97,7 @@ export function StatusBanner({
             }
           >
             {action.icon && (
-              <Ionicons name={action.icon} size={16} className={tint} />
+              <Icon as={action.icon} size={16} className={tint} />
             )}
             {action.label && (
               <Text size="sm" bold className={tint}>

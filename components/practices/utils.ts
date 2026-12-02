@@ -1,5 +1,11 @@
+import {
+  CircleCheck,
+  Clock,
+  Globe,
+  Layers,
+  type LucideIcon,
+} from "lucide-react-native";
 import type { FlowStep } from "@/components/shared/FlowProgress";
-import type Ionicons from "@expo/vector-icons/Ionicons";
 import type { PracticeType } from "@/server/models/practices";
 
 export type PracticeInfo = {
@@ -44,28 +50,28 @@ export const PRACTICE_RULES = [
 
 // Why the app offers only these practices, for WhyPracticesSheet.
 export const WHY_THESE_PRACTICES: {
-  icon: React.ComponentProps<typeof Ionicons>["name"];
+  icon: LucideIcon;
   title: string;
   description: string;
 }[] = [
   {
-    icon: "checkmark-circle-outline",
+    icon: CircleCheck,
     title: "Easy to start",
     description: "Use what you already have. No special tools or machines.",
   },
   {
-    icon: "globe-outline",
+    icon: Globe,
     title: "Works on any farm",
     description:
       "The same chance for every farmer, in Peru, India or Kenya, on your own land.",
   },
   {
-    icon: "time-outline",
+    icon: Clock,
     title: "Quick to begin",
     description: "Start counting toward credits from your very first season.",
   },
   {
-    icon: "layers-outline",
+    icon: Layers,
     title: "Several wins in one",
     description:
       "Each practice also counts no burning, less plowing and less chemical fertilizer.",

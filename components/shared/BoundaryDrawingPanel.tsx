@@ -1,29 +1,22 @@
+import { Icon } from "@/components/ui/icon";
+import { Globe, Map, RefreshCw, type LucideIcon } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { formatArea } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 import { TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // Icons are not styled by NativeWind unless they opt in, same as gluestack does
 // for its own UIIcon in components/ui/button/index.tsx.
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-
 export const MAP_TYPES = ["standard", "satellite"] as const;
 export type MapType = (typeof MAP_TYPES)[number];
 
 // The button shows the type currently on screen, so it doubles as a label for
 // what you're looking at rather than only a control.
-const MAP_TYPE_DISPLAY: Record<
-  MapType,
-  { label: string; icon: React.ComponentProps<typeof Ionicons>["name"] }
-> = {
-  standard: { label: "Standard", icon: "map-outline" },
-  satellite: { label: "Satellite", icon: "earth-outline" },
+const MAP_TYPE_DISPLAY: Record<MapType, { label: string; icon: LucideIcon }> = {
+  standard: { label: "Standard", icon: Map },
+  satellite: { label: "Satellite", icon: Globe },
 };
 
 export type BoundaryDrawingPanelProps = {
@@ -80,8 +73,8 @@ export const BoundaryDrawingPanel = ({
         accessibilityRole="button"
         className="flex-row items-center gap-1.5 self-end rounded-full border border-border bg-background/80 px-3 py-2"
       >
-        <Ionicons
-          name={MAP_TYPE_DISPLAY[mapType].icon}
+        <Icon
+          as={MAP_TYPE_DISPLAY[mapType].icon}
           size={16}
           className="text-foreground"
         />
@@ -116,7 +109,7 @@ export const BoundaryDrawingPanel = ({
           <Box className="flex-1">
             <AppButton
               text="Reset"
-              icon="refresh-outline"
+              icon={RefreshCw}
               theme="danger"
               outline
               onPress={onReset}

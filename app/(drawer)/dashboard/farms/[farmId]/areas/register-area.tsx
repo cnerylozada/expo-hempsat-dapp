@@ -1,3 +1,4 @@
+import { RefreshCw } from "lucide-react-native";
 import { AreaBoundaryField } from "@/components/areas/register-area/AreaBoundaryField";
 import { signAreaAttestation } from "@/components/areas/register-area/attestation";
 import {
@@ -139,7 +140,7 @@ export default function RegisterAreaForm() {
           title="Something went wrong"
           description={error.message}
           action={{
-            icon: "refresh",
+            icon: RefreshCw,
             label: "Retry",
             onPress: () => refetch(),
           }}

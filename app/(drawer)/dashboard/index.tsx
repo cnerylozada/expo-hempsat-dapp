@@ -1,3 +1,4 @@
+import { CreditCard, Fingerprint, Mail, RefreshCw } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { IdentityCardSheet } from "@/components/identification/IdentityCardSheet";
 import { KycExplainer } from "@/components/identification/KycExplainer";
@@ -11,9 +12,7 @@ import { queryKeys } from "@/libs/queryKeys";
 import { appChain, thirdwebClient, thirdwebWallets } from "@/libs/thirdweb";
 import { useAuth } from "@/providers/AuthProvider";
 import { getMyUser } from "@/server/users";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { Link } from "expo-router";
-import { cssInterop, useColorScheme } from "nativewind";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import {
@@ -23,13 +22,7 @@ import {
 } from "thirdweb/react";
 import { getUserEmail } from "thirdweb/wallets/in-app";
 
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-
 const WalletAccount = () => {
-  const { colorScheme } = useColorScheme();
-
   const wallet = useActiveWallet();
   const account = useActiveAccount();
 
@@ -46,7 +39,7 @@ const WalletAccount = () => {
     <View className="gap-6">
       <ConnectButton
         client={thirdwebClient}
-        theme={colorScheme}
+        theme="dark"
         wallets={thirdwebWallets}
         chain={appChain}
         onDisconnect={async () => {
@@ -54,14 +47,10 @@ const WalletAccount = () => {
         }}
       />
 
-      {email && <InfoCard icon="mail-outline" label={email} />}
+      {email && <InfoCard icon={Mail} label={email} />}
     </View>
   ) : (
-    <ConnectButton
-      client={thirdwebClient}
-      theme={colorScheme}
-      chain={appChain}
-    />
+    <ConnectButton client={thirdwebClient} theme="dark" chain={appChain} />
   );
 };
 
@@ -88,7 +77,7 @@ export default function DashboardScreen() {
               title="Something went wrong"
               description={error.message}
               action={{
-                icon: "refresh",
+                icon: RefreshCw,
                 label: isRefetching ? "Retrying..." : "Retry",
                 onPress: () => refetch(),
               }}
@@ -98,7 +87,7 @@ export default function DashboardScreen() {
           {!isError &&
             (data?.inquiry_id ? (
               <InfoCard
-                icon="card-outline"
+                icon={CreditCard}
                 label="View my ID"
                 onPress={() => bottomSheetRef.current?.open()}
               />
@@ -112,7 +101,7 @@ export default function DashboardScreen() {
                 >
                   <AppButton
                     text="Please identify yourself"
-                    icon="finger-print-outline"
+                    icon={Fingerprint}
                   />
                 </Link>
               </View>

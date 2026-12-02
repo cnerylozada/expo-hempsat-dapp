@@ -1,13 +1,9 @@
+import { Icon } from "@/components/ui/icon";
+import { Info, type LucideIcon } from "lucide-react-native";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-
-type IconName = React.ComponentProps<typeof Ionicons>["name"];
+type IconName = LucideIcon;
 
 export type InstructionsCardProps = {
   title: string;
@@ -18,12 +14,12 @@ export type InstructionsCardProps = {
 export function InstructionsCard({
   title,
   items,
-  icon = "information-circle-outline",
+  icon = Info,
 }: InstructionsCardProps) {
   return (
     <Box className="gap-3 rounded-xl border border-border bg-card p-4">
       <Box className="flex-row items-center gap-2">
-        <Ionicons name={icon} size={20} className="text-primary" />
+        <Icon as={icon} size={20} className="text-primary" />
         <Text bold className="text-foreground">
           {title}
         </Text>

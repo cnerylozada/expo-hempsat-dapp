@@ -1,10 +1,10 @@
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Box } from "@/components/ui/box";
+import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
 import { appChain, thirdwebClient, thirdwebWallets } from "@/libs/thirdweb";
 import { useAuth } from "@/providers/AuthProvider";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { useColorScheme } from "nativewind";
+import { Leaf, LogIn, RefreshCw } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
 import { ConnectButton, useActiveAccount } from "thirdweb/react";
@@ -12,7 +12,6 @@ import type { Account } from "thirdweb/wallets";
 
 export default function LoginScreen() {
   const account = useActiveAccount();
-  const { colorScheme } = useColorScheme();
   const { isAuthenticated, onSignIn } = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [isSigning, setIsSigning] = useState(false);
@@ -43,7 +42,7 @@ export default function LoginScreen() {
           action={
             account
               ? {
-                  icon: "refresh",
+                  icon: RefreshCw,
                   label: isSigning ? "Signing in..." : "Retry",
                   onPress: () => !isSigning && handleSignIn(account),
                 }
@@ -58,7 +57,7 @@ export default function LoginScreen() {
           title="Wallet connected"
           description="Sign in to continue."
           action={{
-            icon: "log-in",
+            icon: LogIn,
             label: isSigning ? "Signing in..." : "Sign in",
             onPress: () => !isSigning && handleSignIn(account),
           }}
@@ -68,20 +67,16 @@ export default function LoginScreen() {
       <Box className="gap-6 rounded-2xl border border-border bg-card p-6">
         <Box className="items-center gap-3">
           <Box className="h-14 w-14 items-center justify-center rounded-2xl bg-primary">
-            {/* Placeholder until the hempsat mark is available. */}
-            <Ionicons
-              name="leaf"
-              size={28}
-              className="text-primary-foreground"
-            />
+            <Icon as={Leaf} size={28} className="text-primary-foreground" />
           </Box>
 
           <Box className="items-center gap-1">
             <Text size="2xl" bold className="text-foreground">
               Welcome Back!
             </Text>
-            <Text size="sm" className="text-muted-foreground">
-              Connect your wallet to get started
+            <Text size="sm" className="text-center text-muted-foreground">
+              Register your farm, map your fields and record regenerative
+              practices like mulching, signed with your wallet.
             </Text>
           </Box>
         </Box>
@@ -89,7 +84,7 @@ export default function LoginScreen() {
         <Box className="items-center">
           <ConnectButton
             client={thirdwebClient}
-            theme={colorScheme}
+            theme="dark"
             wallets={thirdwebWallets}
             chain={appChain}
             autoConnect={false}

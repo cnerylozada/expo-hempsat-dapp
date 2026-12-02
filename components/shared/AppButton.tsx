@@ -1,17 +1,10 @@
+import { Icon } from "@/components/ui/icon";
+import { type LucideIcon } from "lucide-react-native";
 import { Button, ButtonText } from "@/components/ui/button";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
-import { ActivityIndicator } from "react-native";
-
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-cssInterop(ActivityIndicator, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
+import { Spinner } from "@/components/ui/spinner";
 
 export type AppButtonTheme = "primary" | "secondary" | "danger";
-type IconName = React.ComponentProps<typeof Ionicons>["name"];
+type IconName = LucideIcon;
 
 export type AppButtonProps = {
   text: string;
@@ -71,7 +64,8 @@ const themes: Record<
 // `opacity-100` neutralises that base rule so these muted tokens land as-is.
 const disabledSurface = {
   solid: "bg-muted data-[disabled=true]:opacity-100",
-  outline: "bg-transparent border border-border data-[disabled=true]:opacity-100",
+  outline:
+    "bg-transparent border border-border data-[disabled=true]:opacity-100",
   text: "text-muted-foreground",
 };
 
@@ -107,11 +101,11 @@ export function AppButton({
       size="lg"
     >
       {loading ? (
-        <ActivityIndicator className={textClass} />
+        <Spinner className={textClass} />
       ) : (
         <>
           <ButtonText className={`${textClass} text-base`}>{text}</ButtonText>
-          {icon && <Ionicons name={icon} size={18} className={textClass} />}
+          {icon && <Icon as={icon} size={18} className={textClass} />}
         </>
       )}
     </Button>

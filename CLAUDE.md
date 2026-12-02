@@ -149,63 +149,45 @@ Use gluestack's `components/ui/bottomsheet`, the way `IdentityCardSheet` does: t
 - `@gorhom/bottom-sheet`'s `BottomSheetModal` was tried and dropped: it needs a `BottomSheetModalProvider` in `app/_layout.tsx` and is a second way to do the same thing.
 - Needs the `GestureHandlerRootView` already in `app/_layout.tsx`.
 
-### Theming
+### Styling and UI (gluestack-ui v5 + NativeWind v5)
 
-Colors come from CSS custom properties, not a TypeScript palette. `components/ui/gluestack-ui-provider/config.ts` defines them via NativeWind's `vars()` for `light` and `dark`, and `tailwind.config.js` exposes them as `rgb(var(--token)/<alpha-value>)` utilities (`bg-primary`, `text-foreground`, `border-border`, `text-destructive`, …).
+Stack: gluestack-ui v5 components, styled with `className` through NativeWind v5 on Tailwind CSS v4. There is **no `tailwind.config.js`**: the theme tokens live in `global.css` (project root), imported first in `app/_layout.tsx`. `postcss.config.mjs` loads `@tailwindcss/postcss`, `metro.config.js` wraps the config in `withNativewind(config)`, and `babel.config.js` has only `babel-preset-expo` and the `react-native-worklets/plugin` (no `nativewind/babel`, v5 uses PostCSS).
 
-Read the scheme with **nativewind's** `useColorScheme`, not react-native's — `GluestackUIProvider` drives the theme through NativeWind, so react-native's hook can report a different value than what is actually rendered:
+- **Colours** are CSS variables in `global.css` (`--primary`, `--background`, `--border`, …) exposed as `bg-primary`, `text-foreground`, `border-border`, `text-destructive`, `text-muted-foreground`. To change the palette, edit `global.css`; the old `tint`/`text`/`subtext` classes no longer exist.
+- **`className` works on core React Native components** (`View`, `Image`, `ScrollView`, `FlatList`, …) because NativeWind turns on `globalClassNamePolyfill`.
+- **`cssInterop` no longer exists.** For a third-party component whose colour is a prop, use `useCssElement` with a `StyledConfiguration` (see how `components/ui/spinner` and `components/ui/icon` do it), never a per-file call.
+- **Dark mode only.** `GluestackUIProvider mode="dark"`, `ThemeProvider value={DarkTheme}`, `StatusBar style="light"`, thirdweb `theme="dark"` and `userInterfaceStyle: "dark"` in `app.json`. Don't read the colour scheme or add `dark:` variants; if a light mode ever comes back, those five places are where it goes.
+- **Icons:** `import { Icon } from "@/components/ui/icon"` plus a component from `lucide-react-native`: `<Icon as={Camera} size={20} className="text-primary" />`. `size` is a variant (`xs`…`xl`) or a number. Never `@expo/vector-icons`. A prop that takes an icon is typed `LucideIcon` and receives the component (`icon={CirclePlus}`), not a string. Lucide has one outline style, no filled variants.
+- **Loading:** use `Spinner` from `components/ui/spinner`, not `ActivityIndicator`.
 
-```ts
-import { useColorScheme } from "nativewind";
-const { colorScheme } = useColorScheme();
-```
+#### Components (`components/ui/`)
 
-`ConnectButton`'s `theme` prop takes `colorScheme` directly rather than a `colorScheme ?? "dark"` fallback: the prop is optional and thirdweb already defaults to `"dark"`, so a hardcoded fallback only risks contradicting the system scheme.
-
-- `components/ThemedText.tsx` and `components/ThemedButton.tsx` — pre-gluestack primitives. `ThemedText` supports types: `default`, `title`, `defaultSemiBold`, `subtitle`, `subtext`. Being replaced by gluestack components; prefer gluestack for new UI. Concretely, that replacement is a small app-level component library built on the vendored gluestack primitives — `components/shared/AppButton.tsx` (themed/outline button, replaces `ThemedButton`), `components/shared/StatusBanner.tsx` (success/warning/error banner with an optional action), `components/shared/InstructionsCard.tsx` (numbered tips card) — all following the same recipe: `Box`/`Pressable`/`Text` + a `cssInterop`'d `Ionicons` in the same file, styled entirely with theme-token classNames (`bg-primary`, `text-muted-foreground`, …), never the old palette. Reach for one of these before writing a new one-off styled `View`.
-- **`AppButton` icons.** The icon always sits after the text (`AppButton` has no position prop, on purpose). The rules:
-  - Add an icon only when it says something faster than the words: a recognisable object or tool (add, camera, map, location, wallet, fingerprint, lock). Generic verbs get no icon: Save, Review and save, Confirm, Done, Cancel, Back. An icon on every button stops meaning anything.
-  - `chevron-forward` means "takes you to another screen or step" (See details, Continue with …).
-  - Always the `-outline` Ionicons variant; chevrons have no filled version, so they stay plain.
-  - One meaning, one icon: create/start `add-circle-outline`, boundary `map-outline`, identity `finger-print-outline`, sign `wallet-outline`, photo `camera-outline`, location `locate-outline`, retry/reset `refresh-outline`, navigate `chevron-forward`.
-  - Never an icon on Cancel or another dismiss action, so the main action of a pair stands out.
-  - Text is a sentence-case verb phrase ("Start verification", not "Start Verification").
-- The old custom palette (`tint`, `text`, `subtext`, `text-inverted`) was dropped when `tailwind.config.js` was replaced with gluestack's, and no call site uses it any more. Classes like `bg-tint` or `text-text` generate nothing, so use the theme tokens above instead.
-
-### UI Components (gluestack-ui v4 alpha)
-
-Components are **vendored source**, not an imported library — the CLI copies files into `components/ui/<name>/`. Edit them freely, but prefer keeping them at upstream defaults so future `add` runs don't surprise you.
-
-Adding components:
+Vendored source copied from gluestack, not an imported library. Edit them if needed, but prefer upstream defaults.
 
 ```bash
-npx gluestack-ui@4.1.0-alpha.4 add <name> [<name> ...] && rm -f .npmrc && npm install
+npx gluestack-ui@latest add <name> [<name> ...]
+rm -f .npmrc   # the CLI writes legacy-peer-deps=true there
 ```
 
-- **Always `rm -f .npmrc && npm install` afterwards.** The CLI's own install already ran with `legacy-peer-deps` and pruned the auto-installed peers (the build then fails with `Project with path ':react-native-nitro-modules' could not be found`), so deleting `.npmrc` alone does not bring them back; the plain `npm install` does. Check `git diff --stat package-lock.json`: thousands of deleted lines mean the peers are still missing. `installDependencies` calls `ensureLegacyPeerDeps()` unconditionally as its first step, which runs `npm config --location=project set legacy-peer-deps=true`. That flag disables npm's auto-installed peers, and `react-native-nitro-modules` exists in this tree _only_ as an auto-installed peer of `react-native-quick-crypto` and `react-native-mmkv`. It fires even for components that install nothing.
-- **Batch components into one call** — one clone/pull, one install, one `.npmrc` to delete. Already-present components are filtered out, so re-listing them is a no-op.
-- **Pin the CLI version.** A bare `npx gluestack-ui` resolves to `latest`, which is on the 5.x line. Today that still emits identical files — both `4.1.0-alpha.4` and `5.0.3` hardcode `branchName: 'main-v4-alpha'` for `add`, and neither reassigns it (the `v4-nativewind`/`v4-uniwind`/`main` strings in the 5.x build belong to `commands/upgrade.js` as version labels, not clone targets). But that constant can change in any release, and the failure would be silent rather than loud: a v5 `gluestack-ui-provider/index.tsx` carries no tokens and mounts cleanly while theming nothing. Pinning also avoids a re-download each time `latest` moves, since a prerelease version never satisfies npx's cache check.
-- The pin guards against CLI changes, not branch changes — both versions read the same `main-v4-alpha` branch, cached at `~/.gluestack/cache/gluestack-ui`. Components are vendored, so committing them is what actually freezes them.
-- `--template-only` does **not** skip dependency installation (it only skips the git pull). There is no flag that does.
+- Check `git diff package.json metro.config.js babel.config.js global.css` afterwards; the thirdweb settings in `metro.config.js` (`unstable_enablePackageExports`, `unstable_conditionNames`, the crypto alias) must survive.
+- Some components add packages (`bottomsheet` → `@gorhom/bottom-sheet`, `radio` → `lucide-react-native`, `select` → `@legendapp/motion`, `badge` → `react-native-svg`). Run `npx expo install --check` after adding one.
+- Files in `components/ui/` that produce `tsc` errors (`badge`, `bottomsheet`, `spinner`, and `pressable` types) are upstream source; the app code must stay clean. `icon/index.tsx` was edited so `size` accepts a number.
 
-**At least 8 of the 58 components change the dependency tree** — this table is what we've hit, not an exhaustive audit of all 58, so don't assume a component not listed here is safe; check `git diff package.json` after adding one regardless. The CLI installs their declared ranges verbatim, which can move versions backwards:
+#### Installing packages
 
-| Component           | Dependency                                      | Effect                                             |
-| ------------------- | ----------------------------------------------- | -------------------------------------------------- |
-| `date-time-picker`  | `react-native-reanimated@^3.0.0`                | **downgrade from 4.1.x — breaks RN 0.81 New Arch** |
-| `image-viewer`      | `react-native-gesture-handler@~2.30.0`          | moves off SDK 54's `~2.28.0` pin                   |
-| `calendar`          | `date-fns@^3.0.0`                               | bump from 2.30.0                                   |
-| `bottomsheet`       | `@gorhom/bottom-sheet@^5`                       | new                                                |
-| `checkbox`, `radio` | `lucide-react-native@^0.510.0`                  | new                                                |
-| `liquid-glass`      | `expo-glass-effect`                             | new, native → rebuild                              |
-| `date-time-picker`  | `@react-native-community/datetimepicker@^8.4.4` | new, native → rebuild                              |
-| `badge`             | `react-native-svg@^15.15.5`                     | moves off SDK 54's exact `15.12.1` pin             |
+- `nativewind` is pinned **exactly** to `5.0.0-preview.4` (its `rc` versions need `react-native-css@4`). `lightningcss` is pinned to `1.30.1` in `overrides` and `resolutions`.
+- A plain `npm install` fails on a peer conflict (`@legendapp/motion` wants `nativewind@>=4`, which a prerelease can't satisfy), so use `npm install --legacy-peer-deps`. That flag drops auto-installed peers, which is why `react-native-nitro-modules` is a direct dependency; if the build says it can't find it, reinstall it.
+- `react-native-reanimated`, `react-native-worklets`, `react-native-svg` and `react-native-safe-area-context` are above what Expo SDK 54 expects (the gluestack docs ask for these versions). If the native build breaks, `npx expo install <package>` puts one back on the SDK version.
 
-For those, follow up with `npx expo install --fix` (or, to only correct the one package it actually moved rather than everything `--fix` would touch, `npx expo install <package>@<sdk-expected-version>` — check the expected version with `npx expo install --check`). `input` and `form-control` were both added without moving anything.
+#### App components
 
-**`components/ui/gluestack-ui-provider/` must stay on the v4 file set.** Copying it from the repo's `main` branch yields v5 files, which fail differently depending on the file: `index.next.tsx` and `index.uniwind.tsx` break the bundle outright (they import a nonexistent `./config` and the uninstalled `uniwind`), while the v5 `index.tsx` carries no tokens at all and would mount cleanly while theming nothing — a silent failure. The provider is mounted with `mode="system"` in `app/_layout.tsx`; the default is `mode="light"`, which calls `setColorScheme("light")` and pins the whole app to light.
-
-`components/ui/button/index.tsx` produces 4 `tsc --noEmit` errors (the `cssInterop` config keys and an `ActivityIndicator` `size` prop). These are upstream gluestack source, not project code, and don't affect the build — Babel strips types.
+- `components/ThemedText.tsx` and `components/ThemedButton.tsx` are old primitives being replaced; prefer gluestack for new UI. The replacements are the small library in `components/shared/` (`AppButton`, `StatusBanner`, `InstructionsCard`, …), built from `Box`/`Pressable`/`Text` and `Icon`, styled only with theme-token classNames. Reach for one of these before writing a new one-off styled `View`.
+- **`AppButton` icons.** The icon always sits after the text (`AppButton` has no position prop, on purpose). The rules:
+  - Add an icon only when it says something faster than the words: a recognisable object or tool (add, camera, map, location, wallet, fingerprint, lock). Generic verbs get no icon: Save, Review and save, Confirm, Done, Cancel, Back. An icon on every button stops meaning anything.
+  - `ChevronRight` means "takes you to another screen or step" (See details, Continue with …).
+  - One meaning, one icon: create/start `CirclePlus`, boundary `Map`, identity `Fingerprint`, sign `Wallet`, photo `Camera`, location `LocateFixed`, retry/reset `RefreshCw`, navigate `ChevronRight`.
+  - Never an icon on Cancel or another dismiss action, so the main action of a pair stands out.
+  - Text is a sentence-case verb phrase ("Start verification", not "Start Verification").
 
 ### Path Alias
 
@@ -217,7 +199,4 @@ For those, follow up with `npx expo install --fix` (or, to only correct the one 
 - **Android minSdkVersion is 26** (required by `react-native-aes-gcm-crypto`), set in both `app.json > android.minSdkVersion` and the `expo-build-properties` plugin.
 - **iOS OpenSSL fix not yet applied** — before running `npx expo run:ios`, add `extraPods` for `OpenSSL-Universal` in `app.json` under the `expo-build-properties` plugin (version `3.3.2000` for Xcode 16, `3.1.5004` for Xcode 15).
 - **`.env` is gitignored but was previously committed** — it has been removed from tracking (`git rm --cached`), but old secrets remain in git history until that history is rewritten.
-- **`react-aria` and `react-stately` are pinned to exact versions — do not add `^`.** `@gluestack-ui/core` and `@gluestack-ui/utils` import 22 scoped `@react-aria/*` / `@react-stately/*` packages (13 + 9) while declaring only the two umbrella packages, relying on them to pull the scoped ones in. The umbrellas stopped doing that: `react-aria` went from 42 dependencies at 3.47.0 to 9 at 3.48.0, and `react-stately` from 26 at 3.45.0 to 6 at 3.46.0. Any float past those versions breaks the bundle with `Unable to resolve "@react-aria/utils"`. Hence `react-aria: "3.47.0"` and `react-stately: "3.45.0"`, exact.
-- **The nine `@react-stately/*` packages are direct dependencies _and_ `overrides`, both exact.** Both halves are required. The `overrides` block stops the 3.10.x wrapper versions (which depend on `react-stately@^3.46.0`) from being selected; declaring them as direct dependencies is what guarantees npm hoists them to the top level of `node_modules` where Metro can resolve them. Without the direct declaration npm nests them under `react-stately/node_modules/` and the bundle fails.
-- **Avoid `--legacy-peer-deps`** — it disables npm's auto-installed peers, and `react-native-nitro-modules` is present only as such a peer (of `react-native-quick-crypto` and `react-native-mmkv`). This is why `.npmrc` must be deleted after every `gluestack-ui add`.
 - **Verify after any dependency change** with `npx expo export --platform android`, which catches resolution failures that `tsc` cannot.

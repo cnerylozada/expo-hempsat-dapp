@@ -1,3 +1,4 @@
+import { CirclePlus, RefreshCw } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { FarmCard } from "@/components/farms/FarmCard";
 import { LoadingScreen } from "@/components/LoadingScreen";
@@ -24,7 +25,7 @@ export default function FarmsScreen() {
     <ScreenLayout>
       <View className="flex-1 gap-6">
         <Link href={"/(drawer)/dashboard/farms/register-farm"} asChild>
-          <AppButton text="Register new farm" icon="add-circle-outline" />
+          <AppButton text="Register new farm" icon={CirclePlus} />
         </Link>
 
         {isError && (
@@ -33,7 +34,7 @@ export default function FarmsScreen() {
             title="Something went wrong"
             description={error.message}
             action={{
-              icon: "refresh",
+              icon: RefreshCw,
               label: isRefetching ? "Retrying..." : "Retry",
               onPress: () => refetch(),
             }}

@@ -1,3 +1,4 @@
+import { LocateFixed, MapPin } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
 import { StatusBanner } from "@/components/shared/StatusBanner";
@@ -76,7 +77,7 @@ export function FarmLocationField({
     <Box className="gap-3">
       <InstructionsCard
         title="Confirm you are at the farm"
-        icon="location-outline"
+        icon={MapPin}
         items={TIPS}
       />
 
@@ -90,7 +91,7 @@ export function FarmLocationField({
 
       <AppButton
         text="Share position"
-        icon="locate-outline"
+        icon={LocateFixed}
         onPress={onSharePosition}
       />
 

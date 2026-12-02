@@ -1,5 +1,6 @@
+import { Icon } from "@/components/ui/icon";
+import { Cloud, Flower } from "lucide-react-native";
 import { ScreenLayout } from "@/components/ScreenLayout";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
 
 export default function Layout() {
@@ -15,7 +16,7 @@ export default function Layout() {
         options={{
           title: "My Farm",
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name="flower-outline" color={color} />
+            <Icon size={28} as={Flower} color={color} />
           ),
         }}
       />
@@ -24,7 +25,7 @@ export default function Layout() {
         options={{
           title: "Conditions",
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name="cloud" color={color} />
+            <Icon size={28} as={Cloud} color={color} />
           ),
         }}
       />

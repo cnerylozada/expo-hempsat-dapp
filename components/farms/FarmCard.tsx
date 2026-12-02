@@ -1,14 +1,10 @@
+import { Icon } from "@/components/ui/icon";
+import { ChevronRight } from "lucide-react-native";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { IFarm } from "@/server/models/farms";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 import { Image } from "react-native";
-
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
 
 const PLACEHOLDER_IMAGE_URL =
   "https://ladymoonfarms.com/wp-content/uploads/2024/04/LMF-Marc-Laucks-Chambersburg-8216-sunrise-workers-standing-on-trailer-tractor6-1-scaled.jpg";
@@ -42,11 +38,7 @@ export const FarmCard = ({
           <FieldRow label="Country" value={country} />
         </Box>
 
-        <Ionicons
-          name="chevron-forward"
-          size={20}
-          className="text-muted-foreground"
-        />
+        <Icon as={ChevronRight} size={20} className="text-muted-foreground" />
       </Box>
     </Pressable>
   );

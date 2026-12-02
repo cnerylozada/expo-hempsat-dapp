@@ -1,14 +1,10 @@
+import { Icon } from "@/components/ui/icon";
+import { ChevronRight, type LucideIcon } from "lucide-react-native";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-
-type IconName = React.ComponentProps<typeof Ionicons>["name"];
+type IconName = LucideIcon;
 
 export type InfoCardProps = {
   icon: IconName;
@@ -23,7 +19,7 @@ export function InfoCard({ icon, label, onPress }: InfoCardProps) {
   const content = (
     <>
       <Box className="rounded-full bg-primary/10 p-2">
-        <Ionicons name={icon} size={16} className="text-primary" />
+        <Icon as={icon} size={16} className="text-primary" />
       </Box>
 
       <Text size="sm" className="flex-1 text-foreground" numberOfLines={1}>
@@ -31,11 +27,7 @@ export function InfoCard({ icon, label, onPress }: InfoCardProps) {
       </Text>
 
       {onPress && (
-        <Ionicons
-          name="chevron-forward"
-          size={18}
-          className="text-muted-foreground"
-        />
+        <Icon as={ChevronRight} size={18} className="text-muted-foreground" />
       )}
     </>
   );

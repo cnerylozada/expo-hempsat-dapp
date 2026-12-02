@@ -1,16 +1,12 @@
+import { Icon } from "@/components/ui/icon";
+import { CircleUser } from "lucide-react-native";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { Box } from "@/components/ui/box";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 import { useEffect, useState } from "react";
 import { Image } from "react-native";
 
 // Icons are not styled by NativeWind unless they opt in, same as gluestack does
 // for its own UIIcon in components/ui/button/index.tsx.
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-
 type IDCardProps = {
   imageUri: string;
   name: string;
@@ -35,11 +31,7 @@ export const IDCard = ({ imageUri, name, lastName, idNumber }: IDCardProps) => {
       <Box className="flex-row gap-4 p-4">
         <Box className="h-36 w-28 items-center justify-center rounded-lg border border-border bg-muted">
           {showFallback ? (
-            <Ionicons
-              name="person-circle-outline"
-              size={48}
-              className="text-muted-foreground"
-            />
+            <Icon as={CircleUser} size={48} className="text-muted-foreground" />
           ) : (
             <Image
               source={{ uri: imageUri }}

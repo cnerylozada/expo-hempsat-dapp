@@ -1,3 +1,5 @@
+import { Icon } from "@/components/ui/icon";
+import { ChevronRight, CircleHelp, ShieldCheck } from "lucide-react-native";
 import { PracticeInfoSheet } from "@/components/practices/PracticeInfoSheet";
 import { PracticeOption } from "@/components/practices/PracticeOption";
 import {
@@ -15,7 +17,6 @@ import { BottomSheet, BottomSheetRef } from "@/components/ui/bottomsheet";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 import type { PracticeType } from "@/server/models/practices";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -80,11 +81,7 @@ export default function RegisterPracticeSummary() {
             accessibilityRole="button"
             className="flex-row items-center justify-center gap-2 active:opacity-70"
           >
-            <Ionicons
-              name="help-circle-outline"
-              size={24}
-              className="text-primary"
-            />
+            <Icon as={CircleHelp} size={24} className="text-primary" />
             <Text bold size="lg" className="text-primary">
               Why these {PRACTICES.length} practices?
             </Text>
@@ -92,7 +89,7 @@ export default function RegisterPracticeSummary() {
 
           <InstructionsCard
             title="Before you start"
-            icon="shield-checkmark-outline"
+            icon={ShieldCheck}
             items={PRACTICE_RULES}
           />
         </ScrollView>
@@ -105,7 +102,7 @@ export default function RegisterPracticeSummary() {
             text={
               selected ? `Continue with ${selected.name}` : "Choose a practice"
             }
-            icon="chevron-forward"
+            icon={ChevronRight}
             disabled={!selected}
             onPress={onContinue}
           />

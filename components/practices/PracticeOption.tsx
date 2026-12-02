@@ -1,15 +1,11 @@
+import { Icon } from "@/components/ui/icon";
+import { Info } from "lucide-react-native";
 import { PRACTICE_COLORS } from "@/components/shared/models";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 import { PracticeLabel } from "./PracticeLabel";
 import { PracticeInfo } from "./utils";
-
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
 
 export type PracticeOptionProps = {
   practice: PracticeInfo;
@@ -60,11 +56,7 @@ export const PracticeOption = ({
       accessibilityLabel={`About ${practice.name}`}
       className="active:opacity-70"
     >
-      <Ionicons
-        name="information-circle-outline"
-        size={26}
-        className="text-muted-foreground"
-      />
+      <Icon as={Info} size={26} className="text-muted-foreground" />
     </Pressable>
   </Box>
 );

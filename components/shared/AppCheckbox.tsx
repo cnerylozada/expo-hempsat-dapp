@@ -1,12 +1,8 @@
+import { Icon } from "@/components/ui/icon";
+import { Check } from "lucide-react-native";
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
-
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
 
 export type AppCheckboxProps = {
   label: string;
@@ -33,11 +29,7 @@ export function AppCheckbox({ label, value, onChange }: AppCheckboxProps) {
         }`}
       >
         {value && (
-          <Ionicons
-            name="checkmark"
-            size={14}
-            className="text-primary-foreground"
-          />
+          <Icon as={Check} size={14} className="text-primary-foreground" />
         )}
       </Box>
       <Text className={`flex-1 ${value ? "text-primary" : "text-foreground"}`}>

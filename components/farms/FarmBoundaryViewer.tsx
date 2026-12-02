@@ -1,3 +1,4 @@
+import { Map } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { MapHeader } from "@/components/shared/MapHeader";
 import { BOUNDARY_COLOR } from "@/components/shared/utils";
@@ -29,7 +30,7 @@ export const FarmBoundaryViewer = ({
     <>
       <AppButton
         text="View farm boundary"
-        icon="map-outline"
+        icon={Map}
         onPress={() => setIsViewing(true)}
       />
 

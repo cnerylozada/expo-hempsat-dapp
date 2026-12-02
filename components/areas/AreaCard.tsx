@@ -1,3 +1,11 @@
+import { Icon } from "@/components/ui/icon";
+import {
+  Calendar,
+  ChevronRight,
+  Leaf,
+  Maximize,
+  type LucideIcon,
+} from "lucide-react-native";
 import {
   formatArea,
   formatDate,
@@ -7,22 +15,10 @@ import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 import { IAreaSummary } from "@/server/models/farms";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-
-const Stat = ({
-  icon,
-  text,
-}: {
-  icon: React.ComponentProps<typeof Ionicons>["name"];
-  text: string;
-}) => (
+const Stat = ({ icon, text }: { icon: LucideIcon; text: string }) => (
   <Box className="flex-row items-center gap-1.5 rounded-full bg-muted px-2.5 py-1">
-    <Ionicons name={icon} size={14} className="text-muted-foreground" />
+    <Icon as={icon} size={14} className="text-muted-foreground" />
     <Text size="xs" className="text-foreground">
       {text}
     </Text>
@@ -48,7 +44,7 @@ export const AreaCard = ({
       <Box className="gap-3 p-4">
         <Box className="flex-row items-center gap-4">
           <Box className="rounded-full bg-primary/10 p-3">
-            <Ionicons name="leaf-outline" size={26} className="text-primary" />
+            <Icon as={Leaf} size={26} className="text-primary" />
           </Box>
 
           <Box className="flex-1 gap-0.5">
@@ -66,19 +62,15 @@ export const AreaCard = ({
             )}
           </Box>
 
-          <Ionicons
-            name="chevron-forward"
-            size={20}
-            className="text-muted-foreground"
-          />
+          <Icon as={ChevronRight} size={20} className="text-muted-foreground" />
         </Box>
 
         <Box className="flex-row flex-wrap gap-2">
           <Stat
-            icon="resize-outline"
+            icon={Maximize}
             text={formatArea(polygonAreaInSquareMeters(boundaries))}
           />
-          <Stat icon="calendar-outline" text={formatDate(createdAt)} />
+          <Stat icon={Calendar} text={formatDate(createdAt)} />
         </Box>
       </Box>
     </Pressable>

@@ -1,3 +1,4 @@
+import { Check } from "lucide-react-native";
 import { useAuthedMutation } from "@/components/authedRequests";
 import { AppButton } from "@/components/shared/AppButton";
 import { StatusBanner } from "@/components/shared/StatusBanner";
@@ -116,7 +117,7 @@ export const RegisterMulchingForm = ({
           {isLast ? (
             <AppButton
               text={mutation.isPending ? "Saving practice..." : "Save practice"}
-              icon={mutation.isPending ? undefined : "checkmark-outline"}
+              icon={mutation.isPending ? undefined : Check}
               disabled={mutation.isPending}
               onPress={handleSubmit(onSubmit)}
             />

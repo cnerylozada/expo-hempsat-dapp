@@ -1,15 +1,11 @@
+import { Icon } from "@/components/ui/icon";
+import { ArrowLeft } from "lucide-react-native";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 import { TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // Icons are not styled by NativeWind unless they opt in, same as gluestack does
 // for its own UIIcon in components/ui/button/index.tsx.
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
-
 export type MapHeaderProps = {
   title: string;
   onBack: () => void;
@@ -27,7 +23,7 @@ export const MapHeader = ({ title, onBack }: MapHeaderProps) => {
         onPress={onBack}
         className="absolute left-0 z-10 rounded-full bg-black/50 p-2"
       >
-        <Ionicons name="arrow-back" size={24} color="white" />
+        <Icon as={ArrowLeft} size={24} color="white" />
       </TouchableOpacity>
 
       <View className="flex-row justify-center">

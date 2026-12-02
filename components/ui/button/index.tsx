@@ -1,35 +1,26 @@
 'use client';
-import React from 'react';
 import { createButton } from '@gluestack-ui/core/button/creator';
+import { UIIcon } from '@gluestack-ui/core/icon/creator';
 import {
   tva,
-  withStyleContext,
   useStyleContext,
+  withStyleContext,
   type VariantProps,
 } from '@gluestack-ui/utils/nativewind-utils';
-import { cssInterop } from 'nativewind';
+import { styled } from 'nativewind';
+import React from 'react';
 import { ActivityIndicator, Pressable, Text, View } from 'react-native';
-import { UIIcon } from '@gluestack-ui/core/icon/creator';
 const SCOPE = 'BUTTON';
 const Root = withStyleContext(Pressable, SCOPE);
+const StyledUIIcon = styled(UIIcon, {
+  className: "style",
+});
 const UIButton = createButton({
   Root: Root,
   Text,
   Group: View,
   Spinner: ActivityIndicator,
-  Icon: UIIcon,
-});
-cssInterop(UIIcon, {
-  className: {
-    target: 'style',
-    nativeStyleToProp: {
-      height: true,
-      width: true,
-      fill: true,
-      color: 'classNameColor',
-      stroke: true,
-    },
-  },
+  Icon: StyledUIIcon,
 });
 const buttonStyle = tva({
   base: 'rounded-md flex-row items-center justify-center data-[focus-visible=true]:web:outline-none data-[focus-visible=true]:web:ring-2 data-[disabled=true]:opacity-40 gap-2 h-fit',
@@ -79,8 +70,8 @@ const buttonSpinnerStyle = tva({
   parentVariants: {
     size: {
       default: 'h-4 w-4',
-      sm: 'h-4 w-4',
-      lg: 'h-4 w-4',
+      sm: 'h-3 w-3',
+      lg: 'h-5 w-5',
       icon: 'h-4 w-4',
     },
   },
@@ -101,8 +92,8 @@ const buttonIconStyle = tva({
     },
     size: {
       default: 'h-4 w-4',
-      sm: 'h-4 w-4',
-      lg: 'h-4 w-4',
+      sm: 'h-3 w-3',
+      lg: 'h-5 w-5',
       icon: 'h-4 w-4',
     },
   },
@@ -174,9 +165,9 @@ const ButtonText = React.forwardRef<
 const ButtonSpinner = React.forwardRef<
   React.ElementRef<typeof UIButton.Spinner>,
   React.ComponentPropsWithoutRef<typeof UIButton.Spinner>
->(({ className, size, ...props }, ref) => {
+>(({ className, ...props }, ref) => {
   const { size: parentSize } = useStyleContext(SCOPE);
-  return <UIButton.Spinner ref={ref} {...props} className={buttonSpinnerStyle({ parentVariants: { size: parentSize }, class: className, size })} />;
+  return <UIButton.Spinner ref={ref} {...props} className={buttonSpinnerStyle({ parentVariants: { size: parentSize }, class: className })} />;
 });
 type IButtonIcon = React.ComponentPropsWithoutRef<typeof UIButton.Icon> &
   VariantProps<typeof buttonIconStyle> & {
@@ -261,4 +252,4 @@ ButtonText.displayName = 'ButtonText';
 ButtonSpinner.displayName = 'ButtonSpinner';
 ButtonIcon.displayName = 'ButtonIcon';
 ButtonGroup.displayName = 'ButtonGroup';
-export { Button, ButtonText, ButtonSpinner, ButtonIcon, ButtonGroup };
+export { Button, ButtonGroup, ButtonIcon, ButtonSpinner, ButtonText };

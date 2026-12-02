@@ -1,3 +1,4 @@
+import { CirclePlus, RefreshCw } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { MulchingStartDetails } from "@/components/practices/details/MulchingStartDetails";
@@ -65,7 +66,7 @@ export default function PracticeDetail() {
             title="Something went wrong"
             description={error.message}
             action={{
-              icon: "refresh",
+              icon: RefreshCw,
               label: "Retry",
               onPress: () => refetch(),
             }}
@@ -83,7 +84,7 @@ export default function PracticeDetail() {
             <PracticeCard practiceSummary={practice} />
 
             {!practice.finishedAt && (
-              <AppButton text="Add a check-in" icon="add-circle-outline" />
+              <AppButton text="Add a check-in" icon={CirclePlus} />
             )}
 
             {practice.type === "mulching" && (

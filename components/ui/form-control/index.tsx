@@ -4,7 +4,7 @@ import React from 'react';
 import { createFormControl } from '@gluestack-ui/core/form-control/creator';
 import { tva } from '@gluestack-ui/utils/nativewind-utils';
 import { withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
-import { cssInterop } from 'nativewind';
+import { styled } from 'nativewind';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { UIIcon } from '@gluestack-ui/core/icon/creator';
 
@@ -112,7 +112,7 @@ const formControlLabelTextStyle = tva({
 });
 
 const formControlLabelAstrickStyle = tva({
-  base: 'font-medium text-typography text-base',
+  base: 'font-medium text-foreground text-base',
   variants: {
     isTruncated: {
       true: 'web:truncate',
@@ -158,11 +158,13 @@ const FormControlLabelAstrick = React.forwardRef<
   );
 });
 
+const StyledUIIcon = styled(UIIcon, { className: "style" });
+
 export const UIFormControl = createFormControl({
   Root: withStyleContext(View, SCOPE),
   Error: View,
   ErrorText: Text,
-  ErrorIcon: UIIcon,
+  ErrorIcon: StyledUIIcon,
   Label: View,
   LabelText: Text,
   LabelAstrick: FormControlLabelAstrick,
@@ -170,18 +172,6 @@ export const UIFormControl = createFormControl({
   HelperText: Text,
 });
 
-cssInterop(UIIcon, {
-  className: {
-    target: 'style',
-    nativeStyleToProp: {
-      height: true,
-      width: true,
-      fill: true,
-      color: true,
-      stroke: true,
-    },
-  },
-});
 
 type IFormControlProps = React.ComponentProps<typeof UIFormControl> &
   VariantProps<typeof formControlStyle>;
@@ -254,7 +244,10 @@ const FormControlErrorIcon = React.forwardRef<
 });
 
 type IFormControlLabelProps = React.ComponentProps<typeof UIFormControl.Label> &
-  VariantProps<typeof formControlLabelStyle>;
+  VariantProps<typeof formControlLabelStyle> & {
+    htmlFor?: string;
+    role?: string;
+  };
 
 const FormControlLabel = React.forwardRef<
   React.ComponentRef<typeof UIFormControl.Label>,

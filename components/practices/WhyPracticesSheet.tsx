@@ -1,3 +1,5 @@
+import { Icon } from "@/components/ui/icon";
+import { X } from "lucide-react-native";
 import { PRACTICE_COLORS } from "@/components/shared/models";
 import {
   BottomSheetBackdrop,
@@ -8,13 +10,7 @@ import {
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 import { PRACTICES, WHY_THESE_PRACTICES } from "./utils";
-
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
 
 export type WhyPracticesSheetProps = {
   onClose: () => void;
@@ -45,7 +41,7 @@ export const WhyPracticesSheet = ({ onClose }: WhyPracticesSheetProps) => (
           accessibilityRole="button"
           accessibilityLabel="Close"
         >
-          <Ionicons name="close" size={22} className="text-muted-foreground" />
+          <Icon as={X} size={22} className="text-muted-foreground" />
         </Pressable>
       </Box>
 
@@ -63,7 +59,7 @@ export const WhyPracticesSheet = ({ onClose }: WhyPracticesSheetProps) => (
             className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-4"
           >
             <Box className="rounded-full bg-primary/10 p-3">
-              <Ionicons name={reason.icon} size={22} className="text-primary" />
+              <Icon as={reason.icon} size={22} className="text-primary" />
             </Box>
             <Box className="flex-1 gap-0.5">
               <Text bold className="text-foreground">

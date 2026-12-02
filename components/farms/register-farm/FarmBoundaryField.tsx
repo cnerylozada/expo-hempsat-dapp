@@ -1,3 +1,4 @@
+import { Map } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { BoundaryDrawingMap } from "@/components/shared/BoundaryDrawingMap";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
@@ -36,7 +37,7 @@ export function FarmBoundaryField({
     <Box className="gap-3">
       <InstructionsCard
         title="Define your farm boundary"
-        icon="map-outline"
+        icon={Map}
         items={TIPS}
       />
 
@@ -51,7 +52,7 @@ export function FarmBoundaryField({
       <View className="gap-1">
         <AppButton
           text={"Draw farm boundary"}
-          icon="map-outline"
+          icon={Map}
           onPress={() => setIsDrawing(true)}
         />
 

@@ -1,11 +1,7 @@
+import { Icon } from "@/components/ui/icon";
+import { Check } from "lucide-react-native";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
-
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
 
 export type FlowStep = {
   title: string;
@@ -39,11 +35,7 @@ const Dot = ({ state }: { state: State }) => (
     }`}
   >
     {state === "done" && (
-      <Ionicons
-        name="checkmark"
-        size={18}
-        className="text-primary-foreground"
-      />
+      <Icon as={Check} size={18} className="text-primary-foreground" />
     )}
   </Box>
 );

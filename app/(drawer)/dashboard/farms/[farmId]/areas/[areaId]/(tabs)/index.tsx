@@ -1,3 +1,4 @@
+import { Images, Leaf, RefreshCw } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { FieldRow } from "@/components/shared/FieldRow";
@@ -46,7 +47,7 @@ export default function AreaDetail() {
 
   return (
     <ScrollView className="flex-1" contentContainerClassName="gap-3">
-      <SectionTitle title="Details" icon="leaf-outline" />
+      <SectionTitle title="Details" icon={Leaf} />
 
       {isError ? (
         <StatusBanner
@@ -54,7 +55,7 @@ export default function AreaDetail() {
           title="Something went wrong"
           description={error.message}
           action={{
-            icon: "refresh",
+            icon: RefreshCw,
             label: "Retry",
             onPress: () => refetch(),
           }}
@@ -79,7 +80,7 @@ export default function AreaDetail() {
 
             {area.photoList.length > 0 && (
               <>
-                <SectionTitle title="Photos" icon="images-outline" />
+                <SectionTitle title="Photos" icon={Images} />
                 <PhotoGallery uris={area.photoList} />
               </>
             )}

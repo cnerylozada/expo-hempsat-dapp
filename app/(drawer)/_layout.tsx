@@ -1,6 +1,7 @@
+import { Icon } from "@/components/ui/icon";
 import { useAuth } from "@/providers/AuthProvider";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { Drawer } from "expo-router/drawer";
+import { Briefcase, Flower, House, LogIn } from "lucide-react-native";
 
 export default function DrawerLayout() {
   const { isAuthenticated } = useAuth();
@@ -13,7 +14,7 @@ export default function DrawerLayout() {
           drawerLabel: "Home",
           title: "Home",
           drawerIcon: ({ color, size }) => (
-            <Ionicons color={color} size={size} name="home" />
+            <Icon color={color} size={size} as={House} />
           ),
         }}
       />
@@ -23,7 +24,7 @@ export default function DrawerLayout() {
           drawerLabel: "Login",
           title: "Login",
           drawerIcon: ({ color, size }) => (
-            <Ionicons color={color} size={size} name="log-in" />
+            <Icon color={color} size={size} as={LogIn} />
           ),
           drawerItemStyle: { display: !!isAuthenticated ? "none" : "flex" },
         }}
@@ -34,7 +35,7 @@ export default function DrawerLayout() {
           drawerLabel: "Dashboard",
           title: "Dashboard",
           drawerIcon: ({ color, size }) => (
-            <Ionicons color={color} size={size} name="briefcase" />
+            <Icon color={color} size={size} as={Briefcase} />
           ),
           drawerItemStyle: { display: !isAuthenticated ? "none" : "flex" },
         }}
@@ -45,7 +46,7 @@ export default function DrawerLayout() {
           headerShown: false,
           title: "Farms",
           drawerIcon: ({ color, size }) => (
-            <Ionicons color={color} size={size} name="flower-outline" />
+            <Icon color={color} size={size} as={Flower} />
           ),
           drawerItemStyle: { display: !isAuthenticated ? "none" : "flex" },
         }}

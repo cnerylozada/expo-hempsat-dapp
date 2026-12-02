@@ -1,3 +1,5 @@
+import { Icon } from "@/components/ui/icon";
+import { ChevronRight } from "lucide-react-native";
 import { PRACTICE_COLORS, TILLAGE_PRACTICES } from "@/components/shared/models";
 import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
@@ -5,14 +7,8 @@ import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 import { CROPS } from "@/server/models/farms";
 import { IPracticeSummary } from "@/server/models/practices";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 import { PracticeLabel } from "./PracticeLabel";
 import { PRACTICES } from "./utils";
-
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
 
 export type PracticeCardProps = {
   // Only what the card draws, so the detail screen can pass its IPractice too.
@@ -83,11 +79,7 @@ export const PracticeCard = ({
       <Box className="flex-1 gap-3">{content}</Box>
       {/* An active card has its "In progress" pill on the right instead. */}
       {!isActive && (
-        <Ionicons
-          name="chevron-forward"
-          size={18}
-          className="text-muted-foreground"
-        />
+        <Icon as={ChevronRight} size={18} className="text-muted-foreground" />
       )}
     </Pressable>
   );

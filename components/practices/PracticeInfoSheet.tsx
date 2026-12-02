@@ -1,3 +1,5 @@
+import { Icon } from "@/components/ui/icon";
+import { Leaf, X } from "lucide-react-native";
 import { PRACTICE_COLORS } from "@/components/shared/models";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
@@ -11,14 +13,8 @@ import {
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { cssInterop } from "nativewind";
 import { PracticeLabel } from "./PracticeLabel";
 import { PracticeInfo } from "./utils";
-
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
 
 export type PracticeInfoSheetProps = {
   practice?: PracticeInfo; // nothing is shown until there is one
@@ -44,11 +40,7 @@ export const PracticeInfoSheet = ({
             color={PRACTICE_COLORS[practice.id]}
           />
           <Pressable onPress={onClose} hitSlop={8}>
-            <Ionicons
-              name="close"
-              size={22}
-              className="text-muted-foreground"
-            />
+            <Icon as={X} size={22} className="text-muted-foreground" />
           </Pressable>
         </Box>
 
@@ -59,7 +51,7 @@ export const PracticeInfoSheet = ({
 
         <InstructionsCard
           title="Why it helps"
-          icon="leaf-outline"
+          icon={Leaf}
           items={practice.info.benefits}
         />
 

@@ -1,17 +1,19 @@
+import { Icon } from "@/components/ui/icon";
+import {
+  Camera,
+  CircleX,
+  FileText,
+  Images,
+  Maximize,
+} from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
 import { Badge, BadgeText } from "@/components/ui/badge";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
-import { cssInterop } from "nativewind";
 import type { FieldErrors } from "react-hook-form";
 import { Image, TouchableOpacity, View } from "react-native";
-
-cssInterop(Ionicons, {
-  className: { target: "style", nativeStyleToProp: { color: true } },
-});
 
 type PhotoListItem = {
   id: string;
@@ -44,7 +46,7 @@ export function PhotoListField({
     <Box className="gap-3">
       <InstructionsCard
         title={label}
-        icon="images-outline"
+        icon={Images}
         items={[
           `1 to ${maxPhotos} photos`,
           "JPG or PNG only",
@@ -65,21 +67,13 @@ export function PhotoListField({
             <Box key={photo.id} className="gap-2">
               <Box className="flex-row gap-2">
                 <Badge variant="outline" className="gap-1">
-                  <Ionicons
-                    name="resize-outline"
-                    size={12}
-                    className="text-foreground"
-                  />
+                  <Icon as={Maximize} size={12} className="text-foreground" />
                   <BadgeText>
                     {photo.width}×{photo.height}px
                   </BadgeText>
                 </Badge>
                 <Badge variant="outline" className="gap-1">
-                  <Ionicons
-                    name="document-outline"
-                    size={12}
-                    className="text-foreground"
-                  />
+                  <Icon as={FileText} size={12} className="text-foreground" />
                   <BadgeText>{photo.fileSizeInMB.toFixed(3)} MB</BadgeText>
                 </Badge>
               </Box>
@@ -99,7 +93,7 @@ export function PhotoListField({
                   onPress={() => onRemovePhoto(index)}
                   className="absolute right-1 top-1 rounded-full bg-black/50"
                 >
-                  <Ionicons name="close-circle" size={30} color="white" />
+                  <Icon as={CircleX} size={30} color="white" />
                 </TouchableOpacity>
               </Box>
             </Box>
@@ -110,7 +104,7 @@ export function PhotoListField({
           {photoList.length < maxPhotos && (
             <AppButton
               text="Take a photo"
-              icon="camera-outline"
+              icon={Camera}
               onPress={() => router.push("/camera")}
             />
           )}

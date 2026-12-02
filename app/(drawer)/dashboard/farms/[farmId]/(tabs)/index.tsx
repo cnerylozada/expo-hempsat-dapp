@@ -1,3 +1,4 @@
+import { CirclePlus, Flower, RefreshCw } from "lucide-react-native";
 import { AreaCard } from "@/components/areas/AreaCard";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { FarmBoundaryViewer } from "@/components/farms/FarmBoundaryViewer";
@@ -58,7 +59,7 @@ export default function MyFarm() {
   return (
     <View className="flex-1 gap-6">
       <View className="gap-3">
-        <SectionTitle title="MyFarm" icon="flower" />
+        <SectionTitle title="MyFarm" icon={Flower} />
 
         {isFarmError ? (
           <StatusBanner
@@ -66,7 +67,7 @@ export default function MyFarm() {
             title="Something went wrong"
             description={farmError.message}
             action={{
-              icon: "refresh",
+              icon: RefreshCw,
               label: "Retry",
               onPress: () => refetchFarm(),
             }}
@@ -81,7 +82,7 @@ export default function MyFarm() {
             title="Something went wrong"
             description={areaListError.message}
             action={{
-              icon: "refresh",
+              icon: RefreshCw,
               label: "Retry",
               onPress: () => refetchAreaList(),
             }}
@@ -98,7 +99,7 @@ export default function MyFarm() {
 
       <View className="flex-1 gap-6">
         <View className="gap-3">
-          <SectionTitle title="Areas defined in this farm" icon="flower" />
+          <SectionTitle title="Areas defined in this farm" icon={Flower} />
 
           <Link
             href={{
@@ -108,7 +109,7 @@ export default function MyFarm() {
             }}
             asChild
           >
-            <AppButton text="Register new area" icon="add-circle-outline" />
+            <AppButton text="Register new area" icon={CirclePlus} />
           </Link>
         </View>
 

@@ -1,3 +1,5 @@
+import { Icon } from "@/components/ui/icon";
+import { X } from "lucide-react-native";
 import {
   BottomSheetBackdrop,
   BottomSheetContent,
@@ -8,7 +10,6 @@ import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 import { IUser } from "@/server/models/farms";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { IDCard } from "./IDCard";
 
 export const IdentityCardSheet = ({
@@ -29,7 +30,7 @@ export const IdentityCardSheet = ({
           Your ID
         </Text>
         <Pressable onPress={onClose} hitSlop={8}>
-          <Ionicons name="close" size={22} className="text-muted-foreground" />
+          <Icon as={X} size={22} className="text-muted-foreground" />
         </Pressable>
       </Box>
 

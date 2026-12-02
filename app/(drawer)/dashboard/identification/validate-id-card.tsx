@@ -1,8 +1,10 @@
+import { Fingerprint, RefreshCw } from "lucide-react-native";
 import { useAuthedMutation, useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { AppButton } from "@/components/shared/AppButton";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
 import { StatusBanner } from "@/components/shared/StatusBanner";
+import { Spinner } from "@/components/ui/spinner";
 import { Text } from "@/components/ui/text";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
@@ -10,7 +12,7 @@ import { getMyUser, registerUserIdentification } from "@/server/users";
 import { useQueryClient } from "@tanstack/react-query";
 import { Redirect, useRouter } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 import Inquiry, { Environment } from "react-native-persona";
 
 const TEMPLATE_ID = process.env.EXPO_PUBLIC_PERSONA_TEMPLATE_ID!;
@@ -80,7 +82,7 @@ export default function ValidateIDCardScreen() {
         title="Something went wrong"
         description={error.message}
         action={{
-          icon: "refresh",
+          icon: RefreshCw,
           label: "Retry",
           onPress: () => refetch(),
         }}
@@ -101,14 +103,14 @@ export default function ValidateIDCardScreen() {
       {status === "idle" && (
         <AppButton
           text="Start verification"
-          icon="finger-print-outline"
+          icon={Fingerprint}
           onPress={startVerification}
         />
       )}
 
       {status === "scanning" && (
         <View>
-          <ActivityIndicator size="small" color="#2563EB" />
+          <Spinner size="small" color="#2563EB" />
           <Text>Verifying...</Text>
         </View>
       )}
