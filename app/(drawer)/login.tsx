@@ -67,7 +67,7 @@ export default function LoginScreen() {
       <Box className="gap-6 rounded-2xl border border-border bg-card p-6">
         <Box className="items-center gap-3">
           <Box className="h-14 w-14 items-center justify-center rounded-2xl bg-primary">
-            <Icon as={Leaf} size={28} className="text-primary-foreground" />
+            <Icon as={Leaf} size="xl" className="text-primary-foreground" />
           </Box>
 
           <Box className="items-center gap-1">

@@ -29,7 +29,7 @@ export function AppCheckbox({ label, value, onChange }: AppCheckboxProps) {
         }`}
       >
         {value && (
-          <Icon as={Check} size={14} className="text-primary-foreground" />
+          <Icon as={Check} size="sm" className="text-primary-foreground" />
         )}
       </Box>
       <Text className={`flex-1 ${value ? "text-primary" : "text-foreground"}`}>

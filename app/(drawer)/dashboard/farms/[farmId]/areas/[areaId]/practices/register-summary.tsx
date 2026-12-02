@@ -81,7 +81,7 @@ export default function RegisterPracticeSummary() {
             accessibilityRole="button"
             className="flex-row items-center justify-center gap-2 active:opacity-70"
           >
-            <Icon as={CircleHelp} size={24} className="text-primary" />
+            <Icon as={CircleHelp} size="lg" className="text-primary" />
             <Text bold size="lg" className="text-primary">
               Why these {PRACTICES.length} practices?
             </Text>

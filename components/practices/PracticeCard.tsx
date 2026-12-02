@@ -79,7 +79,7 @@ export const PracticeCard = ({
       <Box className="flex-1 gap-3">{content}</Box>
       {/* An active card has its "In progress" pill on the right instead. */}
       {!isActive && (
-        <Icon as={ChevronRight} size={18} className="text-muted-foreground" />
+        <Icon as={ChevronRight} size="md" className="text-muted-foreground" />
       )}
     </Pressable>
   );

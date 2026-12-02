@@ -35,7 +35,7 @@ const Dot = ({ state }: { state: State }) => (
     }`}
   >
     {state === "done" && (
-      <Icon as={Check} size={18} className="text-primary-foreground" />
+      <Icon as={Check} size="md" className="text-primary-foreground" />
     )}
   </Box>
 );

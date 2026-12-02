@@ -105,7 +105,7 @@ export function AppButton({
       ) : (
         <>
           <ButtonText className={`${textClass} text-base`}>{text}</ButtonText>
-          {icon && <Icon as={icon} size={18} className={textClass} />}
+          {icon && <Icon as={icon} size="md" className={textClass} />}
         </>
       )}
     </Button>

@@ -67,13 +67,13 @@ export function PhotoListField({
             <Box key={photo.id} className="gap-2">
               <Box className="flex-row gap-2">
                 <Badge variant="outline" className="gap-1">
-                  <Icon as={Maximize} size={12} className="text-foreground" />
+                  <Icon as={Maximize} size="sm" className="text-foreground" />
                   <BadgeText>
                     {photo.width}×{photo.height}px
                   </BadgeText>
                 </Badge>
                 <Badge variant="outline" className="gap-1">
-                  <Icon as={FileText} size={12} className="text-foreground" />
+                  <Icon as={FileText} size="sm" className="text-foreground" />
                   <BadgeText>{photo.fileSizeInMB.toFixed(3)} MB</BadgeText>
                 </Badge>
               </Box>
@@ -93,7 +93,7 @@ export function PhotoListField({
                   onPress={() => onRemovePhoto(index)}
                   className="absolute right-1 top-1 rounded-full bg-black/50"
                 >
-                  <Icon as={CircleX} size={30} color="white" />
+                  <Icon as={CircleX} size="xl" color="white" />
                 </TouchableOpacity>
               </Box>
             </Box>

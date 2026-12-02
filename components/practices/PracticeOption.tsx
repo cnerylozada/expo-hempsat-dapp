@@ -56,7 +56,7 @@ export const PracticeOption = ({
       accessibilityLabel={`About ${practice.name}`}
       className="active:opacity-70"
     >
-      <Icon as={Info} size={26} className="text-muted-foreground" />
+      <Icon as={Info} size="lg" className="text-muted-foreground" />
     </Pressable>
   </Box>
 );

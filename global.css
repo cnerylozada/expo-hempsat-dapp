@@ -107,3 +107,9 @@
   --color-accent: rgb(var(--accent));
   --color-accent-foreground: rgb(var(--accent-foreground));
 }
+
+/* Values the old tailwind.config.js defined and gluestack's components use. */
+@theme {
+  --text-2xs: 10px;
+  --shadow-hard-2: 0px 3px 10px 0px rgba(38, 38, 38, 0.2);
+}

@@ -75,7 +75,7 @@ export const BoundaryDrawingPanel = ({
       >
         <Icon
           as={MAP_TYPE_DISPLAY[mapType].icon}
-          size={16}
+          size="sm"
           className="text-foreground"
         />
         <Text size="sm" className="text-foreground">

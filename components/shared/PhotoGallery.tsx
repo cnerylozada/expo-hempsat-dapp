@@ -69,7 +69,7 @@ export const PhotoGallery = ({ uris }: PhotoGalleryProps) => {
               accessibilityLabel="Close photos"
               className="p-3 active:opacity-70"
             >
-              <Icon as={X} size={28} color="white" />
+              <Icon as={X} size="xl" color="white" />
             </Pressable>
           </Box>
         )}

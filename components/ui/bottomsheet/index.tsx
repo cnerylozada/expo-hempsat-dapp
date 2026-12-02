@@ -112,7 +112,10 @@ export const BottomSheet = forwardRef<BottomSheetRef, IBottomSheetRootProps>(
 
     const handleClose = useCallback(() => {
       Keyboard.dismiss();
-      setCurrentIndex(-1);
+      // gorhom's `index` prop is only the initial index, so setting the state
+      // alone does not close the sheet. close() animates it shut and fires
+      // onChange(-1), which handleSheetChanges uses to unmount it.
+      bottomSheetRef.current?.close();
     }, []);
 
     const handleSheetChanges = useCallback(

@@ -38,7 +38,7 @@ export const FarmCard = ({
           <FieldRow label="Country" value={country} />
         </Box>
 
-        <Icon as={ChevronRight} size={20} className="text-muted-foreground" />
+        <Icon as={ChevronRight} size="md" className="text-muted-foreground" />
       </Box>
     </Pressable>
   );

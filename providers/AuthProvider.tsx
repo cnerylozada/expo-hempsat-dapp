@@ -1,5 +1,6 @@
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { isTokenExpired, signIn, signOut } from "@/server/auth";
+import { useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import * as SecureStore from "expo-secure-store";
 import {
@@ -32,6 +33,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [token, setToken] = useState<string | null>(null);
   const wallet = useActiveWallet();
   const { disconnect } = useDisconnect();
+  const queryClient = useQueryClient();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -76,6 +78,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     signOut(token).catch(console.error);
     await SecureStore.deleteItemAsync(KEYS.jwt);
+    // The keys are not scoped by user, so drop everything the last user loaded.
+    queryClient.clear();
 
     setIsLoading(false);
     setToken(null);

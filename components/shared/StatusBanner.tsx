@@ -72,7 +72,7 @@ export function StatusBanner({
       <Box className={`w-1.5 ${accent}`} />
 
       <Box className="flex-1 flex-row items-start gap-3 p-3">
-        <Icon as={icon} size={20} className={tint} />
+        <Icon as={icon} size="md" className={tint} />
 
         <Box className="flex-1 gap-0.5">
           <Text bold className="text-foreground">
@@ -97,7 +97,7 @@ export function StatusBanner({
             }
           >
             {action.icon && (
-              <Icon as={action.icon} size={16} className={tint} />
+              <Icon as={action.icon} size="sm" className={tint} />
             )}
             {action.label && (
               <Text size="sm" bold className={tint}>

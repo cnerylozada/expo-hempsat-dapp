@@ -12,7 +12,7 @@ export type SectionTitleProps = {
 
 export const SectionTitle = ({ title, icon }: SectionTitleProps) => (
   <Box className="flex-row items-center gap-2 border-b border-border pb-2">
-    {icon && <Icon as={icon} size={18} className="text-primary" />}
+    {icon && <Icon as={icon} size="md" className="text-primary" />}
     <Text size="lg" bold className="text-foreground">
       {title}
     </Text>

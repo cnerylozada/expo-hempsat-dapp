@@ -40,7 +40,7 @@ export const PracticeInfoSheet = ({
             color={PRACTICE_COLORS[practice.id]}
           />
           <Pressable onPress={onClose} hitSlop={8}>
-            <Icon as={X} size={22} className="text-muted-foreground" />
+            <Icon as={X} size="lg" className="text-muted-foreground" />
           </Pressable>
         </Box>
 

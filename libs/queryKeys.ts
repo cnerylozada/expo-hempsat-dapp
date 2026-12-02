@@ -17,6 +17,6 @@ export const queryKeys = {
     myUser: ["users", "me"] as const,
   },
   weather: {
-    forecast: ["weather", "forecast"] as const,
+    forecast: (farmId: string) => ["weather", "forecast", farmId] as const,
   },
 };

@@ -19,7 +19,7 @@ export function InfoCard({ icon, label, onPress }: InfoCardProps) {
   const content = (
     <>
       <Box className="rounded-full bg-primary/10 p-2">
-        <Icon as={icon} size={16} className="text-primary" />
+        <Icon as={icon} size="sm" className="text-primary" />
       </Box>
 
       <Text size="sm" className="flex-1 text-foreground" numberOfLines={1}>
@@ -27,7 +27,7 @@ export function InfoCard({ icon, label, onPress }: InfoCardProps) {
       </Text>
 
       {onPress && (
-        <Icon as={ChevronRight} size={18} className="text-muted-foreground" />
+        <Icon as={ChevronRight} size="md" className="text-muted-foreground" />
       )}
     </>
   );

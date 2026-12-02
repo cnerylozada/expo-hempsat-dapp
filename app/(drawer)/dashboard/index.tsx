@@ -1,4 +1,3 @@
-import { CreditCard, Fingerprint, Mail, RefreshCw } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { IdentityCardSheet } from "@/components/identification/IdentityCardSheet";
 import { KycExplainer } from "@/components/identification/KycExplainer";
@@ -13,6 +12,7 @@ import { appChain, thirdwebClient, thirdwebWallets } from "@/libs/thirdweb";
 import { useAuth } from "@/providers/AuthProvider";
 import { getMyUser } from "@/server/users";
 import { Link } from "expo-router";
+import { CreditCard, Fingerprint, Mail, RefreshCw } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import {

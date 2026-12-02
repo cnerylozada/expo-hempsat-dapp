@@ -70,7 +70,7 @@ export function AppSelect<T extends string>({
           <SelectInput placeholder={placeholder} className="flex-1" />
           <Icon
             as={ChevronDown}
-            size={18}
+            size="md"
             className="mr-3 text-foreground/50"
           />
         </SelectTrigger>

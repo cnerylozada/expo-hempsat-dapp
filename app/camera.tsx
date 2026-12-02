@@ -28,7 +28,7 @@ const GoBackButton = () => {
           router.back();
         }}
       >
-        <Icon as={CircleArrowLeft} size={32} color={"white"} />
+        <Icon as={CircleArrowLeft} size="xl" color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -61,7 +61,7 @@ const GalleryButton = () => {
   return (
     <View className="absolute left-4 bottom-20">
       <TouchableOpacity onPress={onSelectImages}>
-        <Icon as={Images} size={32} color={"white"} />
+        <Icon as={Images} size="xl" color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -78,7 +78,7 @@ const ShutterButton = ({
         onPress={onTakePhoto}
         className="bg-black/40 rounded-full"
       >
-        <Icon as={CirclePlus} size={48} color={"white"} />
+        <Icon as={CirclePlus} size="xl" color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -97,7 +97,7 @@ const ConfirmPhotoButton = ({ photoTaken }: { photoTaken: IPhotoItem }) => {
         }}
         className="bg-black/40 rounded-full"
       >
-        <Icon as={CircleCheck} size={48} color={"white"} />
+        <Icon as={CircleCheck} size="xl" color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -107,7 +107,7 @@ const DiscardPhotoButton = ({ onPress }: { onPress: () => void }) => {
   return (
     <View className="absolute bottom-20 right-4 items-center">
       <TouchableOpacity onPress={onPress} className="bg-black/40 rounded-full">
-        <Icon as={CircleX} size={48} color={"white"} />
+        <Icon as={CircleX} size="xl" color={"white"} />
       </TouchableOpacity>
     </View>
   );

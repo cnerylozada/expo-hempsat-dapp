@@ -15,14 +15,14 @@ export default function AreaLayout() {
         name="index"
         options={{
           title: "My Area",
-          tabBarIcon: ({ color }) => <Icon size={28} as={Leaf} color={color} />,
+          tabBarIcon: ({ color }) => <Icon size="xl" as={Leaf} color={color} />,
         }}
       />
       <Tabs.Screen
         name="practices"
         options={{
           title: "Practices",
-          tabBarIcon: ({ color }) => <Icon size={28} as={List} color={color} />,
+          tabBarIcon: ({ color }) => <Icon size="xl" as={List} color={color} />,
         }}
       />
     </Tabs>

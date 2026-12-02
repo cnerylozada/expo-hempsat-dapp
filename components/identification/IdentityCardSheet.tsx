@@ -30,7 +30,7 @@ export const IdentityCardSheet = ({
           Your ID
         </Text>
         <Pressable onPress={onClose} hitSlop={8}>
-          <Icon as={X} size={22} className="text-muted-foreground" />
+          <Icon as={X} size="lg" className="text-muted-foreground" />
         </Pressable>
       </Box>
 

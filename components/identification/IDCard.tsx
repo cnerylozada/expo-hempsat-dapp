@@ -1,7 +1,7 @@
-import { Icon } from "@/components/ui/icon";
-import { CircleUser } from "lucide-react-native";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { Box } from "@/components/ui/box";
+import { Icon } from "@/components/ui/icon";
+import { CircleUser } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { Image } from "react-native";
 
@@ -31,7 +31,7 @@ export const IDCard = ({ imageUri, name, lastName, idNumber }: IDCardProps) => {
       <Box className="flex-row gap-4 p-4">
         <Box className="h-36 w-28 items-center justify-center rounded-lg border border-border bg-muted">
           {showFallback ? (
-            <Icon as={CircleUser} size={48} className="text-muted-foreground" />
+            <Icon as={CircleUser} size="xl" className="text-muted-foreground" />
           ) : (
             <Image
               source={{ uri: imageUri }}

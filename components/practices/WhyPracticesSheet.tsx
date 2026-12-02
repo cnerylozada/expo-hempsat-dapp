@@ -1,6 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import { X } from "lucide-react-native";
 import { PRACTICE_COLORS } from "@/components/shared/models";
+import { ReasonRow } from "@/components/shared/ReasonRow";
 import {
   BottomSheetBackdrop,
   BottomSheetContent,
@@ -41,7 +42,7 @@ export const WhyPracticesSheet = ({ onClose }: WhyPracticesSheetProps) => (
           accessibilityRole="button"
           accessibilityLabel="Close"
         >
-          <Icon as={X} size={22} className="text-muted-foreground" />
+          <Icon as={X} size="lg" className="text-muted-foreground" />
         </Pressable>
       </Box>
 
@@ -56,19 +57,9 @@ export const WhyPracticesSheet = ({ onClose }: WhyPracticesSheetProps) => (
         {WHY_THESE_PRACTICES.map((reason) => (
           <Box
             key={reason.title}
-            className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-4"
+            className="rounded-xl border border-border bg-card p-4"
           >
-            <Box className="rounded-full bg-primary/10 p-3">
-              <Icon as={reason.icon} size={22} className="text-primary" />
-            </Box>
-            <Box className="flex-1 gap-0.5">
-              <Text bold className="text-foreground">
-                {reason.title}
-              </Text>
-              <Text size="sm" className="text-muted-foreground">
-                {reason.description}
-              </Text>
-            </Box>
+            <ReasonRow size="lg" {...reason} />
           </Box>
         ))}
       </Box>

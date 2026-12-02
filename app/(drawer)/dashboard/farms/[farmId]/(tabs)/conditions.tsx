@@ -38,7 +38,7 @@ export default function FarmConditions() {
     refetch: refetchForecast,
     isRefetching: isForecastRefetching,
   } = useQuery({
-    queryKey: queryKeys.weather.forecast,
+    queryKey: queryKeys.weather.forecast(farmId),
     queryFn: () => {
       if (!center) throw new Error("Farm not found");
       return getFiveDayForecastList(center.latitude, center.longitude);

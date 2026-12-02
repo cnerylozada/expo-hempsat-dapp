@@ -18,7 +18,7 @@ import { IAreaSummary } from "@/server/models/farms";
 
 const Stat = ({ icon, text }: { icon: LucideIcon; text: string }) => (
   <Box className="flex-row items-center gap-1.5 rounded-full bg-muted px-2.5 py-1">
-    <Icon as={icon} size={14} className="text-muted-foreground" />
+    <Icon as={icon} size="sm" className="text-muted-foreground" />
     <Text size="xs" className="text-foreground">
       {text}
     </Text>
@@ -44,7 +44,7 @@ export const AreaCard = ({
       <Box className="gap-3 p-4">
         <Box className="flex-row items-center gap-4">
           <Box className="rounded-full bg-primary/10 p-3">
-            <Icon as={Leaf} size={26} className="text-primary" />
+            <Icon as={Leaf} size="lg" className="text-primary" />
           </Box>
 
           <Box className="flex-1 gap-0.5">
@@ -62,7 +62,7 @@ export const AreaCard = ({
             )}
           </Box>
 
-          <Icon as={ChevronRight} size={20} className="text-muted-foreground" />
+          <Icon as={ChevronRight} size="md" className="text-muted-foreground" />
         </Box>
 
         <Box className="flex-row flex-wrap gap-2">

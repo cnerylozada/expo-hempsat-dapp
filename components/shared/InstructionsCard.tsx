@@ -19,7 +19,7 @@ export function InstructionsCard({
   return (
     <Box className="gap-3 rounded-xl border border-border bg-card p-4">
       <Box className="flex-row items-center gap-2">
-        <Icon as={icon} size={20} className="text-primary" />
+        <Icon as={icon} size="md" className="text-primary" />
         <Text bold className="text-foreground">
           {title}
         </Text>

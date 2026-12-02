@@ -16,7 +16,7 @@ export default function Layout() {
         options={{
           title: "My Farm",
           tabBarIcon: ({ color }) => (
-            <Icon size={28} as={Flower} color={color} />
+            <Icon size="xl" as={Flower} color={color} />
           ),
         }}
       />
@@ -25,7 +25,7 @@ export default function Layout() {
         options={{
           title: "Conditions",
           tabBarIcon: ({ color }) => (
-            <Icon size={28} as={Cloud} color={color} />
+            <Icon size="xl" as={Cloud} color={color} />
           ),
         }}
       />

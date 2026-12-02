@@ -20,7 +20,7 @@ export const WeatherForecastCard = ({
     <Box className="gap-4 rounded-xl border border-border bg-card p-4">
       <Box className="flex-row items-center gap-4">
         <Box className="rounded-full bg-primary/10 p-4">
-          <Icon as={todayWeather.icon} size={36} className="text-primary" />
+          <Icon as={todayWeather.icon} size="xl" className="text-primary" />
         </Box>
 
         <Box className="flex-1 gap-1">
@@ -34,7 +34,7 @@ export const WeatherForecastCard = ({
             {todayWeather.label}
           </Text>
           <Badge variant="outline" className="gap-1 self-start">
-            <Icon as={Droplet} size={12} className="text-foreground" />
+            <Icon as={Droplet} size="sm" className="text-foreground" />
             <BadgeText>{today.humidity}% humidity</BadgeText>
           </Badge>
         </Box>
@@ -65,7 +65,7 @@ export const WeatherForecastCard = ({
               >
                 {getDayLabel(day.date, index + 1)}
               </Text>
-              <Icon as={weather.icon} size={26} className="text-primary" />
+              <Icon as={weather.icon} size="lg" className="text-primary" />
               <Text size="md" bold className="text-foreground">
                 {day.maxTemp}°
               </Text>
