@@ -127,16 +127,7 @@ export default function MyFarm() {
               data={areaList}
               keyExtractor={(item) => item.id}
               renderItem={({ item }) => (
-                <Link
-                  href={{
-                    pathname:
-                      "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/(tabs)",
-                    params: { farmId, areaId: item.id },
-                  }}
-                  asChild
-                >
-                  <AreaCard areaSummary={item} />
-                </Link>
+                <AreaCard areaSummary={item} farmId={farmId} />
               )}
             />
           ))}

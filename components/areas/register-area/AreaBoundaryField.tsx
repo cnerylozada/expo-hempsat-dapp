@@ -1,4 +1,3 @@
-import { Map } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { AppButton } from "@/components/shared/AppButton";
 import { BoundaryDrawingMap } from "@/components/shared/BoundaryDrawingMap";
@@ -14,6 +13,7 @@ import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import { getMyFarmById } from "@/server/farms";
 import { IAreaSummary } from "@/server/models/farms";
+import { Map } from "lucide-react-native";
 import { useState } from "react";
 import { Modal, View } from "react-native";
 import { LatLng } from "react-native-maps";

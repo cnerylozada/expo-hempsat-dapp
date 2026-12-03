@@ -8,6 +8,8 @@ import {
   type UseMutationOptions,
 } from "@tanstack/react-query";
 
+// Use instead of `useQuery` for any request that sends the JWT. A TokenExpiredError
+// signs the user out; otherwise they stay in a signed-in UI where every call fails.
 export const useAuthedQuery = <TData>(
   queryKey: QueryKey,
   queryFn: () => Promise<TData>,
@@ -27,6 +29,8 @@ export const useAuthedQuery = <TData>(
   });
 };
 
+// Use instead of `useMutation` for any request that sends the JWT. A TokenExpiredError
+// signs the user out; otherwise they stay in a signed-in UI where every call fails.
 export const useAuthedMutation = <
   TData = unknown,
   TVariables = void,

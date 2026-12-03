@@ -36,9 +36,9 @@ export type BoundaryDrawingMapProps = {
 
 const INITIAL_ZOOM = 17;
 
-// Both muted on purpose: they're context, never the shape being edited, so
-// they must read as clearly distinct from BOUNDARY_COLOR.
-const FARM_SCOPE_COLOR = "#6b7280";
+// Context, never the shape being edited: white for the farm and amber for its
+// areas, both clear of BOUNDARY_COLOR (blue) and readable on the dark map.
+const FARM_SCOPE_COLOR = "#ffffff";
 const DEFAULT_AREA_COLOR = "#f59e0b";
 
 export const BoundaryDrawingMap = ({
@@ -118,8 +118,8 @@ export const BoundaryDrawingMap = ({
           <Polygon
             coordinates={farmScope}
             strokeColor={FARM_SCOPE_COLOR}
-            fillColor="transparent"
-            strokeWidth={2}
+            fillColor={`${FARM_SCOPE_COLOR}1a`}
+            strokeWidth={3}
           />
         )}
 
@@ -128,8 +128,8 @@ export const BoundaryDrawingMap = ({
             key={index}
             coordinates={area}
             strokeColor={DEFAULT_AREA_COLOR}
-            fillColor={`${DEFAULT_AREA_COLOR}30`}
-            strokeWidth={1}
+            fillColor={`${DEFAULT_AREA_COLOR}40`}
+            strokeWidth={2}
           />
         ))}
 

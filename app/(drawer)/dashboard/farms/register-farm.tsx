@@ -19,8 +19,8 @@ import { CreateFarmInput } from "@/server/models/farms";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { Save } from "lucide-react-native";
+import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -38,7 +38,6 @@ export default function CreateFarm() {
     getValues,
     setValue,
     reset,
-    watch,
   } = useForm<CreateFarmInput>({
     resolver: zodResolver(registerFarmSchema),
     mode: "all",
@@ -49,9 +48,6 @@ export default function CreateFarm() {
       boundaries: [],
     },
   });
-
-  console.log("watch", watch());
-  console.log("errors", errors);
 
   const { fields, append, remove } = useFieldArray({
     control,

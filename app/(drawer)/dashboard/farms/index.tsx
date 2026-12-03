@@ -59,18 +59,7 @@ export default function FarmsScreen() {
               ItemSeparatorComponent={CardSeparator}
               data={data}
               keyExtractor={(item) => item.id}
-              renderItem={({ item }) => (
-                <Link
-                  key={item.id}
-                  asChild
-                  href={{
-                    pathname: "/(drawer)/dashboard/farms/[farmId]/(tabs)",
-                    params: { farmId: item.id },
-                  }}
-                >
-                  <FarmCard farmItem={item} />
-                </Link>
-              )}
+              renderItem={({ item }) => <FarmCard farmItem={item} />}
             />
           ))}
       </View>

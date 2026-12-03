@@ -1,7 +1,7 @@
-import { Icon } from "@/components/ui/icon";
-import { Cloud, Flower } from "lucide-react-native";
 import { ScreenLayout } from "@/components/ScreenLayout";
+import { Icon } from "@/components/ui/icon";
 import { Tabs } from "expo-router";
+import { Cloud, Flower } from "lucide-react-native";
 
 export default function Layout() {
   return (

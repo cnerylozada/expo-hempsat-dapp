@@ -14,6 +14,9 @@ export const getFiveDayForecastList = async (
     daily: ["temperature_2m_max", "temperature_2m_min", "weather_code"],
     hourly: ["relative_humidity_2m"],
     forecast_days: FORECAST_DAYS,
+    // Without it Open-Meteo works in GMT: "today", the daily max/min and the
+    // 24-hour humidity windows would all be cut at 19:00 in Lima.
+    timezone: "auto",
   });
 
   const response = responses[0];
