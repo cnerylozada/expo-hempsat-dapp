@@ -239,10 +239,10 @@ rm -f .npmrc   # the CLI writes legacy-peer-deps=true there
 
 - `components/ThemedText.tsx` and `components/ThemedButton.tsx` are old primitives being replaced; prefer gluestack for new UI. The replacements are the small library in `components/shared/` (`AppButton`, `StatusBanner`, `InstructionsCard`, …), built from `Box`/`Pressable`/`Text` and `Icon`, styled only with theme-token classNames. Reach for one of these before writing a new one-off styled `View`.
 - **`AppButton` icons.** The icon always sits after the text (`AppButton` has no position prop, on purpose). The rules:
-  - Add an icon only when it says something faster than the words: a recognisable object or tool (add, camera, map, location, wallet, fingerprint, lock). Generic verbs get no icon: Save, Review and save, Confirm, Done, Cancel, Back. An icon on every button stops meaning anything.
+  - Every main action has an icon, so buttons look alike: save `Save`, review `ClipboardCheck`, confirm a map point `MapPinPlus`, done `Check`, next/continue `ChevronRight`, plus the object icons below (camera, map, location, wallet, fingerprint, lock). The exceptions are Cancel and Back, which dismiss or go back (see below).
   - `ChevronRight` means "takes you to another screen or step" (See details, Continue with …).
   - One meaning, one icon: create/start `CirclePlus`, boundary `Map`, identity `Fingerprint`, sign `Wallet`, photo `Camera`, location `LocateFixed`, retry/reset `RefreshCw`, navigate `ChevronRight`.
-  - Never an icon on Cancel or another dismiss action, so the main action of a pair stands out.
+  - Never an icon on Cancel, Back or another dismiss action, so the main action of a pair stands out (the icon always sits after the text, which reads wrong for "Back").
   - Text is a sentence-case verb phrase ("Start verification", not "Start Verification").
 
 ### Path Alias

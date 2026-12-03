@@ -1,4 +1,3 @@
-import { LocateFixed, MapPin } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
 import { StatusBanner } from "@/components/shared/StatusBanner";
@@ -9,6 +8,7 @@ import {
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
 import * as Location from "expo-location";
+import { LocateFixed, MapPin } from "lucide-react-native";
 import { useState } from "react";
 import { Alert } from "react-native";
 import { LatLng } from "react-native-maps";
@@ -31,23 +31,29 @@ export function FarmLocationField({
   errorMessage,
 }: FarmLocationFieldProps) {
   const [placeName, setPlaceName] = useState<string | null>(null);
+  const [isCapturing, setIsCapturing] = useState(false);
 
   const capturePosition = async () => {
+    setIsCapturing(true);
     setPlaceName(null);
 
-    const position = await Location.getCurrentPositionAsync({});
-    const coords = {
-      latitude: position.coords.latitude,
-      longitude: position.coords.longitude,
-    };
-    onChange(coords);
+    try {
+      const position = await Location.getCurrentPositionAsync({});
+      const coords = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+      };
+      onChange(coords);
 
-    const [address] = await Location.reverseGeocodeAsync(coords);
-    setPlaceName(
-      address
-        ? [address.city, address.country].filter(Boolean).join(", ")
-        : null,
-    );
+      const [address] = await Location.reverseGeocodeAsync(coords);
+      setPlaceName(
+        address
+          ? [address.city, address.country].filter(Boolean).join(", ")
+          : null,
+      );
+    } finally {
+      setIsCapturing(false);
+    }
   };
 
   const onSharePosition = async () => {
@@ -81,7 +87,7 @@ export function FarmLocationField({
         items={TIPS}
       />
 
-      {value && (
+      {value && !isCapturing && (
         <StatusBanner
           theme="success"
           title={placeName ?? "Position shared"}
@@ -89,15 +95,20 @@ export function FarmLocationField({
         />
       )}
 
-      <AppButton
-        text="Share position"
-        icon={LocateFixed}
-        onPress={onSharePosition}
-      />
+      <Box className="gap-1">
+        <AppButton
+          text="Share position"
+          icon={LocateFixed}
+          onPress={onSharePosition}
+          loading={isCapturing}
+        />
 
-      {errorMessage && (
-        <Text className="text-sm text-destructive">{errorMessage}</Text>
-      )}
+        {errorMessage && (
+          <Text className="text-xs font-body text-destructive">
+            {errorMessage}
+          </Text>
+        )}
+      </Box>
     </Box>
   );
 }

@@ -64,53 +64,19 @@ export const BoundaryDrawingMap = ({
   const cycleMapType = () =>
     setMapTypeIndex((index) => (index + 1) % MAP_TYPES.length);
 
+  // On open: check location is on and allowed, then show the blue dot and
+  // move the camera to the farmer.
   useEffect(() => {
-    // Only reachable once permission is granted, so the camera lands on the
-    // device's own position instead of a hardcoded one.
-    const centerOnCurrentPosition = async () => {
-      try {
-        const position = await Location.getCurrentPositionAsync({});
-        mapRef.current?.animateCamera({
-          center: {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-          },
-          zoom: INITIAL_ZOOM,
-        });
-      } catch {
-        // A GPS fix can fail or time out — leaving the camera where it is
-        // beats taking the screen down over it.
-      }
-    };
-
-    const resolveUserLocation = async () => {
-      // The device's location toggle is separate from the app's permission:
-      // permission can be "granted" while location is off, and either way
-      // `showsUserLocation` just renders nothing with no error.
+    const showUserLocation = async () => {
+      // Location off: leave the map, so it rechecks when opened again.
       if (!(await Location.hasServicesEnabledAsync())) {
-        // Leave on dismiss: this check only runs on mount, so turning location
-        // on afterwards would otherwise leave the blue dot hidden until the
-        // map is reopened — which is exactly what going back does.
         Alert.alert(LOCATION_OFF_TITLE, LOCATION_OFF_MESSAGE, [
           { text: "OK", onPress: onExit },
         ]);
         return;
       }
 
-      const { status: currentStatus } =
-        await Location.getForegroundPermissionsAsync();
-
-      if (currentStatus === "granted") {
-        setCanShowUserLocation(true);
-        await centerOnCurrentPosition();
-        return;
-      }
-
-      if (currentStatus === "denied") {
-        Alert.alert(PERMISSION_DENIED_TITLE, PERMISSION_DENIED_MESSAGE);
-        return;
-      }
-
+      // Returns at once if already granted or blocked; asks otherwise.
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== "granted") {
         Alert.alert(PERMISSION_DENIED_TITLE, PERMISSION_DENIED_MESSAGE);
@@ -118,11 +84,19 @@ export const BoundaryDrawingMap = ({
       }
 
       setCanShowUserLocation(true);
-      await centerOnCurrentPosition();
+      try {
+        const { coords } = await Location.getCurrentPositionAsync({});
+        mapRef.current?.animateCamera({ center: coords, zoom: INITIAL_ZOOM });
+      } catch {
+        // No GPS fix: leave the camera where it is.
+      }
     };
 
-    resolveUserLocation();
-  }, [onExit]);
+    showUserLocation();
+    // Once, on open. `onExit` is an inline arrow in both callers, so listing
+    // it would rerun this (and its alerts) on every parent render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleConfirm = () => {
     if (!pendingPoint) return;

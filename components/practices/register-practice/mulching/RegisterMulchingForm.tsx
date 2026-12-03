@@ -1,4 +1,4 @@
-import { Check } from "lucide-react-native";
+import { Check, ChevronRight } from "lucide-react-native";
 import { useAuthedMutation } from "@/components/authedRequests";
 import { AppButton } from "@/components/shared/AppButton";
 import { StatusBanner } from "@/components/shared/StatusBanner";
@@ -122,7 +122,11 @@ export const RegisterMulchingForm = ({
               onPress={handleSubmit(onSubmit)}
             />
           ) : (
-            <AppButton text="Next" onPress={() => goToStep(step + 1)} />
+            <AppButton
+              text="Next"
+              icon={ChevronRight}
+              onPress={() => goToStep(step + 1)}
+            />
           )}
           {step > 0 && (
             <AppButton

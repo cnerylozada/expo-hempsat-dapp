@@ -1,9 +1,16 @@
-import { Icon } from "@/components/ui/icon";
-import { Globe, Map, RefreshCw, type LucideIcon } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { formatArea } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
+import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
+import {
+  Check,
+  Globe,
+  Map,
+  MapPinPlus,
+  RefreshCw,
+  type LucideIcon,
+} from "lucide-react-native";
 import { TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -71,7 +78,7 @@ export const BoundaryDrawingPanel = ({
       <TouchableOpacity
         onPress={onCycleMapType}
         accessibilityRole="button"
-        className="flex-row items-center gap-2 self-end rounded-full border border-border bg-background/80 px-3 py-2"
+        className="flex-row items-center gap-2 self-end rounded-full border border-border bg-background/75 px-3 py-2"
       >
         <Icon
           as={MAP_TYPE_DISPLAY[mapType].icon}
@@ -83,7 +90,7 @@ export const BoundaryDrawingPanel = ({
         </Text>
       </TouchableOpacity>
 
-      <Box className="gap-3 rounded-2xl border border-border bg-background/80 p-3">
+      <Box className="gap-3 rounded-2xl border border-border bg-background/75 p-3">
         <Text size="sm" className="text-muted-foreground">
           Long-press the map to mark your farm&apos;s corners.
         </Text>
@@ -102,6 +109,7 @@ export const BoundaryDrawingPanel = ({
           <Box className="flex-1">
             <AppButton
               text="Confirm"
+              icon={MapPinPlus}
               disabled={!canConfirm}
               onPress={onConfirm}
             />
@@ -119,6 +127,7 @@ export const BoundaryDrawingPanel = ({
 
         <AppButton
           text="Done"
+          icon={Check}
           theme="secondary"
           disabled={!canFinish}
           onPress={onDone}

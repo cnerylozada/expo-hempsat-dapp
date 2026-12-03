@@ -20,7 +20,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
-import { ScrollView } from "react-native";
+import { Save } from "lucide-react-native";
+import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function CreateFarm() {
@@ -37,6 +38,7 @@ export default function CreateFarm() {
     getValues,
     setValue,
     reset,
+    watch,
   } = useForm<CreateFarmInput>({
     resolver: zodResolver(registerFarmSchema),
     mode: "all",
@@ -47,6 +49,9 @@ export default function CreateFarm() {
       boundaries: [],
     },
   });
+
+  console.log("watch", watch());
+  console.log("errors", errors);
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -77,65 +82,67 @@ export default function CreateFarm() {
     <ScreenLayout>
       <ScrollView
         className="flex-1"
-        contentContainerClassName="gap-6"
         contentContainerStyle={{ paddingBottom: bottom }}
       >
-        <Controller
-          control={control}
-          name="name"
-          render={({ field: { value, onChange, onBlur } }) => (
-            <AppTextInput
-              label="Farm name"
-              placeholder="e.g. Green Valley Farm"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              errorMessage={errors.name?.message}
-            />
-          )}
-        />
-
-        <PhotoListField
-          label="Upload photos of title deeds"
-          photoList={fields}
-          maxPhotos={MAX_TITLE_DEED_PHOTOS}
-          errors={errors.titleDeedPhotoList}
-          onRemovePhoto={remove}
-        />
-
-        <FarmLocationField
-          value={getValues("location")}
-          onChange={(coords) =>
-            setValue("location", coords, { shouldValidate: true })
-          }
-          errorMessage={errors.location?.message}
-        />
-
-        <Controller
-          control={control}
-          name="boundaries"
-          render={({ field: { value, onChange } }) => (
-            <FarmBoundaryField
-              boundaries={value}
-              onChange={onChange}
-              errorMessage={errors.boundaries?.message}
-            />
-          )}
-        />
-
-        {mutation.isError && (
-          <StatusBanner
-            theme="error"
-            title="Something went wrong"
-            description={mutation.error.message}
+        <View className="gap-6">
+          <Controller
+            control={control}
+            name="name"
+            render={({ field: { value, onChange, onBlur } }) => (
+              <AppTextInput
+                label="Farm name"
+                placeholder="e.g. Green Valley Farm"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                errorMessage={errors.name?.message}
+              />
+            )}
           />
-        )}
 
-        <AppButton
-          text="Save"
-          onPress={handleSubmit(onSubmit)}
-          loading={mutation.isPending}
-        />
+          <PhotoListField
+            label="Upload photos of title deeds"
+            photoList={fields}
+            maxPhotos={MAX_TITLE_DEED_PHOTOS}
+            errors={errors.titleDeedPhotoList}
+            onRemovePhoto={remove}
+          />
+
+          <FarmLocationField
+            value={getValues("location")}
+            onChange={(coords) =>
+              setValue("location", coords, { shouldValidate: true })
+            }
+            errorMessage={errors.location?.message}
+          />
+
+          <Controller
+            control={control}
+            name="boundaries"
+            render={({ field: { value, onChange } }) => (
+              <FarmBoundaryField
+                boundaries={value}
+                onChange={onChange}
+                errorMessage={errors.boundaries?.message}
+              />
+            )}
+          />
+
+          {mutation.isError && (
+            <StatusBanner
+              theme="error"
+              title="Something went wrong"
+              description={mutation.error.message}
+            />
+          )}
+
+          <AppButton
+            text="Save"
+            icon={Save}
+            onPress={handleSubmit(onSubmit)}
+            loading={mutation.isPending}
+          />
+        </View>
       </ScrollView>
     </ScreenLayout>
   );

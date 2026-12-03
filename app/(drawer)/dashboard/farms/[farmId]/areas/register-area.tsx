@@ -1,4 +1,4 @@
-import { RefreshCw } from "lucide-react-native";
+import { ClipboardCheck, RefreshCw } from "lucide-react-native";
 import { AreaBoundaryField } from "@/components/areas/register-area/AreaBoundaryField";
 import { signAreaAttestation } from "@/components/areas/register-area/attestation";
 import {
@@ -31,7 +31,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
-import { ScrollView } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useActiveAccount } from "thirdweb/react";
 
@@ -152,123 +152,125 @@ export default function RegisterAreaForm() {
     <ScreenLayout>
       <ScrollView
         className="flex-1"
-        contentContainerClassName="gap-6"
         contentContainerStyle={{ paddingBottom: bottom }}
       >
-        <Controller
-          control={control}
-          name="name"
-          render={({ field: { value, onChange, onBlur } }) => (
-            <AppTextInput
-              label="Area name"
-              placeholder="e.g. North paddock"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              errorMessage={errors.name?.message}
-            />
-          )}
-        />
+        <View className="gap-6">
+          <Controller
+            control={control}
+            name="name"
+            render={({ field: { value, onChange, onBlur } }) => (
+              <AppTextInput
+                label="Area name"
+                placeholder="e.g. North paddock"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                errorMessage={errors.name?.message}
+              />
+            )}
+          />
 
-        <Controller
-          control={control}
-          name="description"
-          render={({ field: { value, onChange, onBlur } }) => (
-            <AppTextInput
-              label="Description"
-              placeholder="What makes this area distinct — crop, soil, irrigation zone..."
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              errorMessage={errors.description?.message}
-              multiline
-            />
-          )}
-        />
+          <Controller
+            control={control}
+            name="description"
+            render={({ field: { value, onChange, onBlur } }) => (
+              <AppTextInput
+                label="Description"
+                placeholder="What makes this area distinct — crop, soil, irrigation zone..."
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                errorMessage={errors.description?.message}
+                multiline
+              />
+            )}
+          />
 
-        <Controller
-          control={control}
-          name="tillagePractice"
-          render={({ field: { value, onChange } }) => (
-            <AppRadioGroup
-              label="Current tillage practice"
-              description="This sets which regenerative actions this area is eligible to start tracking."
-              options={tillagePracticeOptions}
-              value={value}
-              onChange={onChange}
-              errorMessage={errors.tillagePractice?.message}
-            />
-          )}
-        />
+          <Controller
+            control={control}
+            name="tillagePractice"
+            render={({ field: { value, onChange } }) => (
+              <AppRadioGroup
+                label="Current tillage practice"
+                description="This sets which regenerative actions this area is eligible to start tracking."
+                options={tillagePracticeOptions}
+                value={value}
+                onChange={onChange}
+                errorMessage={errors.tillagePractice?.message}
+              />
+            )}
+          />
 
-        <Controller
-          control={control}
-          name="crop"
-          render={({ field: { value, onChange } }) => (
-            <AppSelect
-              label="Current / most recent crop"
-              description="What is growing now, or what was last harvested here."
-              placeholder="Select a crop"
-              options={cropOptions}
-              value={value}
-              onChange={onChange}
-              errorMessage={errors.crop?.message}
-            />
-          )}
-        />
+          <Controller
+            control={control}
+            name="crop"
+            render={({ field: { value, onChange } }) => (
+              <AppSelect
+                label="Current / most recent crop"
+                description="What is growing now, or what was last harvested here."
+                placeholder="Select a crop"
+                options={cropOptions}
+                value={value}
+                onChange={onChange}
+                errorMessage={errors.crop?.message}
+              />
+            )}
+          />
 
-        <PhotoListField
-          label="Upload photos of this area"
-          photoList={fields}
-          maxPhotos={MAX_AREA_PHOTOS}
-          errors={errors.photoList}
-          onRemovePhoto={remove}
-        />
+          <PhotoListField
+            label="Upload photos of this area"
+            photoList={fields}
+            maxPhotos={MAX_AREA_PHOTOS}
+            errors={errors.photoList}
+            onRemovePhoto={remove}
+          />
 
-        <Controller
-          control={control}
-          name="yearsUnderPractice"
-          render={({ field: yearsField }) => (
+          <Controller
+            control={control}
+            name="yearsUnderPractice"
+            render={({ field: yearsField }) => (
+              <Controller
+                control={control}
+                name="monthsUnderPractice"
+                render={({ field: monthsField }) => (
+                  <TimeUnderPracticeField
+                    yearsValue={yearsField.value}
+                    monthsValue={monthsField.value}
+                    onChangeYears={yearsField.onChange}
+                    onChangeMonths={monthsField.onChange}
+                    yearsErrorMessage={errors.yearsUnderPractice?.message}
+                    monthsErrorMessage={errors.monthsUnderPractice?.message}
+                  />
+                )}
+              />
+            )}
+          />
+
+          {!isError && existingAreaList && (
             <Controller
               control={control}
-              name="monthsUnderPractice"
-              render={({ field: monthsField }) => (
-                <TimeUnderPracticeField
-                  yearsValue={yearsField.value}
-                  monthsValue={monthsField.value}
-                  onChangeYears={yearsField.onChange}
-                  onChangeMonths={monthsField.onChange}
-                  yearsErrorMessage={errors.yearsUnderPractice?.message}
-                  monthsErrorMessage={errors.monthsUnderPractice?.message}
+              name="boundaries"
+              render={({ field: { value, onChange } }) => (
+                <AreaBoundaryField
+                  boundaries={value}
+                  onChange={onChange}
+                  errorMessage={errors.boundaries?.message}
+                  farmId={farmId}
+                  existingAreaList={existingAreaList}
                 />
               )}
             />
           )}
-        />
 
-        {!isError && existingAreaList && (
-          <Controller
-            control={control}
-            name="boundaries"
-            render={({ field: { value, onChange } }) => (
-              <AreaBoundaryField
-                boundaries={value}
-                onChange={onChange}
-                errorMessage={errors.boundaries?.message}
-                farmId={farmId}
-                existingAreaList={existingAreaList}
-              />
-            )}
+          <AppButton
+            text="Review and save"
+            icon={ClipboardCheck}
+            onPress={handleSubmit(() => {
+              clearErrors();
+              setIsConfirmOpen(true);
+            })}
           />
-        )}
-
-        <AppButton
-          text="Review and save"
-          onPress={handleSubmit(() => {
-            clearErrors();
-            setIsConfirmOpen(true);
-          })}
-        />
+        </View>
       </ScrollView>
 
       <SignAndSaveAreaModal

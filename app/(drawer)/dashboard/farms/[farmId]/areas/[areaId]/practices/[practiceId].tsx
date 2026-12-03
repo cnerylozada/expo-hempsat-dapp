@@ -13,7 +13,7 @@ import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import { getMulchingPracticeById } from "@/server/practices_type/mulching";
 import { useLocalSearchParams } from "expo-router";
-import { ScrollView } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function PracticeDetail() {
@@ -57,44 +57,45 @@ export default function PracticeDetail() {
     <ScreenLayout>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerClassName="gap-6"
         contentContainerStyle={{ paddingBottom: bottom }}
       >
-        {isError && (
-          <StatusBanner
-            theme="error"
-            title="Something went wrong"
-            description={error.message}
-            action={{
-              icon: RefreshCw,
-              label: "Retry",
-              onPress: () => refetch(),
-            }}
-          />
-        )}
-
-        {practice && (
-          <>
-            <FlowProgress
-              variant="compact"
-              steps={steps}
-              currentStep={practice.finishedAt ? steps.length : 1}
+        <View className="gap-6">
+          {isError && (
+            <StatusBanner
+              theme="error"
+              title="Something went wrong"
+              description={error.message}
+              action={{
+                icon: RefreshCw,
+                label: "Retry",
+                onPress: () => refetch(),
+              }}
             />
+          )}
 
-            <PracticeCard practiceSummary={practice} />
-
-            {!practice.finishedAt && (
-              <AppButton text="Add a check-in" icon={CirclePlus} />
-            )}
-
-            {practice.type === "mulching" && (
-              <MulchingStartDetails
-                details={practice.details}
-                photoList={practice.photoList}
+          {practice && (
+            <>
+              <FlowProgress
+                variant="compact"
+                steps={steps}
+                currentStep={practice.finishedAt ? steps.length : 1}
               />
-            )}
-          </>
-        )}
+
+              <PracticeCard practiceSummary={practice} />
+
+              {!practice.finishedAt && (
+                <AppButton text="Add a check-in" icon={CirclePlus} />
+              )}
+
+              {practice.type === "mulching" && (
+                <MulchingStartDetails
+                  details={practice.details}
+                  photoList={practice.photoList}
+                />
+              )}
+            </>
+          )}
+        </View>
       </ScrollView>
     </ScreenLayout>
   );

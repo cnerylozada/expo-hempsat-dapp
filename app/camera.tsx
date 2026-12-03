@@ -1,6 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import {
-  CircleArrowLeft,
+  ArrowLeft,
   CircleCheck,
   CirclePlus,
   CircleX,
@@ -21,16 +21,12 @@ import { Alert, Image, TouchableOpacity, View } from "react-native";
 const GoBackButton = () => {
   const router = useRouter();
   return (
-    <View className="absolute left-4 top-12">
-      <TouchableOpacity
-        className="bg-black/40 rounded-full"
-        onPress={() => {
-          router.back();
-        }}
-      >
-        <Icon as={CircleArrowLeft} size="xl" color={"white"} />
-      </TouchableOpacity>
-    </View>
+    <TouchableOpacity
+      onPress={() => router.back()}
+      className="absolute left-4 top-12 h-10 w-10 items-center justify-center rounded-full border border-border bg-background/75"
+    >
+      <Icon as={ArrowLeft} size="lg" className="text-foreground" />
+    </TouchableOpacity>
   );
 };
 

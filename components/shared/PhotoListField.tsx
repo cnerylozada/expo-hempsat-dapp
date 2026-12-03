@@ -1,11 +1,5 @@
 import { Icon } from "@/components/ui/icon";
-import {
-  Camera,
-  CircleX,
-  FileText,
-  Images,
-  Maximize,
-} from "lucide-react-native";
+import { Camera, FileText, Images, Maximize, X } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
 import { Badge, BadgeText } from "@/components/ui/badge";
@@ -41,6 +35,7 @@ export function PhotoListField({
   label,
 }: PhotoListFieldProps) {
   const router = useRouter();
+  const listError = errors?.message ?? errors?.root?.message;
 
   return (
     <Box className="gap-3">
@@ -91,9 +86,9 @@ export function PhotoListField({
                 />
                 <TouchableOpacity
                   onPress={() => onRemovePhoto(index)}
-                  className="absolute right-1 top-1 rounded-full bg-black/50"
+                  className="absolute right-2 top-2 h-10 w-10 items-center justify-center rounded-full border border-border bg-background/75"
                 >
-                  <Icon as={CircleX} size="xl" color="white" />
+                  <Icon as={X} size="lg" className="text-foreground" />
                 </TouchableOpacity>
               </Box>
             </Box>
@@ -108,11 +103,11 @@ export function PhotoListField({
               onPress={() => router.push("/camera")}
             />
           )}
-          {/* react-hook-form puts the error of the whole list (min / max)
-           * under `root` for a field array. */}
-          {errors?.root?.message && (
+          {/* The error of the whole list (min / max). A zod resolver puts it on
+           * `message`; rules set on the field array itself use `root`. */}
+          {listError && (
             <Text className="text-xs font-body text-destructive">
-              {errors.root.message}
+              {listError}
             </Text>
           )}
         </View>
