@@ -1,4 +1,7 @@
-import type { CoverageLevel, FertilizerType } from "@/server/models/practices";
+import {
+  tillageTimesOptions as allTillageTimesOptions,
+  type TillageTimes,
+} from "@/components/shared/models";
 import type {
   MaterialSource,
   MaterialState,
@@ -22,12 +25,6 @@ export const MATERIAL_SOURCES: Record<MaterialSource, string> = {
   brought_in: "Brought in",
 };
 
-export const COVERAGE_LEVELS: Record<CoverageLevel, string> = {
-  all: "All of it",
-  about_half: "About half",
-  small_part: "A small part",
-};
-
 export const BASELINE_EVENTS = {
   tillage: "Plowed or hoed",
   fertilizer: "Chemical fertilizer",
@@ -35,19 +32,6 @@ export const BASELINE_EVENTS = {
   none: "None of these",
 } as const;
 export type BaselineEvent = keyof typeof BASELINE_EVENTS;
-
-export const TILLAGE_TIMES = {
-  1: "1",
-  2: "2",
-  3: "3 or more",
-} as const;
-export type TillageTimes = keyof typeof TILLAGE_TIMES;
-
-export const FERTILIZER_TYPES: Record<FertilizerType, string> = {
-  urea: "Urea",
-  npk: "NPK",
-  other: "Other",
-};
 
 export const MAX_MULCH_PHOTOS = 4;
 
@@ -63,20 +47,11 @@ export const materialSourceOptions = (
   Object.keys(MATERIAL_SOURCES) as MaterialSource[]
 ).map((value) => ({ value, label: MATERIAL_SOURCES[value] }));
 
-export const coverageOptions = (
-  Object.keys(COVERAGE_LEVELS) as CoverageLevel[]
-).map((value) => ({ value, label: COVERAGE_LEVELS[value] }));
+// A mulch's "plowed or hoed" event means at least once: "None" is not here.
+export const tillageTimesOptions = allTillageTimesOptions.filter(
+  (option) => option.value > 0,
+);
 
-export const tillageTimes = Object.keys(TILLAGE_TIMES).map(Number) as [
-  TillageTimes,
-  ...TillageTimes[],
-];
-
-export const tillageTimesOptions = tillageTimes.map((value) => ({
-  value,
-  label: TILLAGE_TIMES[value],
-}));
-
-export const fertilizerTypeOptions = (
-  Object.keys(FERTILIZER_TYPES) as FertilizerType[]
-).map((value) => ({ value, label: FERTILIZER_TYPES[value] }));
+export const tillageTimes = tillageTimesOptions.map(
+  (option) => option.value,
+) as [TillageTimes, ...TillageTimes[]];

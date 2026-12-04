@@ -1,3 +1,5 @@
+import { FERTILIZER_TYPES } from "@/components/shared/models";
+import { COVERAGE_LEVELS } from "@/components/shared/models";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
@@ -5,8 +7,6 @@ import { CROPS } from "@/server/models/farms";
 import { View } from "react-native";
 import {
   BASELINE_EVENTS,
-  COVERAGE_LEVELS,
-  FERTILIZER_TYPES,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MULCH_MATERIALS,

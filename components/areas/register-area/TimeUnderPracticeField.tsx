@@ -23,11 +23,11 @@ export function TimeUnderPracticeField({
     <Box className="gap-3">
       <Box className="gap-1">
         <Text bold className="text-foreground">
-          Time under this practice
+          How long have you worked the soil this way?
         </Text>
         <Text size="sm" className="text-muted-foreground">
-          How long this has already been the norm here — helps confirm it&apos;s
-          a real baseline, not a recent change.
+          Count the time this has already been the norm here. It shows the
+          practice is a real baseline, not a recent change.
         </Text>
       </Box>
 

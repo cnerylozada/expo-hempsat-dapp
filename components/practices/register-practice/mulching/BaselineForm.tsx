@@ -1,3 +1,5 @@
+import { fertilizerTypeOptions } from "@/components/shared/models";
+import { coverageOptions } from "@/components/shared/models";
 import { AppCheckbox } from "@/components/shared/AppCheckbox";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppNumberInput } from "@/components/shared/AppNumberInput";
@@ -13,8 +15,6 @@ import { View } from "react-native";
 import {
   BASELINE_EVENTS,
   type BaselineEvent,
-  coverageOptions,
-  fertilizerTypeOptions,
   tillageTimesOptions,
 } from "./models";
 import type { RegisterPracticeInput } from "./schemas";

@@ -1,3 +1,4 @@
+import { coverageOptions } from "@/components/shared/models";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppNumberInput } from "@/components/shared/AppNumberInput";
 import { AppDateInput } from "@/components/shared/AppDateInput";
@@ -13,7 +14,6 @@ import {
 } from "react-hook-form";
 import { View } from "react-native";
 import {
-  coverageOptions,
   materialOptions,
   materialSourceOptions,
   materialStateOptions,

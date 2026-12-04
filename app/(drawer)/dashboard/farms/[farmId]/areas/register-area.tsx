@@ -1,39 +1,54 @@
-import { ClipboardCheck, RefreshCw } from "lucide-react-native";
-import { AreaBoundaryField } from "@/components/areas/register-area/AreaBoundaryField";
-import { signAreaAttestation } from "@/components/areas/register-area/attestation";
-import {
-  cropOptions,
-  MAX_AREA_PHOTOS,
-  tillagePracticeOptions,
-} from "@/components/areas/register-area/models";
+import { AreaDetailsStep } from "@/components/areas/register-area/AreaDetailsStep";
+import { AreaHistoryStep } from "@/components/areas/register-area/AreaHistoryStep";
+import { AreaTodayStep } from "@/components/areas/register-area/AreaTodayStep";
+import { MAX_AREA_PHOTOS } from "@/components/areas/register-area/models";
+import { ReviewStep } from "@/components/areas/register-area/ReviewStep";
 import { registerAreaSchema } from "@/components/areas/register-area/schemas";
-import {
-  SignAndSaveAreaModal,
-  SignAndSaveStep,
-} from "@/components/areas/register-area/SignAndSaveAreaModal";
-import { TimeUnderPracticeField } from "@/components/areas/register-area/TimeUnderPracticeField";
 import { useAuthedMutation, useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { ScreenLayout } from "@/components/ScreenLayout";
 import { AppButton } from "@/components/shared/AppButton";
-import { AppRadioGroup } from "@/components/shared/AppRadioGroup";
-import { AppSelect } from "@/components/shared/AppSelect";
-import { AppTextInput } from "@/components/shared/AppTextInput";
 import { useCameraPhotos } from "@/components/shared/hooks";
-import { PhotoListField } from "@/components/shared/PhotoListField";
 import { StatusBanner } from "@/components/shared/StatusBanner";
+import { Stepper } from "@/components/shared/Stepper";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import { registerAreaInFarm, getAreaListByFarmId } from "@/server/areas";
-import { CreateAreaInput } from "@/server/models/farms";
+import { getAreaListByFarmId, registerAreaInFarm } from "@/server/areas";
+import { CreateAreaInput } from "@/server/models/areas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import { ChevronRight, RefreshCw } from "lucide-react-native";
 import { useState } from "react";
-import { Controller, useFieldArray, useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useActiveAccount } from "thirdweb/react";
+
+const STEPS = ["Your land", "Today", "The last 3 years", "Review"];
+
+// What each step validates before "Next" moves on. The last step has no
+// fields: saving validates the whole form.
+const STEP_FIELDS: (keyof CreateAreaInput)[][] = [
+  ["name", "description", "photoList", "boundaries"],
+  [
+    "tillageTimes",
+    "tillageArea",
+    "yearsUnderPractice",
+    "monthsUnderPractice",
+    "crop",
+    "irrigated",
+  ],
+  [
+    "residueManagement",
+    "addedAmendments",
+    "grewCoverCrops",
+    "usedFertilizer",
+    "fertilizerType",
+    "fertilizerOther",
+    "fertilizerYearlyAmountInKg",
+  ],
+  [],
+];
 
 export default function RegisterAreaForm() {
   const { farmId } = useLocalSearchParams<{ farmId: string }>();
@@ -41,7 +56,6 @@ export default function RegisterAreaForm() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { bottom } = useSafeAreaInsets();
-  const account = useActiveAccount();
 
   const {
     data: existingAreaList,
@@ -54,17 +68,17 @@ export default function RegisterAreaForm() {
     getAreaListByFarmId(token, farmId),
   );
 
-  const {
-    control,
-    handleSubmit,
-    getValues,
-    formState: { errors },
-    reset,
-  } = useForm<CreateAreaInput>({
-    resolver: zodResolver(registerAreaSchema),
-    mode: "all",
-    defaultValues: { name: "", description: "", photoList: [], boundaries: [] },
-  });
+  const { control, handleSubmit, getValues, trigger, reset } =
+    useForm<CreateAreaInput>({
+      resolver: zodResolver(registerAreaSchema),
+      mode: "all",
+      defaultValues: {
+        name: "",
+        description: "",
+        photoList: [],
+        boundaries: [],
+      },
+    });
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -77,9 +91,8 @@ export default function RegisterAreaForm() {
     onAddPhotos: append,
   });
 
-  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-  const [step, setStep] = useState<SignAndSaveStep>("idle");
-  const [signError, setSignError] = useState<string | null>(null);
+  const [stepIndex, setStepIndex] = useState(0);
+  const isLast = stepIndex === STEPS.length - 1;
 
   const mutation = useAuthedMutation({
     mutationFn: (data: CreateAreaInput) =>
@@ -89,56 +102,44 @@ export default function RegisterAreaForm() {
         queryKey: queryKeys.areas.byFarmId(farmId),
       });
       reset();
-      setIsConfirmOpen(false);
       router.back();
     },
   });
 
-  const signArea = async (area: CreateAreaInput) => {
-    if (!account) throw new Error("Connect your wallet to sign this area.");
-    return signAreaAttestation(account, {
-      name: area.name,
-      description: area.description,
-    });
-  };
+  // Saving validates the whole form. A rule that fails here belongs to an
+  // earlier step, where its field is not on screen, so say what it is.
+  const [invalidMessage, setInvalidMessage] = useState<string | null>(null);
 
-  const clearErrors = () => {
-    mutation.reset();
-    setSignError(null);
-  };
-
-  const signAndSave = async (area: CreateAreaInput) => {
-    clearErrors();
-    setStep("signing");
-    let attestationSignature: string;
-    try {
-      attestationSignature = await signArea(area);
-    } catch (error) {
-      setSignError(
-        error instanceof Error
-          ? error.message
-          : "The signature could not be completed.",
+  const save = handleSubmit(
+    (area) => {
+      setInvalidMessage(null);
+      mutation.mutate(area);
+    },
+    (invalidFields) => {
+      const [field, fieldError] = Object.entries(invalidFields)[0] ?? [];
+      setInvalidMessage(
+        fieldError?.message
+          ? String(fieldError.message)
+          : `Check the answer for "${field}" in an earlier step.`,
       );
-      setStep("idle");
-      return;
-    }
+    },
+  );
 
-    setStep("saving");
-    mutation.mutate(
-      { ...area, attestationSignature },
-      { onError: () => setStep("idle") },
-    );
+  // Going back never validates; going forward needs the current step valid.
+  const goToStep = async (target: number) => {
+    if (target > stepIndex && !(await trigger(STEP_FIELDS[stepIndex]))) return;
+    setStepIndex(target);
   };
 
   if (isLoading || isRefetching) return <LoadingScreen />;
 
-  if (isError)
+  if (isError || !existingAreaList)
     return (
       <ScreenLayout>
         <StatusBanner
           theme="error"
           title="Something went wrong"
-          description={error.message}
+          description={error?.message ?? "The areas could not be loaded."}
           action={{
             icon: RefreshCw,
             label: "Retry",
@@ -150,139 +151,55 @@ export default function RegisterAreaForm() {
 
   return (
     <ScreenLayout>
-      <ScrollView
-        className="flex-1"
-        contentContainerStyle={{ paddingBottom: bottom }}
-      >
-        <View className="gap-6">
-          <Controller
-            control={control}
-            name="name"
-            render={({ field: { value, onChange, onBlur } }) => (
-              <AppTextInput
-                label="Area name"
-                placeholder="e.g. North paddock"
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                errorMessage={errors.name?.message}
-              />
-            )}
-          />
+      <View className="flex-1 gap-6">
+        <Stepper steps={STEPS} currentStep={stepIndex} onStepPress={goToStep} />
 
-          <Controller
-            control={control}
-            name="description"
-            render={({ field: { value, onChange, onBlur } }) => (
-              <AppTextInput
-                label="Description"
-                placeholder="What makes this area distinct — crop, soil, irrigation zone..."
-                value={value}
-                onChangeText={onChange}
-                onBlur={onBlur}
-                errorMessage={errors.description?.message}
-                multiline
-              />
-            )}
-          />
-
-          <Controller
-            control={control}
-            name="tillagePractice"
-            render={({ field: { value, onChange } }) => (
-              <AppRadioGroup
-                label="Current tillage practice"
-                description="This sets which regenerative actions this area is eligible to start tracking."
-                options={tillagePracticeOptions}
-                value={value}
-                onChange={onChange}
-                errorMessage={errors.tillagePractice?.message}
-              />
-            )}
-          />
-
-          <Controller
-            control={control}
-            name="crop"
-            render={({ field: { value, onChange } }) => (
-              <AppSelect
-                label="Current / most recent crop"
-                description="What is growing now, or what was last harvested here."
-                placeholder="Select a crop"
-                options={cropOptions}
-                value={value}
-                onChange={onChange}
-                errorMessage={errors.crop?.message}
-              />
-            )}
-          />
-
-          <PhotoListField
-            label="Upload photos of this area"
-            photoList={fields}
-            maxPhotos={MAX_AREA_PHOTOS}
-            errors={errors.photoList}
-            onRemovePhoto={remove}
-          />
-
-          <Controller
-            control={control}
-            name="yearsUnderPractice"
-            render={({ field: yearsField }) => (
-              <Controller
+        <ScrollView
+          className="flex-1"
+          contentContainerStyle={{ paddingBottom: bottom }}
+        >
+          <View className="gap-6">
+            {stepIndex === 0 && (
+              <AreaDetailsStep
                 control={control}
-                name="monthsUnderPractice"
-                render={({ field: monthsField }) => (
-                  <TimeUnderPracticeField
-                    yearsValue={yearsField.value}
-                    monthsValue={monthsField.value}
-                    onChangeYears={yearsField.onChange}
-                    onChangeMonths={monthsField.onChange}
-                    yearsErrorMessage={errors.yearsUnderPractice?.message}
-                    monthsErrorMessage={errors.monthsUnderPractice?.message}
-                  />
-                )}
+                photoList={fields}
+                onRemovePhoto={remove}
+                farmId={farmId}
+                existingAreaList={existingAreaList}
               />
             )}
-          />
+            {stepIndex === 1 && <AreaTodayStep control={control} />}
+            {stepIndex === 2 && <AreaHistoryStep control={control} />}
+            {isLast && (
+              <ReviewStep
+                values={getValues()}
+                onSave={save}
+                isSaving={mutation.isPending}
+                saveError={invalidMessage ?? mutation.error?.message}
+              />
+            )}
 
-          {!isError && existingAreaList && (
-            <Controller
-              control={control}
-              name="boundaries"
-              render={({ field: { value, onChange } }) => (
-                <AreaBoundaryField
-                  boundaries={value}
-                  onChange={onChange}
-                  errorMessage={errors.boundaries?.message}
-                  farmId={farmId}
-                  existingAreaList={existingAreaList}
+            <View className="gap-3">
+              {!isLast && (
+                <AppButton
+                  text="Next"
+                  icon={ChevronRight}
+                  onPress={() => goToStep(stepIndex + 1)}
                 />
               )}
-            />
-          )}
-
-          <AppButton
-            text="Review and save"
-            icon={ClipboardCheck}
-            onPress={handleSubmit(() => {
-              clearErrors();
-              setIsConfirmOpen(true);
-            })}
-          />
-        </View>
-      </ScrollView>
-
-      <SignAndSaveAreaModal
-        isOpen={isConfirmOpen}
-        onClose={() => {
-          if (step === "idle") setIsConfirmOpen(false);
-        }}
-        onSignAndSave={handleSubmit(signAndSave)}
-        step={step}
-        signError={signError}
-        saveError={mutation.error?.message}
-      />
+              {stepIndex > 0 && (
+                <AppButton
+                  text="Back"
+                  theme="secondary"
+                  outline
+                  disabled={mutation.isPending}
+                  onPress={() => goToStep(stepIndex - 1)}
+                />
+              )}
+            </View>
+          </View>
+        </ScrollView>
+      </View>
     </ScreenLayout>
   );
 }

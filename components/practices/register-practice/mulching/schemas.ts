@@ -1,3 +1,5 @@
+import { FERTILIZER_TYPES } from "@/components/shared/models";
+import { COVERAGE_LEVELS } from "@/components/shared/models";
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
 import { CROPS, type Crop } from "@/server/models/farms";
 import {
@@ -13,8 +15,6 @@ import { z } from "zod";
 import {
   BASELINE_EVENTS,
   type BaselineEvent,
-  COVERAGE_LEVELS,
-  FERTILIZER_TYPES,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MAX_MULCH_PHOTOS,

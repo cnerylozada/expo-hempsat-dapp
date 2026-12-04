@@ -2,7 +2,7 @@ import { Map } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
 import { MapHeader } from "@/components/shared/MapHeader";
 import { BOUNDARY_COLOR } from "@/components/shared/utils";
-import { IAreaSummary } from "@/server/models/farms";
+import { IAreaSummary } from "@/server/models/areas";
 import { useRef, useState } from "react";
 import { Modal, View } from "react-native";
 import MapView, { LatLng, Polygon, PROVIDER_GOOGLE } from "react-native-maps";

@@ -12,7 +12,7 @@ import { Text } from "@/components/ui/text";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import { getMyFarmById } from "@/server/farms";
-import { IAreaSummary } from "@/server/models/farms";
+import { IAreaSummary } from "@/server/models/areas";
 import { Map } from "lucide-react-native";
 import { useState } from "react";
 import { Modal, View } from "react-native";

@@ -71,7 +71,6 @@ export const registerMulchingPracticeInArea = async (
   if (requestBody.fertilizer) {
     formData.append("fertilizer", JSON.stringify(requestBody.fertilizer));
   }
-  formData.append("attestationSignature", "xxx");
 
   appendPhotos(formData, "photoList", requestBody.photoList, "mulching");
 

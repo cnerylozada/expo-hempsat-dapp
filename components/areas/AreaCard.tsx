@@ -14,7 +14,7 @@ import {
 import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
-import { IAreaSummary } from "@/server/models/farms";
+import { IAreaSummary } from "@/server/models/areas";
 import { Link } from "expo-router";
 
 const Stat = ({ icon, text }: { icon: LucideIcon; text: string }) => (
