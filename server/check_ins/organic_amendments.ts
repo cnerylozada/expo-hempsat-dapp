@@ -1,5 +1,9 @@
 import { throwIfNotOk } from "@/server/http";
-import type { CreateOrganicAmendmentsCheckInInput } from "@/server/models/check_ins/organic_amendments";
+import type {
+  CreateOrganicAmendmentsCheckInInput,
+  IOrganicAmendmentsCheckIn,
+  IRawOrganicAmendmentsCheckIn,
+} from "@/server/models/check_ins/organic_amendments";
 import { appendPhotos, toRequestDate } from "@/server/utils";
 
 export const registerOrganicAmendmentsCheckInInPractice = async (
@@ -87,4 +91,40 @@ export const registerOrganicAmendmentsCheckInInPractice = async (
   );
 
   await throwIfNotOk(response);
+};
+
+// The backend returns them newest first.
+export const getOrganicAmendmentsCheckInListByPracticeId = async (
+  token: string | null,
+  areaId: string,
+  practiceId: string,
+) => {
+  const response = await fetch(
+    `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/organic-amendments/${practiceId}/check-ins`,
+    {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+
+  await throwIfNotOk(response);
+
+  const rawCheckInList: IRawOrganicAmendmentsCheckIn[] = await response.json();
+
+  const checkInList: IOrganicAmendmentsCheckIn[] = rawCheckInList.map(
+    ({ id, checked_at, added, coverage }) => ({
+      id,
+      checkedAt: new Date(checked_at),
+      added: added && {
+        amountInKg: added.amount_in_kg,
+        amendmentType: added.amendment_type,
+        amendmentOther: added.amendment_other ?? undefined,
+        manureAnimal: added.manure_animal ?? undefined,
+        manureAnimalOther: added.manure_animal_other ?? undefined,
+      },
+      coverage,
+    }),
+  );
+
+  return checkInList;
 };

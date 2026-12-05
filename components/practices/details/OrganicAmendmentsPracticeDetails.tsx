@@ -1,4 +1,8 @@
 import { useAuthedQuery } from "@/components/authedRequests";
+import {
+  CheckInTimeline,
+  type CheckInTimelineItem,
+} from "@/components/check-ins/CheckInTimeline";
 import { AMENDMENT_TYPES } from "@/components/practices/register-practice/organic_amendments/models";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { StatusBanner } from "@/components/shared/StatusBanner";
@@ -7,6 +11,8 @@ import { Spinner } from "@/components/ui/spinner";
 import { Text } from "@/components/ui/text";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
+import { getOrganicAmendmentsCheckInListByPracticeId } from "@/server/check_ins/organic_amendments";
+import type { IOrganicAmendmentsCheckIn } from "@/server/models/check_ins/organic_amendments";
 import type { CoverageLevel } from "@/server/models/practices";
 import type { IOrganicAmendmentsDetails } from "@/server/models/practices_type/organic_amendments";
 import { getOrganicAmendmentsPracticeById } from "@/server/practices_type/organic_amendments";
@@ -27,10 +33,31 @@ const SPREAD_SENTENCES: Record<CoverageLevel, string> = {
 const getAmendmentName = ({
   amendmentType,
   amendmentOther,
-}: IOrganicAmendmentsDetails) =>
+}: Pick<IOrganicAmendmentsDetails, "amendmentType" | "amendmentOther">) =>
   amendmentType === "other" && amendmentOther
     ? amendmentOther
     : AMENDMENT_TYPES[amendmentType].toLowerCase();
+
+// The list comes newest first, so the oldest check-in is number 1. The start of
+// the practice goes last.
+const toTimelineItemList = (
+  checkInList: IOrganicAmendmentsCheckIn[],
+  startedAt: Date,
+): CheckInTimelineItem[] => [
+  ...checkInList.map(
+    ({ checkedAt, added, coverage }, index): CheckInTimelineItem => ({
+      title: `Check-in ${checkInList.length - index}`,
+      date: checkedAt,
+      detailList: added
+        ? [
+            `Added ${added.amountInKg.toLocaleString("en-US")} kg ${getAmendmentName(added)}`,
+            ...(coverage ? [SPREAD_SENTENCES[coverage]] : []),
+          ]
+        : ["Nothing added"],
+    }),
+  ),
+  { title: "Started organic amendments", date: startedAt, isStart: true },
+];
 
 export const OrganicAmendmentsPracticeDetails = ({
   areaId,
@@ -40,30 +67,69 @@ export const OrganicAmendmentsPracticeDetails = ({
 
   const {
     data: practice,
-    isLoading,
-    isError,
-    error,
-    refetch,
+    isLoading: isPracticeLoading,
+    isError: isPracticeError,
+    error: practiceError,
+    refetch: refetchPractice,
   } = useAuthedQuery(
     queryKeys.practices.organicAmendmentsById(areaId, practiceId),
     () => getOrganicAmendmentsPracticeById(token, areaId, practiceId),
   );
 
-  if (isLoading) return <Spinner size="large" />;
+  const {
+    data: checkInList,
+    isLoading: isCheckInListLoading,
+    isError: isCheckInListError,
+    error: checkInListError,
+    refetch: refetchCheckInList,
+  } = useAuthedQuery(
+    queryKeys.practices.organicAmendmentsCheckInList(areaId, practiceId),
+    () =>
+      getOrganicAmendmentsCheckInListByPracticeId(token, areaId, practiceId),
+  );
 
-  if (isError) {
+  if (isPracticeLoading || isCheckInListLoading)
+    return <Spinner size="large" />;
+
+  if (isPracticeError || isCheckInListError) {
     return (
-      <StatusBanner
-        theme="error"
-        title="Something went wrong"
-        description={error.message}
-        action={{ icon: RefreshCw, label: "Retry", onPress: () => refetch() }}
-      />
+      <Box className="gap-3">
+        {isPracticeError && (
+          <StatusBanner
+            theme="error"
+            title="Something went wrong"
+            description={practiceError.message}
+            action={{
+              icon: RefreshCw,
+              label: "Retry",
+              onPress: () => refetchPractice(),
+            }}
+          />
+        )}
+        {isCheckInListError && (
+          <StatusBanner
+            theme="error"
+            title="Something went wrong"
+            description={checkInListError.message}
+            action={{
+              icon: RefreshCw,
+              label: "Retry",
+              onPress: () => refetchCheckInList(),
+            }}
+          />
+        )}
+      </Box>
     );
   }
 
   return (
     <Box className="gap-6">
+      {practice && checkInList && (
+        <CheckInTimeline
+          itemList={toTimelineItemList(checkInList, practice.startedAt)}
+        />
+      )}
+
       {practice && (
         <Box className="gap-3">
           <Text
