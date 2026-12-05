@@ -1,8 +1,4 @@
 import type { Crop, TillagePractice } from "@/server/models/farms";
-import type {
-  IMulchingDetails,
-  IRawMulchingDetails,
-} from "@/server/models/practices_type/mulching";
 
 // Column types of the practices table (coverage_level is also used by mulching_practices).
 export type PracticeType = "mulching" | "organic_amendments" | "cover_crops";
@@ -31,18 +27,21 @@ export interface IPracticeSummary extends Omit<
   createdAt: Date;
 }
 
-// `details` is the only part that changes per practice type (each type has its
-// own table); add ICoverCropsDetails and the others to these unions later.
-export type IRawPracticeDetails = IRawMulchingDetails;
-export type IPracticeDetails = IMulchingDetails;
-
-// The practices row plus its details and the signed photo urls.
-export interface IRawPractice extends Omit<IRawPracticeSummary, "created_at"> {
-  details: IRawPracticeDetails;
+// The practices row plus its details and the signed photo urls. `details` is
+// the only part that changes per practice type (each type has its own table),
+// so each type passes its own: IRawPractice<IRawMulchingDetails>.
+export interface IRawPractice<TDetails> extends Omit<
+  IRawPracticeSummary,
+  "created_at"
+> {
+  details: TDetails;
   photoList: string[];
 }
 
-export interface IPractice extends Omit<IPracticeSummary, "createdAt"> {
-  details: IPracticeDetails;
+export interface IPractice<TDetails> extends Omit<
+  IPracticeSummary,
+  "createdAt"
+> {
+  details: TDetails;
   photoList: string[];
 }

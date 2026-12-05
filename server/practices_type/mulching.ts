@@ -1,6 +1,10 @@
 import { throwIfNotOk } from "@/server/http";
 import { IPractice, IRawPractice } from "@/server/models/practices";
-import { CreateMulchingInput } from "@/server/models/practices_type/mulching";
+import {
+  CreateMulchingInput,
+  IMulchingDetails,
+  IRawMulchingDetails,
+} from "@/server/models/practices_type/mulching";
 import { appendPhotos } from "@/server/utils";
 
 export const getMulchingPracticeById = async (
@@ -18,8 +22,8 @@ export const getMulchingPracticeById = async (
 
   await throwIfNotOk(response);
 
-  const rawPractice: IRawPractice = await response.json();
-  const practice: IPractice = {
+  const rawPractice: IRawPractice<IRawMulchingDetails> = await response.json();
+  const practice: IPractice<IMulchingDetails> = {
     id: rawPractice.id,
     type: rawPractice.type,
     crop: rawPractice.crop,

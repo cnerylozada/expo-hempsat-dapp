@@ -14,6 +14,8 @@ export const queryKeys = {
       ["practices", areaId, "mulching", practiceId] as const,
     mulchingCheckInList: (areaId: string, practiceId: string) =>
       ["practices", areaId, "mulching", practiceId, "check-ins"] as const,
+    organicAmendmentsById: (areaId: string, practiceId: string) =>
+      ["practices", areaId, "organic_amendments", practiceId] as const,
   },
   users: {
     myUser: ["users", "me"] as const,

@@ -1,6 +1,55 @@
 import { throwIfNotOk } from "@/server/http";
-import type { CreateOrganicAmendmentsInput } from "@/server/models/practices_type/organic_amendments";
+import type { IPractice, IRawPractice } from "@/server/models/practices";
+import type {
+  CreateOrganicAmendmentsInput,
+  IOrganicAmendmentsDetails,
+  IRawOrganicAmendmentsDetails,
+} from "@/server/models/practices_type/organic_amendments";
 import { appendPhotos, toRequestDate } from "@/server/utils";
+
+export const getOrganicAmendmentsPracticeById = async (
+  token: string | null,
+  areaId: string,
+  practiceId: string,
+) => {
+  const response = await fetch(
+    `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/organic-amendments/${practiceId}`,
+    {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+
+  await throwIfNotOk(response);
+
+  const rawPractice: IRawPractice<IRawOrganicAmendmentsDetails> =
+    await response.json();
+  const { details } = rawPractice;
+  const practice: IPractice<IOrganicAmendmentsDetails> = {
+    id: rawPractice.id,
+    type: rawPractice.type,
+    crop: rawPractice.crop,
+    startedAt: new Date(rawPractice.started_at),
+    finishedAt: rawPractice.finished_at
+      ? new Date(rawPractice.finished_at)
+      : null,
+    tillagePractice: rawPractice.tillage_practice,
+    details: {
+      amendmentType: details.amendment_type,
+      amendmentOther: details.amendment_other ?? undefined,
+      manureAnimal: details.manure_animal ?? undefined,
+      manureAnimalOther: details.manure_animal_other ?? undefined,
+      moisture: details.moisture,
+      source: details.source,
+      sourceDescription: details.source_description ?? undefined,
+      amendmentAmountInKg: details.amendment_amount_in_kg,
+      coverage: details.coverage,
+    },
+    photoList: rawPractice.photoList,
+  };
+
+  return practice;
+};
 
 export const registerOrganicAmendmentsPracticeInArea = async (
   token: string | null,

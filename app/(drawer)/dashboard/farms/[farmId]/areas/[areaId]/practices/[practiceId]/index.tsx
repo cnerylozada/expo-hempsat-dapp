@@ -1,6 +1,7 @@
 import { useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { MulchingPracticeDetails } from "@/components/practices/details/MulchingPracticeDetails";
+import { OrganicAmendmentsPracticeDetails } from "@/components/practices/details/OrganicAmendmentsPracticeDetails";
 import { PracticeActions } from "@/components/practices/PracticeActions";
 import { PracticeCard } from "@/components/practices/PracticeCard";
 import { PRACTICE_FLOW_STEPS } from "@/components/practices/utils";
@@ -66,6 +67,12 @@ export default function PracticeDetail() {
 
               {practice.type === "mulching" && (
                 <MulchingPracticeDetails
+                  areaId={areaId}
+                  practiceId={practiceId}
+                />
+              )}
+              {practice.type === "organic_amendments" && (
+                <OrganicAmendmentsPracticeDetails
                   areaId={areaId}
                   practiceId={practiceId}
                 />
