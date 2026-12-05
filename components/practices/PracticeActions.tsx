@@ -7,7 +7,6 @@ import { Check, CirclePlus } from "lucide-react-native";
 
 export type PracticeActionsProps = {
   type: PracticeType;
-  onFinish?: () => void;
 };
 
 // Always in the same order: title, description, button. Title is optional.
@@ -39,7 +38,7 @@ const ActionBlock = ({
 );
 
 // What a farmer can do on an active practice: check in, or finish it.
-export const PracticeActions = ({ type, onFinish }: PracticeActionsProps) => {
+export const PracticeActions = ({ type }: PracticeActionsProps) => {
   const { farmId, areaId, practiceId } = useLocalSearchParams<{
     farmId: string;
     areaId: string;
@@ -68,7 +67,11 @@ export const PracticeActions = ({ type, onFinish }: PracticeActionsProps) => {
         theme="secondary"
         icon={Check}
         outline
-        onPress={onFinish}
+        href={{
+          pathname:
+            "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/practices/[practiceId]/clousure",
+          params: { farmId, areaId, practiceId, type },
+        }}
       />
     </Box>
   );

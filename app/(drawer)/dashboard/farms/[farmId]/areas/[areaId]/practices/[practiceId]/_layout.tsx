@@ -13,6 +13,10 @@ export default function PracticeLayout() {
         name="register-check-ins"
         options={{ title: "Add a check-in" }}
       />
+      <Stack.Screen
+        name="clousure"
+        options={{ title: "Finish your practice" }}
+      />
     </Stack>
   );
 }
