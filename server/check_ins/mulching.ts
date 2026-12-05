@@ -1,5 +1,9 @@
 import { throwIfNotOk } from "@/server/http";
-import type { CreateMulchingCheckInInput } from "@/server/models/check_ins/mulching";
+import type {
+  CreateMulchingCheckInInput,
+  IMulchingCheckIn,
+  IRawMulchingCheckIn,
+} from "@/server/models/check_ins/mulching";
 import { appendPhotos } from "@/server/utils";
 
 // The farmer picks a day; the app picks the time. Same time for every date,
@@ -80,4 +84,36 @@ export const registerMulchingCheckInInPractice = async (
   );
 
   await throwIfNotOk(response);
+};
+
+// The backend returns them newest first.
+export const getMulchingCheckInListByPracticeId = async (
+  token: string | null,
+  areaId: string,
+  practiceId: string,
+) => {
+  const response = await fetch(
+    `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/mulching/${practiceId}/check-ins`,
+    {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+
+  await throwIfNotOk(response);
+
+  const rawCheckInList: IRawMulchingCheckIn[] = await response.json();
+
+  const checkInList: IMulchingCheckIn[] = rawCheckInList.map((rawCheckIn) => ({
+    id: rawCheckIn.id,
+    checkedAt: new Date(rawCheckIn.checked_at),
+    added: rawCheckIn.added && {
+      amountInKg: rawCheckIn.added.amount_in_kg,
+      material: rawCheckIn.added.material,
+      materialOther: rawCheckIn.added.material_other,
+    },
+    mulchRemaining: rawCheckIn.mulch_remaining,
+  }));
+
+  return checkInList;
 };
