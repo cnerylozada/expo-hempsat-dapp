@@ -1,20 +1,23 @@
 import { AppButton, type AppButtonProps } from "@/components/shared/AppButton";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
+import type { PracticeType } from "@/server/models/practices";
+import { Link, useLocalSearchParams, type Href } from "expo-router";
 import { Check, CirclePlus } from "lucide-react-native";
 
 export type PracticeActionsProps = {
-  onAddCheckIn?: () => void;
+  type: PracticeType;
   onFinish?: () => void;
 };
 
-// Always in the same order: title, description, button. Title and description
-// are optional. Only used here.
+// Always in the same order: title, description, button. Title is optional.
+// With an href the button is wrapped in a Link. Only used here.
 const ActionBlock = ({
   title,
   description,
+  href,
   ...buttonProps
-}: AppButtonProps & { title?: string; description: string }) => (
+}: AppButtonProps & { title?: string; description: string; href?: Href }) => (
   <Box className="gap-3">
     <Box className="gap-1">
       {title && (
@@ -25,33 +28,48 @@ const ActionBlock = ({
       <Text className="text-muted-foreground">{description}</Text>
     </Box>
 
-    <AppButton {...buttonProps} />
+    {href ? (
+      <Link href={href} asChild>
+        <AppButton {...buttonProps} />
+      </Link>
+    ) : (
+      <AppButton {...buttonProps} />
+    )}
   </Box>
 );
 
 // What a farmer can do on an active practice: check in, or finish it.
-export const PracticeActions = ({
-  onAddCheckIn,
-  onFinish,
-}: PracticeActionsProps) => (
-  <Box className="gap-6">
-    <ActionBlock
-      description="Most farmers check in about once a month, and any time they add more mulch. It's up to you."
-      text="Add a check-in"
-      icon={CirclePlus}
-      onPress={onAddCheckIn}
-    />
+export const PracticeActions = ({ type, onFinish }: PracticeActionsProps) => {
+  const { farmId, areaId, practiceId } = useLocalSearchParams<{
+    farmId: string;
+    areaId: string;
+    practiceId: string;
+  }>();
 
-    <Box className="h-px bg-border" />
+  return (
+    <Box className="gap-6">
+      <ActionBlock
+        description="Most farmers check in about once a month, and any time they add more mulch. It's up to you."
+        text="Add a check-in"
+        icon={CirclePlus}
+        href={{
+          pathname:
+            "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/practices/[practiceId]/register-check-ins",
+          params: { farmId, areaId, practiceId, type },
+        }}
+      />
 
-    <ActionBlock
-      title="Done with this practice?"
-      description="Harvested, or stopped? Finish it here instead of adding a check-in. You can't add check-ins after."
-      text="Finish this practice"
-      theme="secondary"
-      icon={Check}
-      outline
-      onPress={onFinish}
-    />
-  </Box>
-);
+      <Box className="h-px bg-border" />
+
+      <ActionBlock
+        title="Done with this practice?"
+        description="Harvested, or stopped? Finish it here instead of adding a check-in. You can't add check-ins after."
+        text="Finish this practice"
+        theme="secondary"
+        icon={Check}
+        outline
+        onPress={onFinish}
+      />
+    </Box>
+  );
+};

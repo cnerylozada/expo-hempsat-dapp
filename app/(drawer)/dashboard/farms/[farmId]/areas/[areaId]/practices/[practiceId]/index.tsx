@@ -62,7 +62,7 @@ export default function PracticeDetail() {
               />
               <PracticeCard practiceSummary={practice} />
 
-              {!practice.finishedAt && <PracticeActions />}
+              {!practice.finishedAt && <PracticeActions type={practice.type} />}
 
               {practice.type === "mulching" && (
                 <MulchingPracticeDetails

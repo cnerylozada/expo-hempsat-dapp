@@ -16,7 +16,11 @@ export default function PracticesLayout() {
         name="register-practice"
         options={{ title: "Register your practice" }}
       />
-      <Stack.Screen name="[practiceId]" options={{ title: "Your practice" }} />
+      <Stack.Screen
+        name="[practiceId]"
+        // The nested practice Stack draws its own header.
+        options={{ headerShown: false }}
+      />
     </Stack>
   );
 }
