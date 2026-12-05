@@ -1,57 +1,24 @@
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
 import {
-  BASELINE_EVENTS,
-  type BaselineEvent,
+  dayOf,
+  eventsSchema,
+  fertilizerSchema,
+  tillageSchema,
+} from "@/components/check-ins/schemas";
+import {
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MAX_MULCH_PHOTOS,
   MULCH_MATERIALS,
-  tillageTimes,
 } from "@/components/practices/register-practice/mulching/models";
-import { COVERAGE_LEVELS, FERTILIZER_TYPES } from "@/components/shared/models";
-import type { CoverageLevel, FertilizerType } from "@/server/models/practices";
+import { COVERAGE_LEVELS } from "@/components/shared/models";
+import type { CoverageLevel } from "@/server/models/practices";
 import type {
   MaterialSource,
   MaterialState,
   MulchMaterial,
 } from "@/server/models/practices_type/mulching";
 import { z } from "zod";
-
-// The start of the day, to compare days instead of timestamps.
-const dayOf = (date: Date) =>
-  new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-
-const whenSchema = z.date({ message: "Date is required" });
-
-const coverageEnum = z.enum(
-  Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]],
-  { message: "How much of the area is required" },
-);
-
-// Step 2: what happened since the last check-in. Each event has a "When?".
-const tillageSchema = z.object({
-  at: whenSchema,
-  times: z.literal(tillageTimes, { message: "How many times is required" }),
-  area: coverageEnum,
-});
-
-const fertilizerSchema = z
-  .object({
-    at: whenSchema,
-    type: z.enum(
-      Object.keys(FERTILIZER_TYPES) as [FertilizerType, ...FertilizerType[]],
-      { message: "Which fertilizer is required" },
-    ),
-    other: z.string().optional(),
-    amountInKg: z
-      .number({ message: "Amount is required" })
-      .positive("Amount must be greater than 0"),
-  })
-  // Only "other" has to name the product.
-  .refine((data) => data.type !== "other" || !!data.other?.trim(), {
-    path: ["other"],
-    message: "Say which product it was",
-  });
 
 // Steps 1 and 2. The review adds nothing to the data. The keys are the ones the
 // backend takes; addedMulch and events only decide what the form shows.
@@ -96,13 +63,7 @@ export const registerMulchingCheckInSchema = z
       .positive("Amount must be greater than 0")
       .optional(),
     // Only decides which groups the form shows, it is not sent.
-    events: z
-      .array(
-        z.enum(
-          Object.keys(BASELINE_EVENTS) as [BaselineEvent, ...BaselineEvent[]],
-        ),
-      )
-      .min(1, "Pick at least one option"),
+    events: eventsSchema,
     // cropPlanted only decides if plantedAt is asked, it is not sent.
     cropPlanted: z.boolean().optional(),
     plantedAt: z.date().optional(),

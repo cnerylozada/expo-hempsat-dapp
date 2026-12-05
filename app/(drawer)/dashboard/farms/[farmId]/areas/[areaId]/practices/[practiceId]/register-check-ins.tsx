@@ -1,4 +1,5 @@
 import { RegisterMulchingCheckInForm } from "@/components/check-ins/mulching/RegisterMulchingCheckInForm";
+import { RegisterOrganicAmendmentsCheckInForm } from "@/components/check-ins/organic_amendments/RegisterOrganicAmendmentsCheckInForm";
 import { ScreenLayout } from "@/components/ScreenLayout";
 import type { PracticeType } from "@/server/models/practices";
 import { useLocalSearchParams } from "expo-router";
@@ -17,6 +18,12 @@ export default function RegisterCheckIns() {
     <ScreenLayout>
       {type === "mulching" && (
         <RegisterMulchingCheckInForm areaId={areaId} practiceId={practiceId} />
+      )}
+      {type === "organic_amendments" && (
+        <RegisterOrganicAmendmentsCheckInForm
+          areaId={areaId}
+          practiceId={practiceId}
+        />
       )}
     </ScreenLayout>
   );
