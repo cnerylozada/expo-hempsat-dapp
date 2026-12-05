@@ -22,10 +22,12 @@ export const TILLAGE_PRACTICES: Record<
 };
 
 // Each practice has its own colour, wherever it is shown. Hex on purpose: it
-// goes into inline `style` and cannot be a theme token.
+// goes into inline `style` and cannot be a theme token. The hues sit about a
+// third of the wheel apart (yellow, violet, teal) so no two get confused; keep
+// a new one away from red, which reads as an error.
 export const PRACTICE_COLORS: Record<PracticeType, string> = {
   mulching: "#F2D27A",
-  organic_amendments: "#EBA97A",
+  organic_amendments: "#B49CF2",
   cover_crops: "#8FD9C4",
 };
 

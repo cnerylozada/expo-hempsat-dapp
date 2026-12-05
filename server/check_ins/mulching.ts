@@ -4,16 +4,7 @@ import type {
   IMulchingCheckIn,
   IRawMulchingCheckIn,
 } from "@/server/models/check_ins/mulching";
-import { appendPhotos } from "@/server/utils";
-
-// The farmer picks a day; the app picks the time. Same time for every date,
-// so the same day always compares as equal. Noon stays on the same UTC day for
-// anyone within 11 hours of UTC.
-const toRequestDate = (date: Date) => {
-  const noon = new Date(date);
-  noon.setHours(12, 0, 0, 0);
-  return noon.toISOString();
-};
+import { appendPhotos, toRequestDate } from "@/server/utils";
 
 export const registerMulchingCheckInInPractice = async (
   token: string | null,

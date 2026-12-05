@@ -19,8 +19,7 @@ export default function RegisterPractice() {
         <RegisterMulchingForm farmId={farmId} areaId={areaId} />
       )}
       {type === "organic_amendments" && (
-        // TODO: save it once the endpoint exists.
-        <RegisterOrganicAmendmentsForm onSubmit={() => {}} />
+        <RegisterOrganicAmendmentsForm farmId={farmId} areaId={areaId} />
       )}
     </ScreenLayout>
   );

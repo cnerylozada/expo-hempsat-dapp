@@ -16,3 +16,12 @@ export const appendPhotos = (
     } as unknown as Blob);
   });
 };
+
+// The farmer picks a day; the app picks the time. Same time for every date,
+// so the same day always compares as equal. Noon stays on the same UTC day for
+// anyone within 11 hours of UTC.
+export const toRequestDate = (date: Date) => {
+  const noon = new Date(date);
+  noon.setHours(12, 0, 0, 0);
+  return noon.toISOString();
+};

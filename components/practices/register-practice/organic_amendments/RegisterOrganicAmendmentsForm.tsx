@@ -1,3 +1,10 @@
+import { useAuthedMutation } from "@/components/authedRequests";
+import { queryKeys } from "@/libs/queryKeys";
+import { useAuth } from "@/providers/AuthProvider";
+import type { CreateOrganicAmendmentsInput } from "@/server/models/practices_type/organic_amendments";
+import { registerOrganicAmendmentsPracticeInArea } from "@/server/practices_type/organic_amendments";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, ChevronRight } from "lucide-react-native";
 import { AppButton } from "@/components/shared/AppButton";
@@ -42,17 +49,16 @@ const STEP_FIELDS: (keyof RegisterOrganicAmendmentsInput)[][] = [
   [],
 ];
 
-export type RegisterOrganicAmendmentsFormProps = {
-  onSubmit: (data: RegisterOrganicAmendmentsInput) => void;
-  isSaving?: boolean;
-  errorMessage?: string;
-};
-
 export const RegisterOrganicAmendmentsForm = ({
-  onSubmit,
-  isSaving = false,
-  errorMessage,
-}: RegisterOrganicAmendmentsFormProps) => {
+  farmId,
+  areaId,
+}: {
+  farmId: string;
+  areaId: string;
+}) => {
+  const { token } = useAuth();
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const { bottom } = useSafeAreaInsets();
   const [step, setStep] = useState(0);
   const isLast = step === STEPS.length - 1;
@@ -76,6 +82,25 @@ export const RegisterOrganicAmendmentsForm = ({
     if (await trigger(STEP_FIELDS[step])) setStep(target);
   };
 
+  const mutation = useAuthedMutation({
+    mutationFn: (data: CreateOrganicAmendmentsInput) =>
+      registerOrganicAmendmentsPracticeInArea(token, areaId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.practices.byAreaId(areaId),
+      });
+      router.dismissTo({
+        pathname: "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/(tabs)",
+        params: { farmId, areaId },
+      });
+    },
+  });
+
+  const onSubmit = (data: RegisterOrganicAmendmentsInput) => {
+    const { baselineEvents: _baselineEvents, ...payload } = data;
+    mutation.mutate(payload);
+  };
+
   return (
     <KeyboardAvoidingView behavior="padding" className="flex-1 gap-6">
       <Stepper steps={STEPS} currentStep={step} onStepPress={goToStep} />
@@ -88,20 +113,20 @@ export const RegisterOrganicAmendmentsForm = ({
         {step === 2 && <BaselineForm control={control} setValue={setValue} />}
         {isLast && <ReviewStep values={getValues()} />}
 
-        {errorMessage && (
+        {mutation.isError && (
           <StatusBanner
             theme="error"
             title="The practice could not be saved"
-            description={errorMessage}
+            description={mutation.error.message}
           />
         )}
 
         <View className="gap-3" style={{ paddingBottom: bottom }}>
           {isLast ? (
             <AppButton
-              text={isSaving ? "Saving practice..." : "Save practice"}
-              icon={isSaving ? undefined : Check}
-              disabled={isSaving}
+              text={mutation.isPending ? "Saving practice..." : "Save practice"}
+              icon={mutation.isPending ? undefined : Check}
+              disabled={mutation.isPending}
               onPress={handleSubmit(onSubmit)}
             />
           ) : (
