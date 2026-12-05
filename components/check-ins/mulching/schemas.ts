@@ -17,6 +17,10 @@ import type {
 } from "@/server/models/practices_type/mulching";
 import { z } from "zod";
 
+// The start of the day, to compare days instead of timestamps.
+const dayOf = (date: Date) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+
 const whenSchema = z.date({ message: "Date is required" });
 
 const coverageEnum = z.enum(
@@ -99,10 +103,44 @@ export const registerMulchingCheckInSchema = z
         ),
       )
       .min(1, "Pick at least one option"),
+    // cropPlanted only decides if plantedAt is asked, it is not sent.
+    cropPlanted: z.boolean().optional(),
+    plantedAt: z.date().optional(),
     tillage: tillageSchema.optional(),
     fertilizer: fertilizerSchema.optional(),
   })
   .superRefine((data, ctx) => {
+    // Days are compared, not timestamps: the pickers set the time of day.
+    if (dayOf(data.checkedAt) > dayOf(new Date()))
+      ctx.addIssue({
+        code: "custom",
+        path: ["checkedAt"],
+        message: "The check-in date can't be in the future",
+      });
+
+    // Nothing can have happened after the check-in date.
+    const happenedAt: [(string | number)[], Date | undefined][] = [
+      [["mulchAddedAt"], data.addedMulch ? data.mulchAddedAt : undefined],
+      [["plantedAt"], data.cropPlanted ? data.plantedAt : undefined],
+      [["tillage", "at"], data.tillage?.at],
+      [["fertilizer", "at"], data.fertilizer?.at],
+    ];
+    for (const [path, date] of happenedAt) {
+      if (date && dayOf(date) > dayOf(data.checkedAt))
+        ctx.addIssue({
+          code: "custom",
+          path,
+          message: "This can't be after the check-in date",
+        });
+    }
+
+    if (data.cropPlanted && !data.plantedAt)
+      ctx.addIssue({
+        code: "custom",
+        path: ["plantedAt"],
+        message: "Date is required",
+      });
+
     if (!data.addedMulch) return;
 
     for (const [key, message] of Object.entries(ADDED_MULCH_REQUIRED)) {

@@ -1,12 +1,20 @@
+import { useAuthedMutation } from "@/components/authedRequests";
 import { AppButton } from "@/components/shared/AppButton";
+import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Stepper } from "@/components/shared/Stepper";
-import { Text } from "@/components/ui/text";
+import { queryKeys } from "@/libs/queryKeys";
+import { useAuth } from "@/providers/AuthProvider";
+import { registerMulchingCheckInInPractice } from "@/server/check_ins/mulching";
+import type { CreateMulchingCheckInInput } from "@/server/models/check_ins/mulching";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronRight } from "lucide-react-native";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
+import { Check, ChevronRight } from "lucide-react-native";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { KeyboardAvoidingView, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ReviewStep } from "./ReviewStep";
 import {
   registerMulchingCheckInSchema,
   type RegisterMulchingCheckInInput,
@@ -36,20 +44,22 @@ const STEP_FIELDS: (keyof RegisterMulchingCheckInInput)[][] = [
     "sourceDescription",
     "mulchAmountInKg",
   ],
-  ["events", "tillage", "fertilizer"],
+  ["events", "tillage", "fertilizer", "cropPlanted", "plantedAt"],
   [],
 ];
 
-// TODO: the review and the save.
-export const RegisterMulchingCheckInForm = (
-  // The route ids are for the save, once it exists.
-  _props: RegisterMulchingCheckInFormProps,
-) => {
+export const RegisterMulchingCheckInForm = ({
+  areaId,
+  practiceId,
+}: RegisterMulchingCheckInFormProps) => {
+  const { token } = useAuth();
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const { bottom } = useSafeAreaInsets();
   const [step, setStep] = useState(0);
   const isLast = step === STEPS.length - 1;
 
-  const { control, getValues, setValue, trigger } =
+  const { control, getValues, setValue, trigger, handleSubmit } =
     useForm<RegisterMulchingCheckInInput>({
       resolver: zodResolver(registerMulchingCheckInSchema),
       mode: "all",
@@ -60,6 +70,36 @@ export const RegisterMulchingCheckInForm = (
   const goToStep = async (target: number) => {
     if (target > step && !(await trigger(STEP_FIELDS[step]))) return;
     setStep(target);
+  };
+
+  const mutation = useAuthedMutation({
+    mutationFn: (data: CreateMulchingCheckInInput) =>
+      registerMulchingCheckInInPractice(token, areaId, practiceId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.practices.byAreaId(areaId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.practices.mulchingById(areaId, practiceId),
+      });
+      router.back();
+    },
+  });
+
+  // addedMulch, events and cropPlanted only drive the form, and "None left" is sent by
+  // leaving mulchRemaining out.
+  const onSubmit = (data: RegisterMulchingCheckInInput) => {
+    const {
+      addedMulch: _addedMulch,
+      events: _events,
+      cropPlanted: _cropPlanted,
+      mulchRemaining,
+      ...payload
+    } = data;
+    mutation.mutate({
+      ...payload,
+      mulchRemaining: mulchRemaining === "none" ? undefined : mulchRemaining,
+    });
   };
 
   return (
@@ -74,19 +114,28 @@ export const RegisterMulchingCheckInForm = (
             setValue={setValue}
           />
         )}
-
         {step === 1 && (
           <SinceLastCheckInStep control={control} setValue={setValue} />
         )}
+        {isLast && <ReviewStep values={getValues()} />}
 
-        {isLast && (
-          <Text className="text-muted-foreground">
-            Once saved, this check-in can&apos;t be changed.
-          </Text>
+        {mutation.isError && (
+          <StatusBanner
+            theme="error"
+            title="The check-in could not be saved"
+            description={mutation.error.message}
+          />
         )}
 
         <View className="gap-3" style={{ paddingBottom: bottom }}>
-          {!isLast && (
+          {isLast ? (
+            <AppButton
+              text={mutation.isPending ? "Saving check-in..." : "Save check-in"}
+              icon={mutation.isPending ? undefined : Check}
+              disabled={mutation.isPending}
+              onPress={handleSubmit(onSubmit)}
+            />
+          ) : (
             <AppButton
               text="Next"
               icon={ChevronRight}

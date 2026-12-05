@@ -1,7 +1,7 @@
 import {
   BASELINE_EVENTS,
-  type BaselineEvent,
   tillageTimesOptions,
+  type BaselineEvent,
 } from "@/components/practices/register-practice/mulching/models";
 import { AppCheckbox } from "@/components/shared/AppCheckbox";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
@@ -11,6 +11,7 @@ import { AppTextInput } from "@/components/shared/AppTextInput";
 import {
   coverageOptions,
   fertilizerTypeOptions,
+  toYesNo,
 } from "@/components/shared/models";
 import { Text } from "@/components/ui/text";
 import type { ReactNode } from "react";
@@ -27,6 +28,11 @@ export type SinceLastCheckInStepProps = {
   control: Control<RegisterMulchingCheckInInput>;
   setValue: UseFormSetValue<RegisterMulchingCheckInInput>;
 };
+
+const plantedOptions = [
+  { value: "yes", label: "Yes" },
+  { value: "no", label: "Not yet" },
+];
 
 const EVENT_KEYS = Object.keys(BASELINE_EVENTS) as BaselineEvent[];
 
@@ -52,6 +58,7 @@ export const SinceLastCheckInStep = ({
   setValue,
 }: SinceLastCheckInStepProps) => {
   const events = useWatch({ control, name: "events" });
+  const cropPlanted = useWatch({ control, name: "cropPlanted" });
   const fertilizerType = useWatch({ control, name: "fertilizer.type" });
 
   // "None of these" excludes the rest. A group that opens starts on today, a
@@ -217,6 +224,44 @@ export const SinceLastCheckInStep = ({
           />
         </EventCard>
       )}
+
+      <View className="gap-3">
+        <Controller
+          control={control}
+          name="cropPlanted"
+          render={({ field: { value, onChange }, fieldState }) => (
+            <AppChipGroup
+              label="Is your crop planted now?"
+              description="Only asked while the crop isn't planted yet."
+              options={plantedOptions}
+              value={toYesNo(value)}
+              onChange={(answer) => {
+                const planted = answer === "yes";
+                onChange(planted);
+                // Opening starts the date on today, closing forgets it.
+                setValue("plantedAt", planted ? new Date() : undefined);
+              }}
+              errorMessage={fieldState.error?.message}
+            />
+          )}
+        />
+
+        {cropPlanted && (
+          <Controller
+            control={control}
+            name="plantedAt"
+            render={({ field: { value, onChange }, fieldState }) => (
+              <AppDateInput
+                label="Planted on"
+                value={value ?? new Date()}
+                onChange={onChange}
+                maximumDate={new Date()}
+                errorMessage={fieldState.error?.message}
+              />
+            )}
+          />
+        )}
+      </View>
     </View>
   );
 };
