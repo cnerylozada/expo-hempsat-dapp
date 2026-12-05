@@ -1,6 +1,14 @@
+import { useAuthedMutation } from "@/components/authedRequests";
 import { AppButton } from "@/components/shared/AppButton";
+import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Stepper } from "@/components/shared/Stepper";
+import { queryKeys } from "@/libs/queryKeys";
+import { useAuth } from "@/providers/AuthProvider";
+import { registerOrganicAmendmentsCheckInInPractice } from "@/server/check_ins/organic_amendments";
+import type { CreateOrganicAmendmentsCheckInInput } from "@/server/models/check_ins/organic_amendments";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "expo-router";
 import { Check, ChevronRight } from "lucide-react-native";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -42,15 +50,18 @@ const STEP_FIELDS: (keyof RegisterOrganicAmendmentsCheckInInput)[][] = [
   [],
 ];
 
-// The save comes next.
-export const RegisterOrganicAmendmentsCheckInForm = (
-  _props: RegisterOrganicAmendmentsCheckInFormProps,
-) => {
+export const RegisterOrganicAmendmentsCheckInForm = ({
+  areaId,
+  practiceId,
+}: RegisterOrganicAmendmentsCheckInFormProps) => {
+  const { token } = useAuth();
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const { bottom } = useSafeAreaInsets();
   const [step, setStep] = useState(0);
   const isLast = step === STEPS.length - 1;
 
-  const { control, getValues, setValue, trigger } =
+  const { control, getValues, setValue, trigger, handleSubmit } =
     useForm<RegisterOrganicAmendmentsCheckInInput>({
       resolver: zodResolver(registerOrganicAmendmentsCheckInSchema),
       mode: "all",
@@ -61,6 +72,36 @@ export const RegisterOrganicAmendmentsCheckInForm = (
   const goToStep = async (target: number) => {
     if (target > step && !(await trigger(STEP_FIELDS[step]))) return;
     setStep(target);
+  };
+
+  const mutation = useAuthedMutation({
+    mutationFn: (data: CreateOrganicAmendmentsCheckInInput) =>
+      registerOrganicAmendmentsCheckInInPractice(
+        token,
+        areaId,
+        practiceId,
+        data,
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.practices.byAreaId(areaId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.practices.organicAmendmentsById(areaId, practiceId),
+      });
+      router.back();
+    },
+  });
+
+  // appliedAmendment, events and cropPlanted only drive the form.
+  const onSubmit = (data: RegisterOrganicAmendmentsCheckInInput) => {
+    const {
+      appliedAmendment: _appliedAmendment,
+      events: _events,
+      cropPlanted: _cropPlanted,
+      ...payload
+    } = data;
+    mutation.mutate(payload);
   };
 
   return (
@@ -80,9 +121,22 @@ export const RegisterOrganicAmendmentsCheckInForm = (
         )}
         {isLast && <ReviewStep values={getValues()} />}
 
+        {mutation.isError && (
+          <StatusBanner
+            theme="error"
+            title="The check-in could not be saved"
+            description={mutation.error.message}
+          />
+        )}
+
         <View className="gap-3" style={{ paddingBottom: bottom }}>
           {isLast ? (
-            <AppButton text="Save check-in" icon={Check} disabled />
+            <AppButton
+              text={mutation.isPending ? "Saving check-in..." : "Save check-in"}
+              icon={mutation.isPending ? undefined : Check}
+              disabled={mutation.isPending}
+              onPress={handleSubmit(onSubmit)}
+            />
           ) : (
             <AppButton
               text="Next"
