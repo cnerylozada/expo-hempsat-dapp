@@ -4,6 +4,7 @@ import { AppCheckbox } from "@/components/shared/AppCheckbox";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppNumberInput } from "@/components/shared/AppNumberInput";
 import { AppTextInput } from "@/components/shared/AppTextInput";
+import { FollowUpFields } from "@/components/shared/FollowUpFields";
 import { Text } from "@/components/ui/text";
 import {
   Control,
@@ -84,7 +85,7 @@ export const BaselineForm = ({
       />
 
       {events.includes("tillage") && (
-        <View className="gap-4 rounded-xl border border-border bg-card p-4">
+        <FollowUpFields>
           <Text bold className="uppercase text-primary">
             {BASELINE_EVENTS.tillage}
           </Text>
@@ -115,11 +116,11 @@ export const BaselineForm = ({
               />
             )}
           />
-        </View>
+        </FollowUpFields>
       )}
 
       {events.includes("fertilizer") && (
-        <View className="gap-4 rounded-xl border border-border bg-card p-4">
+        <FollowUpFields>
           <Text bold className="uppercase text-primary">
             {BASELINE_EVENTS.fertilizer}
           </Text>
@@ -138,23 +139,25 @@ export const BaselineForm = ({
             )}
           />
           {fertilizerType === "other" && (
-            <Controller
-              control={control}
-              name="fertilizer.other"
-              render={({
-                field: { value, onChange, onBlur },
-                fieldState: { error },
-              }) => (
-                <AppTextInput
-                  label="Product name"
-                  placeholder="e.g. Ammonium sulfate"
-                  value={value ?? ""}
-                  onChangeText={onChange}
-                  onBlur={onBlur}
-                  errorMessage={error?.message}
-                />
-              )}
-            />
+            <FollowUpFields>
+              <Controller
+                control={control}
+                name="fertilizer.other"
+                render={({
+                  field: { value, onChange, onBlur },
+                  fieldState: { error },
+                }) => (
+                  <AppTextInput
+                    label="Product name"
+                    placeholder="e.g. Ammonium sulfate"
+                    value={value ?? ""}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                    errorMessage={error?.message}
+                  />
+                )}
+              />
+            </FollowUpFields>
           )}
           <Controller
             control={control}
@@ -173,7 +176,7 @@ export const BaselineForm = ({
               />
             )}
           />
-        </View>
+        </FollowUpFields>
       )}
     </View>
   );

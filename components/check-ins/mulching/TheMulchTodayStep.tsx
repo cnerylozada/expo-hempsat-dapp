@@ -20,6 +20,7 @@ import {
   yesNoOptions,
 } from "@/components/shared/models";
 import { PhotoListField } from "@/components/shared/PhotoListField";
+import { FollowUpFields } from "@/components/shared/FollowUpFields";
 import { Text } from "@/components/ui/text";
 import {
   Control,
@@ -141,7 +142,7 @@ export const TheMulchTodayStep = ({
         />
 
         {addedMulch && (
-          <View className="gap-4 rounded-xl border border-border bg-card p-4">
+          <FollowUpFields>
             <Controller
               control={control}
               name="mulchAddedAt"
@@ -170,23 +171,25 @@ export const TheMulchTodayStep = ({
             />
 
             {material === "other" && (
-              <Controller
-                control={control}
-                name="materialOther"
-                render={({
-                  field: { value, onChange, onBlur },
-                  fieldState,
-                }) => (
-                  <AppTextInput
-                    label="What was it?"
-                    placeholder="e.g. Wood chips"
-                    value={value ?? ""}
-                    onChangeText={onChange}
-                    onBlur={onBlur}
-                    errorMessage={fieldState.error?.message}
-                  />
-                )}
-              />
+              <FollowUpFields>
+                <Controller
+                  control={control}
+                  name="materialOther"
+                  render={({
+                    field: { value, onChange, onBlur },
+                    fieldState,
+                  }) => (
+                    <AppTextInput
+                      label="What was it?"
+                      placeholder="e.g. Wood chips"
+                      value={value ?? ""}
+                      onChangeText={onChange}
+                      onBlur={onBlur}
+                      errorMessage={fieldState.error?.message}
+                    />
+                  )}
+                />
+              </FollowUpFields>
             )}
 
             <Controller
@@ -218,23 +221,25 @@ export const TheMulchTodayStep = ({
             />
 
             {source === "brought_in" && (
-              <Controller
-                control={control}
-                name="sourceDescription"
-                render={({
-                  field: { value, onChange, onBlur },
-                  fieldState,
-                }) => (
-                  <AppTextInput
-                    label="Where from?"
-                    placeholder="e.g. Neighbor's farm, 2 km away"
-                    value={value ?? ""}
-                    onChangeText={onChange}
-                    onBlur={onBlur}
-                    errorMessage={fieldState.error?.message}
-                  />
-                )}
-              />
+              <FollowUpFields>
+                <Controller
+                  control={control}
+                  name="sourceDescription"
+                  render={({
+                    field: { value, onChange, onBlur },
+                    fieldState,
+                  }) => (
+                    <AppTextInput
+                      label="Where from?"
+                      placeholder="e.g. Neighbor's farm, 2 km away"
+                      value={value ?? ""}
+                      onChangeText={onChange}
+                      onBlur={onBlur}
+                      errorMessage={fieldState.error?.message}
+                    />
+                  )}
+                />
+              </FollowUpFields>
             )}
 
             <Controller
@@ -252,7 +257,7 @@ export const TheMulchTodayStep = ({
                 />
               )}
             />
-          </View>
+          </FollowUpFields>
         )}
       </View>
     </View>

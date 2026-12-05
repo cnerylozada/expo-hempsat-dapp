@@ -13,6 +13,7 @@ import {
   fertilizerTypeOptions,
   toYesNo,
 } from "@/components/shared/models";
+import { FollowUpFields } from "@/components/shared/FollowUpFields";
 import { Text } from "@/components/ui/text";
 import type { ReactNode } from "react";
 import {
@@ -44,12 +45,12 @@ const EventCard = ({
   title: string;
   children: ReactNode;
 }) => (
-  <View className="gap-4 rounded-xl border border-border bg-card p-4">
+  <FollowUpFields>
     <Text bold className="uppercase text-primary">
       {title}
     </Text>
     {children}
-  </View>
+  </FollowUpFields>
 );
 
 // Step 2, "Since your last check-in": what happened, each with a "When?".
@@ -192,20 +193,25 @@ export const SinceLastCheckInStep = ({
             )}
           />
           {fertilizerType === "other" && (
-            <Controller
-              control={control}
-              name="fertilizer.other"
-              render={({ field: { value, onChange, onBlur }, fieldState }) => (
-                <AppTextInput
-                  label="Product name"
-                  placeholder="e.g. Ammonium sulfate"
-                  value={value ?? ""}
-                  onChangeText={onChange}
-                  onBlur={onBlur}
-                  errorMessage={fieldState.error?.message}
-                />
-              )}
-            />
+            <FollowUpFields>
+              <Controller
+                control={control}
+                name="fertilizer.other"
+                render={({
+                  field: { value, onChange, onBlur },
+                  fieldState,
+                }) => (
+                  <AppTextInput
+                    label="Product name"
+                    placeholder="e.g. Ammonium sulfate"
+                    value={value ?? ""}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                    errorMessage={fieldState.error?.message}
+                  />
+                )}
+              />
+            </FollowUpFields>
           )}
           <Controller
             control={control}
@@ -247,19 +253,21 @@ export const SinceLastCheckInStep = ({
         />
 
         {cropPlanted && (
-          <Controller
-            control={control}
-            name="plantedAt"
-            render={({ field: { value, onChange }, fieldState }) => (
-              <AppDateInput
-                label="Planted on"
-                value={value ?? new Date()}
-                onChange={onChange}
-                maximumDate={new Date()}
-                errorMessage={fieldState.error?.message}
-              />
-            )}
-          />
+          <FollowUpFields>
+            <Controller
+              control={control}
+              name="plantedAt"
+              render={({ field: { value, onChange }, fieldState }) => (
+                <AppDateInput
+                  label="Planted on"
+                  value={value ?? new Date()}
+                  onChange={onChange}
+                  maximumDate={new Date()}
+                  errorMessage={fieldState.error?.message}
+                />
+              )}
+            />
+          </FollowUpFields>
         )}
       </View>
     </View>

@@ -4,6 +4,7 @@ import { AppNumberInput } from "@/components/shared/AppNumberInput";
 import { AppDateInput } from "@/components/shared/AppDateInput";
 import { AppTextInput } from "@/components/shared/AppTextInput";
 import { useCameraPhotos } from "@/components/shared/hooks";
+import { FollowUpFields } from "@/components/shared/FollowUpFields";
 import { PhotoListField } from "@/components/shared/PhotoListField";
 import {
   Control,
@@ -59,7 +60,7 @@ export const MaterialForm = ({
         control={control}
         name="material"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
-          <View className="gap-6">
+          <View className="gap-3">
             <AppChipGroup
               label="Material"
               options={materialOptions}
@@ -67,25 +68,26 @@ export const MaterialForm = ({
               onChange={onChange}
               errorMessage={error?.message}
             />
-
             {value === "other" && (
-              <Controller
-                control={control}
-                name="materialOther"
-                render={({
-                  field: { value, onChange, onBlur },
-                  fieldState: { error },
-                }) => (
-                  <AppTextInput
-                    label="What was it?"
-                    placeholder="e.g. Wood chips"
-                    value={value ?? ""}
-                    onChangeText={onChange}
-                    onBlur={onBlur}
-                    errorMessage={error?.message}
-                  />
-                )}
-              />
+              <FollowUpFields>
+                <Controller
+                  control={control}
+                  name="materialOther"
+                  render={({
+                    field: { value, onChange, onBlur },
+                    fieldState: { error },
+                  }) => (
+                    <AppTextInput
+                      label="What was it?"
+                      placeholder="e.g. Wood chips"
+                      value={value ?? ""}
+                      onChangeText={onChange}
+                      onBlur={onBlur}
+                      errorMessage={error?.message}
+                    />
+                  )}
+                />
+              </FollowUpFields>
             )}
           </View>
         )}
@@ -110,7 +112,7 @@ export const MaterialForm = ({
         control={control}
         name="source"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
-          <View className="gap-6">
+          <View className="gap-3">
             <AppChipGroup
               label="Where did it come from?"
               options={materialSourceOptions}
@@ -118,25 +120,26 @@ export const MaterialForm = ({
               onChange={onChange}
               errorMessage={error?.message}
             />
-
             {value === "brought_in" && (
-              <Controller
-                control={control}
-                name="sourceDescription"
-                render={({
-                  field: { value, onChange, onBlur },
-                  fieldState: { error },
-                }) => (
-                  <AppTextInput
-                    label="Where from?"
-                    placeholder="e.g. Neighbor's farm, 2 km away"
-                    value={value ?? ""}
-                    onChangeText={onChange}
-                    onBlur={onBlur}
-                    errorMessage={error?.message}
-                  />
-                )}
-              />
+              <FollowUpFields>
+                <Controller
+                  control={control}
+                  name="sourceDescription"
+                  render={({
+                    field: { value, onChange, onBlur },
+                    fieldState: { error },
+                  }) => (
+                    <AppTextInput
+                      label="Where from?"
+                      placeholder="e.g. Neighbor's farm, 2 km away"
+                      value={value ?? ""}
+                      onChangeText={onChange}
+                      onBlur={onBlur}
+                      errorMessage={error?.message}
+                    />
+                  )}
+                />
+              </FollowUpFields>
             )}
           </View>
         )}

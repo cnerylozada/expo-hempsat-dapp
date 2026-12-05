@@ -1,3 +1,4 @@
+import { RegisterOrganicAmendmentsForm } from "@/components/practices/register-practice/organic_amendments/RegisterOrganicAmendmentsForm";
 import { RegisterMulchingForm } from "@/components/practices/register-practice/mulching/RegisterMulchingForm";
 import { ScreenLayout } from "@/components/ScreenLayout";
 import type { PracticeType } from "@/server/models/practices";
@@ -16,6 +17,10 @@ export default function RegisterPractice() {
     <ScreenLayout>
       {type === "mulching" && (
         <RegisterMulchingForm farmId={farmId} areaId={areaId} />
+      )}
+      {type === "organic_amendments" && (
+        // TODO: save it once the endpoint exists.
+        <RegisterOrganicAmendmentsForm onSubmit={() => {}} />
       )}
     </ScreenLayout>
   );
