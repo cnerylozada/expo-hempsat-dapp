@@ -1,11 +1,18 @@
 import { ScreenLayout } from "@/components/ScreenLayout";
 import { AppButton } from "@/components/shared/AppButton";
 import { Stepper } from "@/components/shared/Stepper";
+import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Text } from "@/components/ui/text";
+import { useAuthedMutation } from "@/components/authedRequests";
+import { queryKeys } from "@/libs/queryKeys";
+import { useAuth } from "@/providers/AuthProvider";
+import { registerClousureInPractice } from "@/server/practices";
+import type { CreateClousureInput } from "@/server/models/practices";
+import { useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, ChevronRight } from "lucide-react-native";
 import { useState } from "react";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useForm } from "react-hook-form";
 import { KeyboardAvoidingView, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -26,29 +33,53 @@ const STEP_FIELDS: (keyof ClousureInput)[][] = [
   [],
 ];
 
-// Where a farmer finishes a practice. The three steps are built; the save
-// is not.
+// Where a farmer finishes a practice. No wallet signature yet: the design
+// for "sign" is not agreed.
 export default function Clousure() {
-  // areaId and practiceId will go to the save request.
-  useLocalSearchParams<{
+  const { farmId, areaId, practiceId } = useLocalSearchParams<{
     farmId: string;
     areaId: string;
     practiceId: string;
   }>();
+  const { token } = useAuth();
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const { bottom } = useSafeAreaInsets();
   const [step, setStep] = useState(0);
   const isLast = step === STEPS.length - 1;
 
-  const { control, getValues, setValue, trigger } = useForm<ClousureInput>({
-    resolver: zodResolver(clousureSchema),
-    mode: "all",
-    defaultValues: { finishedAt: new Date(), events: [], photoList: [] },
-  });
+  const { control, getValues, setValue, trigger, handleSubmit } =
+    useForm<ClousureInput>({
+      resolver: zodResolver(clousureSchema),
+      mode: "all",
+      defaultValues: { finishedAt: new Date(), events: [], photoList: [] },
+    });
 
   // Going back never validates; going forward needs the current step valid.
   const goToStep = async (target: number) => {
     if (target > step && !(await trigger(STEP_FIELDS[step]))) return;
     setStep(target);
+  };
+
+  const mutation = useAuthedMutation({
+    mutationFn: (data: CreateClousureInput) =>
+      registerClousureInPractice(token, areaId, practiceId, data),
+    onSuccess: () => {
+      // The list and every practice type's detail share this prefix.
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.practices.byAreaId(areaId),
+      });
+      router.dismissTo({
+        pathname: "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/(tabs)",
+        params: { farmId, areaId },
+      });
+    },
+  });
+
+  // harvested and events only drive the form.
+  const onSubmit = (data: ClousureInput) => {
+    const { harvested: _harvested, events: _events, ...payload } = data;
+    mutation.mutate(payload);
   };
 
   return (
@@ -75,9 +106,26 @@ export default function Clousure() {
           )}
           {isLast && <ReviewStep values={getValues()} />}
 
+          {mutation.isError && (
+            <StatusBanner
+              theme="error"
+              title="The practice could not be finished"
+              description={mutation.error.message}
+            />
+          )}
+
           <View className="gap-3" style={{ paddingBottom: bottom }}>
             {isLast ? (
-              <AppButton text="Finish practice" icon={Check} disabled />
+              <AppButton
+                text={
+                  mutation.isPending
+                    ? "Finishing practice..."
+                    : "Finish practice"
+                }
+                icon={mutation.isPending ? undefined : Check}
+                disabled={mutation.isPending}
+                onPress={handleSubmit(onSubmit)}
+              />
             ) : (
               <AppButton
                 text="Next"

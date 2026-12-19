@@ -23,6 +23,7 @@ import { SinceLastCheckInStep } from "./SinceLastCheckInStep";
 import { TheMulchTodayStep } from "./TheMulchTodayStep";
 
 export type RegisterMulchingCheckInFormProps = {
+  farmId: string;
   areaId: string;
   practiceId: string;
 };
@@ -49,6 +50,7 @@ const STEP_FIELDS: (keyof RegisterMulchingCheckInInput)[][] = [
 ];
 
 export const RegisterMulchingCheckInForm = ({
+  farmId,
   areaId,
   practiceId,
 }: RegisterMulchingCheckInFormProps) => {
@@ -82,7 +84,10 @@ export const RegisterMulchingCheckInForm = ({
       queryClient.invalidateQueries({
         queryKey: queryKeys.practices.mulchingById(areaId, practiceId),
       });
-      router.back();
+      router.dismissTo({
+        pathname: "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/(tabs)",
+        params: { farmId, areaId },
+      });
     },
   });
 

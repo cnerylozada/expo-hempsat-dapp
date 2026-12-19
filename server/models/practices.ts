@@ -1,3 +1,4 @@
+import type { ClousureInput } from "@/components/practices/clousure/schemas";
 import type { Crop, TillagePractice } from "@/server/models/farms";
 
 // Column types of the practices table (coverage_level is also used by mulching_practices).
@@ -45,3 +46,6 @@ export interface IPractice<TDetails> extends Omit<
   details: TDetails;
   photoList: string[];
 }
+
+// harvested and events only decide what the form shows, they are not sent.
+export type CreateClousureInput = Omit<ClousureInput, "harvested" | "events">;

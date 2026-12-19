@@ -7,7 +7,7 @@ import { useLocalSearchParams } from "expo-router";
 // The check-in form of the practice's type. areaId, practiceId and type come
 // from the route.
 export default function RegisterCheckIns() {
-  const { areaId, practiceId, type } = useLocalSearchParams<{
+  const { farmId, areaId, practiceId, type } = useLocalSearchParams<{
     farmId: string;
     areaId: string;
     practiceId: string;
@@ -17,10 +17,15 @@ export default function RegisterCheckIns() {
   return (
     <ScreenLayout>
       {type === "mulching" && (
-        <RegisterMulchingCheckInForm areaId={areaId} practiceId={practiceId} />
+        <RegisterMulchingCheckInForm
+          farmId={farmId}
+          areaId={areaId}
+          practiceId={practiceId}
+        />
       )}
       {type === "organic_amendments" && (
         <RegisterOrganicAmendmentsCheckInForm
+          farmId={farmId}
           areaId={areaId}
           practiceId={practiceId}
         />

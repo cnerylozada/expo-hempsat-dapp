@@ -59,7 +59,10 @@ export default function PracticeDetail() {
               <FlowProgress
                 variant="compact"
                 steps={PRACTICE_FLOW_STEPS}
-                currentStep={1}
+                // A finished practice is past the last step, so all three show done.
+                currentStep={
+                  practice.finishedAt ? PRACTICE_FLOW_STEPS.length : 1
+                }
               />
               <PracticeCard practiceSummary={practice} />
 

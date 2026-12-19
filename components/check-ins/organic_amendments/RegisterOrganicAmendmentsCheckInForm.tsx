@@ -23,6 +23,7 @@ import { SinceLastCheckInStep } from "./SinceLastCheckInStep";
 import { TheAreaTodayStep } from "./TheAreaTodayStep";
 
 export type RegisterOrganicAmendmentsCheckInFormProps = {
+  farmId: string;
   areaId: string;
   practiceId: string;
 };
@@ -51,6 +52,7 @@ const STEP_FIELDS: (keyof RegisterOrganicAmendmentsCheckInInput)[][] = [
 ];
 
 export const RegisterOrganicAmendmentsCheckInForm = ({
+  farmId,
   areaId,
   practiceId,
 }: RegisterOrganicAmendmentsCheckInFormProps) => {
@@ -89,7 +91,10 @@ export const RegisterOrganicAmendmentsCheckInForm = ({
       queryClient.invalidateQueries({
         queryKey: queryKeys.practices.organicAmendmentsById(areaId, practiceId),
       });
-      router.back();
+      router.dismissTo({
+        pathname: "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/(tabs)",
+        params: { farmId, areaId },
+      });
     },
   });
 

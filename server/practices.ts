@@ -1,8 +1,10 @@
 import { throwIfNotOk } from "@/server/http";
 import {
+  CreateClousureInput,
   IPracticeSummary,
   IRawPracticeSummary,
 } from "@/server/models/practices";
+import { appendPhotos, toRequestDate } from "@/server/utils";
 
 export const getPracticeListByAreaId = async (
   token: string | null,
@@ -33,4 +35,56 @@ export const getPracticeListByAreaId = async (
   );
 
   return practiceList;
+};
+
+// Closes the practice (sets finishedAt). harvestAt and harvestAmountInKg go
+// together or not at all; tillage and fertilizer go as JSON, like in a check-in.
+export const registerClousureInPractice = async (
+  token: string | null,
+  areaId: string,
+  practiceId: string,
+  requestBody: CreateClousureInput,
+) => {
+  const formData = new FormData();
+  formData.append("finishedAt", toRequestDate(requestBody.finishedAt));
+  formData.append("endReason", requestBody.endReason);
+
+  if (requestBody.harvestAt && requestBody.harvestAmountInKg) {
+    formData.append("harvestAt", toRequestDate(requestBody.harvestAt));
+    formData.append("harvestAmountInKg", String(requestBody.harvestAmountInKg));
+  }
+  if (requestBody.tillage) {
+    formData.append(
+      "tillage",
+      JSON.stringify({
+        ...requestBody.tillage,
+        at: toRequestDate(requestBody.tillage.at),
+      }),
+    );
+  }
+  if (requestBody.fertilizer) {
+    // Only "other" sends the product name.
+    const { fertilizer } = requestBody;
+    formData.append(
+      "fertilizer",
+      JSON.stringify({
+        ...fertilizer,
+        at: toRequestDate(fertilizer.at),
+        other: fertilizer.type === "other" ? fertilizer.other : undefined,
+      }),
+    );
+  }
+
+  appendPhotos(formData, "photoList", requestBody.photoList, "clousure");
+
+  const response = await fetch(
+    `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/${practiceId}/closure`,
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    },
+  );
+
+  await throwIfNotOk(response);
 };
