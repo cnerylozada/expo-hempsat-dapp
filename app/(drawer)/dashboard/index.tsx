@@ -8,7 +8,12 @@ import { InfoCard } from "@/components/shared/InfoCard";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { BottomSheet, BottomSheetRef } from "@/components/ui/bottomsheet";
 import { queryKeys } from "@/libs/queryKeys";
-import { appChain, thirdwebClient, thirdwebWallets } from "@/libs/thirdweb";
+import {
+  appChain,
+  smartAccountOptions,
+  thirdwebClient,
+  thirdwebWallets,
+} from "@/libs/thirdweb";
 import { useAuth } from "@/providers/AuthProvider";
 import { getMyUser } from "@/server/users";
 import { Link } from "expo-router";
@@ -42,6 +47,7 @@ const WalletAccount = () => {
         theme="dark"
         wallets={thirdwebWallets}
         chain={appChain}
+        accountAbstraction={smartAccountOptions}
         onDisconnect={async () => {
           await onSignOut();
         }}
@@ -50,7 +56,12 @@ const WalletAccount = () => {
       {email && <InfoCard icon={Mail} label={email} />}
     </View>
   ) : (
-    <ConnectButton client={thirdwebClient} theme="dark" chain={appChain} />
+    <ConnectButton
+      client={thirdwebClient}
+      theme="dark"
+      chain={appChain}
+      accountAbstraction={smartAccountOptions}
+    />
   );
 };
 

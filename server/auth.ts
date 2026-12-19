@@ -1,5 +1,6 @@
 export const signIn = async (requestBody: {
   wallet: string;
+  smartAccount: string;
   message: string;
   signature: string;
 }) => {

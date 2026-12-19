@@ -21,6 +21,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   onSignIn: (
     wallet: string,
+    smartAccount: string,
     message: string,
     signature: string,
   ) => Promise<void>;
@@ -51,12 +52,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const onSignIn = async (
     wallet: string,
+    smartAccount: string,
     message: string,
     signature: string,
   ) => {
     setIsLoading(true);
     const requestBody = {
       wallet,
+      smartAccount,
       message,
       signature,
     };

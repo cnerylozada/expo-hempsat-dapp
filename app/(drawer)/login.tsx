@@ -2,28 +2,43 @@ import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Box } from "@/components/ui/box";
 import { Icon } from "@/components/ui/icon";
 import { Text } from "@/components/ui/text";
-import { appChain, thirdwebClient, thirdwebWallets } from "@/libs/thirdweb";
+import {
+  appChain,
+  smartAccountOptions,
+  thirdwebClient,
+  thirdwebWallets,
+} from "@/libs/thirdweb";
 import { useAuth } from "@/providers/AuthProvider";
 import { Leaf, LogIn, RefreshCw } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
-import { ConnectButton, useActiveAccount } from "thirdweb/react";
-import type { Account } from "thirdweb/wallets";
+import { ConnectButton, useActiveWallet } from "thirdweb/react";
+import type { Wallet } from "thirdweb/wallets";
 
 export default function LoginScreen() {
-  const account = useActiveAccount();
+  const wallet = useActiveWallet();
   const { isAuthenticated, onSignIn } = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [isSigning, setIsSigning] = useState(false);
 
-  const handleSignIn = async (signerAccount: Account) => {
+  const handleSignIn = async (activeWallet: Wallet) => {
     setError(null);
     setIsSigning(true);
     try {
+      const smartAccount = activeWallet.getAccount();
+      const signerAccount = activeWallet.getAdminAccount?.();
+      if (!smartAccount || !signerAccount) {
+        throw new Error("Smart account not available");
+      }
       const deadline = Math.floor(Date.now() / 1000) + 60;
-      const message = `com.cnerylozada.hempsat_deadline:${deadline}`;
+      const message = `HempSat sign in\ndeadline:${deadline}`;
       const signature = await signerAccount.signMessage({ message });
-      await onSignIn(signerAccount.address, message, signature);
+      await onSignIn(
+        signerAccount.address,
+        smartAccount.address,
+        message,
+        signature,
+      );
     } catch (err) {
       console.error("LoginScreen sign-in error...", err);
       setError(`${(err as Error).message}. Please retry.`);
@@ -40,18 +55,18 @@ export default function LoginScreen() {
           title="Sign-in failed"
           description={error}
           action={
-            account
+            wallet
               ? {
                   icon: RefreshCw,
                   label: isSigning ? "Signing in..." : "Retry",
-                  onPress: () => !isSigning && handleSignIn(account),
+                  onPress: () => !isSigning && handleSignIn(wallet),
                 }
               : undefined
           }
         />
       )}
 
-      {!error && account && !isAuthenticated && (
+      {!error && wallet && !isAuthenticated && (
         <StatusBanner
           theme="warning"
           title="Wallet connected"
@@ -59,7 +74,7 @@ export default function LoginScreen() {
           action={{
             icon: LogIn,
             label: isSigning ? "Signing in..." : "Sign in",
-            onPress: () => !isSigning && handleSignIn(account),
+            onPress: () => !isSigning && handleSignIn(wallet),
           }}
         />
       )}
@@ -87,11 +102,9 @@ export default function LoginScreen() {
             theme="dark"
             wallets={thirdwebWallets}
             chain={appChain}
+            accountAbstraction={smartAccountOptions}
             autoConnect={false}
-            onConnect={(activeWallet) => {
-              const signerAccount = activeWallet.getAccount();
-              if (signerAccount) handleSignIn(signerAccount);
-            }}
+            onConnect={handleSignIn}
           />
         </Box>
       </Box>
