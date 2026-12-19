@@ -1,3 +1,5 @@
+import { IDetailArea, IRawDetailArea } from "@/server/models/areas";
+
 // React Native's fetch uploads a file from a { uri, name, type } object, which
 // the DOM FormData types don't model — hence the Blob cast, kept to this one place.
 export const appendPhotos = (
@@ -25,3 +27,24 @@ export const toRequestDate = (date: Date) => {
   noon.setHours(12, 0, 0, 0);
   return noon.toISOString();
 };
+
+export const toDetailArea = (rawArea: IRawDetailArea): IDetailArea => ({
+  id: rawArea.id,
+  farmId: rawArea.farm_id,
+  name: rawArea.name,
+  description: rawArea.description,
+  boundaries: rawArea.boundaries,
+  crop: rawArea.crop,
+  tillageTimes: rawArea.tillage_times,
+  tillageArea: rawArea.tillage_area,
+  tillagePractice: rawArea.tillage_practice,
+  monthsUnderPractice: rawArea.months_under_practice,
+  irrigated: rawArea.irrigated,
+  residueManagement: rawArea.residue_management,
+  fertilizerType: rawArea.fertilizer_type,
+  fertilizerOther: rawArea.fertilizer_other,
+  fertilizerYearlyAmountInKg: rawArea.fertilizer_yearly_amount_in_kg,
+  addedAmendments: rawArea.added_amendments,
+  grewCoverCrops: rawArea.grew_cover_crops,
+  createdAt: new Date(rawArea.created_at),
+});

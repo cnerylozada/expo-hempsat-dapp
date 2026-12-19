@@ -6,6 +6,7 @@ import { TILLAGE_PRACTICES } from "@/components/shared/models";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { StatusBanner } from "@/components/shared/StatusBanner";
+import { VerifiedOnChainBanner } from "@/components/shared/VerifiedOnChainBanner";
 import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
 import { queryKeys } from "@/libs/queryKeys";
@@ -15,6 +16,7 @@ import { CROPS } from "@/server/models/farms";
 import { useGlobalSearchParams, useNavigation } from "expo-router";
 import { useEffect } from "react";
 import { ScrollView } from "react-native";
+import { useActiveAccount } from "thirdweb/react";
 
 export default function AreaDetail() {
   const { farmId, areaId } = useGlobalSearchParams<{
@@ -22,6 +24,8 @@ export default function AreaDetail() {
     areaId: string;
   }>();
   const { token } = useAuth();
+  // With accountAbstraction on, the active account is the smart account.
+  const smartAccount = useActiveAccount()?.address;
   const navigation = useNavigation(
     "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]",
   );
@@ -34,7 +38,7 @@ export default function AreaDetail() {
     error,
     refetch,
   } = useAuthedQuery(queryKeys.areas.byId(farmId, areaId), () =>
-    getAreaById(token, farmId, areaId),
+    getAreaById(token, farmId, areaId, smartAccount),
   );
 
   useEffect(() => {
@@ -63,6 +67,8 @@ export default function AreaDetail() {
       ) : (
         area && (
           <>
+            {area.isVerified && <VerifiedOnChainBanner />}
+
             <Box className="gap-3 rounded-xl border border-border bg-card p-4">
               <FieldRow label="Name" value={area.name} emphasis />
               <FieldRow label="Description" value={area.description} />

@@ -1,12 +1,12 @@
 import { throwIfNotOk } from "@/server/http";
 import {
   CreateAreaInput,
-  IAreaDetail,
+  IDetailArea,
   IAreaSummary,
-  IRawAreaDetail,
+  IRawDetailArea,
   IRawAreaSummary,
 } from "@/server/models/areas";
-import { appendPhotos } from "@/server/utils";
+import { appendPhotos, toDetailArea } from "@/server/utils";
 
 export const getAreaListByFarmId = async (
   token: string | null,
@@ -46,19 +46,13 @@ export const getAreaById = async (
 
   await throwIfNotOk(response);
 
-  const rawAreaDetail: IRawAreaDetail = await response.json();
-  const areaDetail: IAreaDetail = {
-    id: rawAreaDetail.id,
-    name: rawAreaDetail.name,
-    description: rawAreaDetail.description,
-    boundaries: rawAreaDetail.boundaries,
-    photoList: rawAreaDetail.photoList,
-    tillagePractice: rawAreaDetail.tillage_practice,
-    crop: rawAreaDetail.crop,
-    monthsUnderPractice: rawAreaDetail.months_under_practice,
-    createdAt: new Date(rawAreaDetail.created_at),
+  const rawArea: IRawDetailArea & { photoList: string[] } =
+    await response.json();
+  const area: IDetailArea & { photoList: string[] } = {
+    ...toDetailArea(rawArea),
+    photoList: rawArea.photoList,
   };
-  return areaDetail;
+  return area;
 };
 
 export const registerAreaInFarm = async (
@@ -105,6 +99,31 @@ export const registerAreaInFarm = async (
       method: "POST",
       headers: { Authorization: `Bearer ${token}` },
       body: formData,
+    },
+  );
+
+  await throwIfNotOk(response);
+
+  const rawArea: IRawDetailArea = await response.json();
+  const area: IDetailArea = toDetailArea(rawArea);
+  return area;
+};
+
+export const updateAreaSignature = async (
+  token: string | null,
+  farmId: string,
+  areaId: string,
+  requestBody: { signature: string },
+) => {
+  const response = await fetch(
+    `${process.env.EXPO_PUBLIC_API_URL}/areas/${farmId}/${areaId}/signature`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(requestBody),
     },
   );
 
