@@ -2,13 +2,22 @@ import { registerFarmSchema } from "@/components/farms/register-farm/schemas";
 import { LatLng } from "react-native-maps";
 import type { z } from "zod";
 
-export interface IUser {
+export interface IRawUser {
   id: string;
   inquiry_id: string | null;
   first_name: string | null;
   last_name: string | null;
   national_id: string | null;
   avatar_url: string | null;
+}
+
+export interface IUser {
+  id: string;
+  inquiryId: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  nationalId: string | null;
+  avatarUrl: string | null;
 }
 
 export type CreateFarmInput = z.infer<typeof registerFarmSchema>;

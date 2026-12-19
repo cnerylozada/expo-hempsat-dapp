@@ -72,7 +72,7 @@ export default function ValidateIDCardScreen() {
   };
 
   // Guard order matters: `data` is undefined while the query is in flight, so
-  // checking `inquiry_id` first would flash this screen before redirecting.
+  // checking `inquiryId` first would flash this screen before redirecting.
   if (isLoading || isRefetching) return <LoadingScreen />;
 
   if (isError) {
@@ -91,8 +91,8 @@ export default function ValidateIDCardScreen() {
   }
 
   // Already verified — there is nothing to do here, and re-running Persona
-  // would just overwrite a good inquiry_id.
-  if (data?.inquiry_id) return <Redirect href="/(drawer)/dashboard" />;
+  // would just overwrite a good inquiryId.
+  if (data?.inquiryId) return <Redirect href="/(drawer)/dashboard" />;
 
   return (
     <View>

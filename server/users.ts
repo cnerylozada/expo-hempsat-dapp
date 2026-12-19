@@ -1,5 +1,5 @@
 import { throwIfNotOk } from "@/server/http";
-import { IUser } from "@/server/models/farms";
+import { IRawUser, IUser } from "@/server/models/farms";
 
 export const getMyUser = async (token: string | null) => {
   const response = await fetch(`${process.env.EXPO_PUBLIC_API_URL}/users/me`, {
@@ -9,7 +9,15 @@ export const getMyUser = async (token: string | null) => {
 
   await throwIfNotOk(response);
 
-  const user: IUser = await response.json();
+  const rawUser: IRawUser = await response.json();
+  const user: IUser = {
+    id: rawUser.id,
+    inquiryId: rawUser.inquiry_id,
+    firstName: rawUser.first_name,
+    lastName: rawUser.last_name,
+    nationalId: rawUser.national_id,
+    avatarUrl: rawUser.avatar_url,
+  };
   return user;
 };
 

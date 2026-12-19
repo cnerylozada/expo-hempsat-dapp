@@ -96,7 +96,7 @@ export default function DashboardScreen() {
           )}
 
           {!isError &&
-            (data?.inquiry_id ? (
+            (data?.inquiryId ? (
               <InfoCard
                 icon={CreditCard}
                 label="View my ID"
@@ -120,7 +120,7 @@ export default function DashboardScreen() {
         </View>
       </ScreenLayout>
 
-      {!isError && data?.inquiry_id && (
+      {!isError && data?.inquiryId && (
         <IdentityCardSheet
           user={data}
           onClose={() => bottomSheetRef.current?.close()}

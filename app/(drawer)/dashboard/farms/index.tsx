@@ -7,7 +7,8 @@ import { StatusBanner } from "@/components/shared/StatusBanner";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import { getMyFarmList } from "@/server/farms";
-import { Link } from "expo-router";
+import { getMyUser } from "@/server/users";
+import { Link, router } from "expo-router";
 import { CirclePlus, RefreshCw } from "lucide-react-native";
 import { FlatList, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -22,15 +23,41 @@ export default function FarmsScreen() {
 
   const { data, isLoading, isError, error, refetch, isRefetching } =
     useAuthedQuery(queryKeys.farms.myFarms, () => getMyFarmList(token));
+  const { data: user, isLoading: isUserLoading } = useAuthedQuery(
+    queryKeys.users.myUser,
+    () => getMyUser(token),
+  );
 
-  if (isLoading || isRefetching) return <LoadingScreen />;
+  // Only a user who passed the KYC (inquiryId set) can register a farm.
+  const isVerified = !!user?.inquiryId;
+
+  if (isLoading || isRefetching || isUserLoading) return <LoadingScreen />;
 
   return (
     <ScreenLayout>
       <View className="flex-1 gap-6">
-        <Link href={"/(drawer)/dashboard/farms/register-farm"} asChild>
-          <AppButton text="Register new farm" icon={CirclePlus} />
-        </Link>
+        <View className="gap-3">
+          <Link href={"/(drawer)/dashboard/farms/register-farm"} asChild>
+            <AppButton
+              text="Register new farm"
+              icon={CirclePlus}
+              disabled={!isVerified}
+            />
+          </Link>
+          {!isVerified && (
+            <StatusBanner
+              theme="warning"
+              title="Verify your identity first"
+              description="You need to verify your identity before you can register a farm."
+              action={{
+                onPress: () =>
+                  router.push(
+                    "/(drawer)/dashboard/identification/validate-id-card",
+                  ),
+              }}
+            />
+          )}
+        </View>
 
         {isError && (
           <StatusBanner

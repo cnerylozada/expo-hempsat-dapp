@@ -35,10 +35,10 @@ export const IdentityCardSheet = ({
       </Box>
 
       <IDCard
-        name={user.first_name ?? ""}
-        lastName={user.last_name ?? ""}
-        idNumber={user.national_id ?? ""}
-        imageUri={user.avatar_url ?? ""}
+        name={user.firstName ?? ""}
+        lastName={user.lastName ?? ""}
+        idNumber={user.nationalId ?? ""}
+        imageUri={user.avatarUrl ?? ""}
       />
     </BottomSheetContent>
   </BottomSheetPortal>

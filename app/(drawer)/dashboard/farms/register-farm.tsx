@@ -36,7 +36,6 @@ export default function CreateFarm() {
     handleSubmit,
     formState: { errors },
     getValues,
-    setValue,
     reset,
   } = useForm<CreateFarmInput>({
     resolver: zodResolver(registerFarmSchema),
@@ -104,12 +103,16 @@ export default function CreateFarm() {
             onRemovePhoto={remove}
           />
 
-          <FarmLocationField
-            value={getValues("location")}
-            onChange={(coords) =>
-              setValue("location", coords, { shouldValidate: true })
-            }
-            errorMessage={errors.location?.message}
+          <Controller
+            control={control}
+            name="location"
+            render={({ field: { value, onChange } }) => (
+              <FarmLocationField
+                value={value}
+                onChange={onChange}
+                errorMessage={errors.location?.message}
+              />
+            )}
           />
 
           <Controller
