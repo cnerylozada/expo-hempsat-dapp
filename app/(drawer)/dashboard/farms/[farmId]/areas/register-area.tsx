@@ -8,15 +8,13 @@ import { useAuthedMutation, useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { ScreenLayout } from "@/components/ScreenLayout";
 import { AppButton } from "@/components/shared/AppButton";
+import { useCameraPhotos, useSendUserOp } from "@/components/shared/hooks";
 import {
-  useCameraPhotos,
-  useSendUserOp,
-  UserOpStep,
-} from "@/components/shared/hooks";
-import { SaveProgressModal } from "@/components/shared/SaveProgressModal";
+  SaveProgressModal,
+  type SaveStep,
+} from "@/components/shared/SaveProgressModal";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Stepper } from "@/components/shared/Stepper";
-import { farmRecordsContract } from "@/libs/contracts";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
 import {
@@ -25,7 +23,7 @@ import {
   updateAreaSignature,
 } from "@/server/areas";
 import { CreateAreaInput } from "@/server/models/areas";
-import { getCanonicalHash, uuidToRecordId } from "@/server/traceability";
+import { getCanonicalHash, prepareRecordTx } from "@/server/traceability";
 import { sha256HexOfPhoto } from "@/server/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
@@ -35,7 +33,6 @@ import { useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { prepareContractCall } from "thirdweb";
 
 const STEPS = ["Your land", "Today", "The last 3 years", "Review"];
 
@@ -63,24 +60,6 @@ const STEP_FIELDS: (keyof CreateAreaInput)[][] = [
   [],
 ];
 
-// What the save goes through, shown in SaveProgressModal. Steps 2 to 5 are
-// the userOp's, in USER_OP_STEPS order.
-const SAVE_STEPS = [
-  "Save area",
-  "Hash data",
-  "Build transaction",
-  "Sign transaction",
-  "Send transaction",
-  "Confirm on chain",
-  "Save signature",
-];
-const USER_OP_STEPS: UserOpStep[] = [
-  "building",
-  "signing",
-  "sending",
-  "confirming",
-];
-
 export default function RegisterAreaForm() {
   const { farmId } = useLocalSearchParams<{ farmId: string }>();
   const { token } = useAuth();
@@ -99,17 +78,23 @@ export default function RegisterAreaForm() {
     getAreaListByFarmId(token, farmId),
   );
 
-  const { control, handleSubmit, getValues, trigger, reset } =
-    useForm<CreateAreaInput>({
-      resolver: zodResolver(registerAreaSchema),
-      mode: "all",
-      defaultValues: {
-        name: "",
-        description: "",
-        photoList: [],
-        boundaries: [],
-      },
-    });
+  const {
+    control,
+    handleSubmit,
+    getValues,
+    trigger,
+    reset,
+    formState: { isValid },
+  } = useForm<CreateAreaInput>({
+    resolver: zodResolver(registerAreaSchema),
+    mode: "all",
+    defaultValues: {
+      name: "",
+      description: "",
+      photoList: [],
+      boundaries: [],
+    },
+  });
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -125,39 +110,36 @@ export default function RegisterAreaForm() {
   const [stepIndex, setStepIndex] = useState(0);
   const isLast = stepIndex === STEPS.length - 1;
 
-  const { sendUserOp, step: userOpStep, resetStep } = useSendUserOp();
+  const { sendUserOp, userOpStep, resetUserOpStep } = useSendUserOp();
   // The save step that runs outside the userOp (save, hash, signature).
-  const [saveStep, setSaveStep] = useState(0);
-  const currentSaveStep = userOpStep
-    ? 2 + USER_OP_STEPS.indexOf(userOpStep)
-    : saveStep;
+  const [saveStep, setSaveStep] = useState<SaveStep>("saving");
 
   const mutation = useAuthedMutation({
     mutationFn: async (data: CreateAreaInput) => {
-      resetStep();
-      setSaveStep(0);
-      const area = await registerAreaInFarm(token, farmId, data);
+      resetUserOpStep();
+      setSaveStep("saving");
+      const newArea = await registerAreaInFarm(token, farmId, data);
 
       // Hash the original photos (the ones uploaded), not the stored copies.
-      setSaveStep(1);
+      setSaveStep("hashing");
       const imageHashes = await Promise.all(
         data.photoList.map((photo) => sha256HexOfPhoto(photo.uri)),
       );
-      const canonicalHash = await getCanonicalHash("areas", area, imageHashes);
+      const canonicalHash = await getCanonicalHash(
+        "areas",
+        newArea,
+        imageHashes,
+      );
 
       // Record the area's hash on chain, keyed by its id. Without
       // sponsorship the smart account pays its own gas.
       const recordTxHash = await sendUserOp([
-        prepareContractCall({
-          contract: farmRecordsContract,
-          method: "function record(bytes32 recordId, bytes32 canonicalHash)",
-          params: [uuidToRecordId(area.id), canonicalHash],
-        }),
+        prepareRecordTx(newArea.id, canonicalHash),
       ]);
 
-      resetStep();
-      setSaveStep(SAVE_STEPS.length - 1);
-      await updateAreaSignature(token, farmId, area.id, {
+      resetUserOpStep();
+      setSaveStep("saving_signature");
+      await updateAreaSignature(token, farmId, newArea.id, {
         signature: recordTxHash,
       });
     },
@@ -170,24 +152,7 @@ export default function RegisterAreaForm() {
     },
   });
 
-  // Saving validates the whole form. A rule that fails here belongs to an
-  // earlier step, where its field is not on screen, so say what it is.
-  const [invalidMessage, setInvalidMessage] = useState<string | null>(null);
-
-  const save = handleSubmit(
-    (area) => {
-      setInvalidMessage(null);
-      mutation.mutate(area);
-    },
-    (invalidFields) => {
-      const [field, fieldError] = Object.entries(invalidFields)[0] ?? [];
-      setInvalidMessage(
-        fieldError?.message
-          ? String(fieldError.message)
-          : `Check the answer for "${field}" in an earlier step.`,
-      );
-    },
-  );
+  const save = handleSubmit((area) => mutation.mutate(area));
 
   // Going back never validates; going forward needs the current step valid.
   const goToStep = async (target: number) => {
@@ -238,8 +203,9 @@ export default function RegisterAreaForm() {
               <ReviewStep
                 values={getValues()}
                 onSave={save}
+                isValid={isValid}
                 isSaving={mutation.isPending}
-                saveError={invalidMessage ?? mutation.error?.message}
+                saveError={mutation.error?.message}
               />
             )}
 
@@ -267,9 +233,7 @@ export default function RegisterAreaForm() {
 
       <SaveProgressModal
         isOpen={mutation.isPending}
-        title="Saving your area"
-        steps={SAVE_STEPS}
-        currentStep={currentSaveStep}
+        currentStep={userOpStep ?? saveStep}
       />
     </ScreenLayout>
   );

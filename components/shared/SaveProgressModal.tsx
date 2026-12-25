@@ -1,3 +1,4 @@
+import type { UserOpStep } from "@/components/shared/hooks";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Box } from "@/components/ui/box";
 import { Icon } from "@/components/ui/icon";
@@ -12,13 +13,24 @@ import { Spinner } from "@/components/ui/spinner";
 import { Text } from "@/components/ui/text";
 import { Check, Circle, X } from "lucide-react-native";
 
+// What every save goes through: the request, the userOp, then the signature.
+export type SaveStep = "saving" | "hashing" | UserOpStep | "saving_signature";
+
+// In the order they run.
+const SAVE_STEPS: Record<SaveStep, string> = {
+  saving: "Save data",
+  hashing: "Hash data",
+  building: "Build transaction",
+  signing: "Sign transaction",
+  sending: "Send transaction",
+  confirming: "Confirm on chain",
+  saving_signature: "Save signature",
+};
+
 export type SaveProgressModalProps = {
   isOpen: boolean;
-  title: string;
-  /** Every step of the save, in order. */
-  steps: string[];
-  /** Index of the running step; steps.length once everything is done. */
-  currentStep: number;
+  /** The running step. */
+  currentStep: SaveStep;
   /** Set when the current step failed. */
   error?: string | null;
 };
@@ -27,26 +39,26 @@ export type SaveProgressModalProps = {
 // It has no actions and can't be dismissed: the screen closes it.
 export function SaveProgressModal({
   isOpen,
-  title,
-  steps,
   currentStep,
   error,
 }: SaveProgressModalProps) {
+  const currentIndex = Object.keys(SAVE_STEPS).indexOf(currentStep);
+
   return (
     <Modal isOpen={isOpen} onClose={() => {}}>
       <ModalBackdrop />
       <ModalContent>
         <ModalHeader>
           <Text bold size="lg" className="text-foreground">
-            {title}
+            Saving your data
           </Text>
         </ModalHeader>
 
         <ModalBody>
           <Box className="gap-3">
-            {steps.map((label, index) => {
-              const isFinished = index < currentStep;
-              const isCurrent = index === currentStep;
+            {Object.values(SAVE_STEPS).map((label, index) => {
+              const isFinished = index < currentIndex;
+              const isCurrent = index === currentIndex;
               const hasFailed = isCurrent && !!error;
 
               return (
@@ -60,7 +72,7 @@ export function SaveProgressModal({
                   {isCurrent && !hasFailed && (
                     <Spinner className="text-primary" />
                   )}
-                  {index > currentStep && (
+                  {index > currentIndex && (
                     <Icon
                       as={Circle}
                       size="md"
@@ -83,7 +95,7 @@ export function SaveProgressModal({
             {error && (
               <StatusBanner
                 theme="error"
-                title={`"${steps[currentStep]}" failed`}
+                title={`"${SAVE_STEPS[currentStep]}" failed`}
                 description={error}
               />
             )}

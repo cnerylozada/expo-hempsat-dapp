@@ -51,19 +51,19 @@ export type UserOpStep = "building" | "signing" | "sending" | "confirming";
 // and sends it to the bundler ourselves, instead of letting the smart wallet
 // do it, so the screen can show each step. Without sponsorship the smart
 // account pays its own gas. Resolves with the transaction hash once the
-// userOp is on chain; throws on any failure, leaving `step` on the one that
+// userOp is on chain; throws on any failure, leaving `userOpStep` on the one that
 // failed.
 export function useSendUserOp() {
   // With accountAbstraction on, the admin wallet is the personal wallet that
   // signs the smart account's userOps.
   const adminAccount = useAdminWallet()?.getAccount();
-  const [step, setStep] = useState<UserOpStep | null>(null);
+  const [userOpStep, setUserOpStep] = useState<UserOpStep | null>(null);
 
   const sendUserOp = async (transactions: PreparedTransaction[]) => {
     if (!adminAccount) throw new Error("Your wallet is not connected");
 
     // 1. Nonce, initCode (if the account isn't deployed yet), callData, gas.
-    setStep("building");
+    setUserOpStep("building");
     const unsignedUserOp = await prepareUserOp({
       client: thirdwebClient,
       adminAccount,
@@ -72,7 +72,7 @@ export function useSendUserOp() {
     });
 
     // 2. The admin wallet signs the userOp hash.
-    setStep("signing");
+    setUserOpStep("signing");
     const signedUserOp = await signUserOp({
       client: thirdwebClient,
       adminAccount,
@@ -82,7 +82,7 @@ export function useSendUserOp() {
     });
 
     // 3. The bundler puts it on chain.
-    setStep("sending");
+    setUserOpStep("sending");
     const userOpHash = await bundleUserOp({
       userOp: signedUserOp,
       options: {
@@ -93,7 +93,7 @@ export function useSendUserOp() {
     });
 
     // 4. Wait until it is mined.
-    setStep("confirming");
+    setUserOpStep("confirming");
     const receipt = await waitForUserOpReceipt({
       client: thirdwebClient,
       chain: appChain,
@@ -103,5 +103,5 @@ export function useSendUserOp() {
     return receipt.transactionHash;
   };
 
-  return { sendUserOp, step, resetStep: () => setStep(null) };
+  return { sendUserOp, userOpStep, resetUserOpStep: () => setUserOpStep(null) };
 }

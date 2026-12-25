@@ -1,7 +1,7 @@
 import { farmRecordsContract } from "@/libs/contracts";
 import { throwIfNotOk } from "@/server/http";
 import { getStoredPhotoHashes, toCamelCase } from "@/server/utils";
-import { type Hex, readContract } from "thirdweb";
+import { type Hex, prepareContractCall, readContract } from "thirdweb";
 import { keccak256, padHex, stringToBytes } from "thirdweb/utils";
 
 // How a row is shaped before hashing it for the chain. `fields` are the
@@ -63,8 +63,16 @@ export const getCanonicalHash = async (
 };
 
 // A row's uuid as the bytes32 recordId the contract keys records by.
-export const uuidToRecordId = (uuid: string) =>
+const uuidToRecordId = (uuid: string) =>
   padHex(`0x${uuid.replaceAll("-", "")}`, { dir: "right", size: 32 });
+
+// The transaction that records a row's hash on chain, keyed by the row's id.
+export const prepareRecordTx = (id: string, canonicalHash: Hex) =>
+  prepareContractCall({
+    contract: farmRecordsContract,
+    method: "function record(bytes32 recordId, bytes32 canonicalHash)",
+    params: [uuidToRecordId(id), canonicalHash],
+  });
 
 // Whether the hash matches the one the smart account recorded on chain for
 // this row. No account or a failed read counts as not verified.
