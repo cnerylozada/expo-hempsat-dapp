@@ -8,13 +8,25 @@ import { useAuthedMutation, useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { ScreenLayout } from "@/components/ScreenLayout";
 import { AppButton } from "@/components/shared/AppButton";
-import { useCameraPhotos } from "@/components/shared/hooks";
+import {
+  useCameraPhotos,
+  useSendUserOp,
+  UserOpStep,
+} from "@/components/shared/hooks";
+import { SaveProgressModal } from "@/components/shared/SaveProgressModal";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Stepper } from "@/components/shared/Stepper";
+import { farmRecordsContract } from "@/libs/contracts";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import { getAreaListByFarmId, registerAreaInFarm } from "@/server/areas";
+import {
+  getAreaListByFarmId,
+  registerAreaInFarm,
+  updateAreaSignature,
+} from "@/server/areas";
 import { CreateAreaInput } from "@/server/models/areas";
+import { getCanonicalHash, uuidToRecordId } from "@/server/traceability";
+import { sha256HexOfPhoto } from "@/server/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -23,6 +35,7 @@ import { useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { prepareContractCall } from "thirdweb";
 
 const STEPS = ["Your land", "Today", "The last 3 years", "Review"];
 
@@ -48,6 +61,24 @@ const STEP_FIELDS: (keyof CreateAreaInput)[][] = [
     "fertilizerYearlyAmountInKg",
   ],
   [],
+];
+
+// What the save goes through, shown in SaveProgressModal. Steps 2 to 5 are
+// the userOp's, in USER_OP_STEPS order.
+const SAVE_STEPS = [
+  "Save area",
+  "Hash data",
+  "Build transaction",
+  "Sign transaction",
+  "Send transaction",
+  "Confirm on chain",
+  "Save signature",
+];
+const USER_OP_STEPS: UserOpStep[] = [
+  "building",
+  "signing",
+  "sending",
+  "confirming",
 ];
 
 export default function RegisterAreaForm() {
@@ -94,9 +125,42 @@ export default function RegisterAreaForm() {
   const [stepIndex, setStepIndex] = useState(0);
   const isLast = stepIndex === STEPS.length - 1;
 
+  const { sendUserOp, step: userOpStep, resetStep } = useSendUserOp();
+  // The save step that runs outside the userOp (save, hash, signature).
+  const [saveStep, setSaveStep] = useState(0);
+  const currentSaveStep = userOpStep
+    ? 2 + USER_OP_STEPS.indexOf(userOpStep)
+    : saveStep;
+
   const mutation = useAuthedMutation({
-    mutationFn: (data: CreateAreaInput) =>
-      registerAreaInFarm(token, farmId, data),
+    mutationFn: async (data: CreateAreaInput) => {
+      resetStep();
+      setSaveStep(0);
+      const area = await registerAreaInFarm(token, farmId, data);
+
+      // Hash the original photos (the ones uploaded), not the stored copies.
+      setSaveStep(1);
+      const imageHashes = await Promise.all(
+        data.photoList.map((photo) => sha256HexOfPhoto(photo.uri)),
+      );
+      const canonicalHash = await getCanonicalHash("areas", area, imageHashes);
+
+      // Record the area's hash on chain, keyed by its id. Without
+      // sponsorship the smart account pays its own gas.
+      const recordTxHash = await sendUserOp([
+        prepareContractCall({
+          contract: farmRecordsContract,
+          method: "function record(bytes32 recordId, bytes32 canonicalHash)",
+          params: [uuidToRecordId(area.id), canonicalHash],
+        }),
+      ]);
+
+      resetStep();
+      setSaveStep(SAVE_STEPS.length - 1);
+      await updateAreaSignature(token, farmId, area.id, {
+        signature: recordTxHash,
+      });
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.areas.byFarmId(farmId),
@@ -200,6 +264,13 @@ export default function RegisterAreaForm() {
           </View>
         </ScrollView>
       </View>
+
+      <SaveProgressModal
+        isOpen={mutation.isPending}
+        title="Saving your area"
+        steps={SAVE_STEPS}
+        currentStep={currentSaveStep}
+      />
     </ScreenLayout>
   );
 }

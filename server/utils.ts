@@ -1,4 +1,6 @@
 import { IDetailArea, IRawDetailArea } from "@/server/models/areas";
+import { File, Paths } from "expo-file-system";
+import { sha256 } from "thirdweb/utils";
 
 // React Native's fetch uploads a file from a { uri, name, type } object, which
 // the DOM FormData types don't model — hence the Blob cast, kept to this one place.
@@ -48,3 +50,23 @@ export const toDetailArea = (rawArea: IRawDetailArea): IDetailArea => ({
   grewCoverCrops: rawArea.grew_cover_crops,
   createdAt: new Date(rawArea.created_at),
 });
+
+// sha256 of a photo's bytes, as hex without 0x. Hash the original file (the
+// one that was uploaded), not a stored copy.
+export const sha256HexOfPhoto = async (uri: string) =>
+  sha256(await new File(uri).bytes()).slice(2);
+
+// sha256 of each stored photo, as hex without 0x. Hashes the stored files, not
+// the originals: a file changed in storage breaks the on-chain match.
+export const getStoredPhotoHashes = (photoList: string[]) =>
+  Promise.all(
+    photoList.map(async (url) => {
+      const photo = await File.downloadFileAsync(url, Paths.cache, {
+        idempotent: true,
+      });
+      return sha256(await photo.bytes()).slice(2);
+    }),
+  );
+
+export const toCamelCase = (column: string) =>
+  column.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase());

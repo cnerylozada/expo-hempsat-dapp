@@ -1,11 +1,12 @@
 import { throwIfNotOk } from "@/server/http";
 import {
   CreateAreaInput,
-  IDetailArea,
   IAreaSummary,
-  IRawDetailArea,
+  IDetailArea,
   IRawAreaSummary,
+  IRawDetailArea,
 } from "@/server/models/areas";
+import { verifyRow } from "@/server/traceability";
 import { appendPhotos, toDetailArea } from "@/server/utils";
 
 export const getAreaListByFarmId = async (
@@ -31,10 +32,13 @@ export const getAreaListByFarmId = async (
   return areaList;
 };
 
+// isVerified: the area's current hash, including the stored photos' hashes,
+// matches the one the farmer's smart account recorded on chain.
 export const getAreaById = async (
   token: string | null,
   farmId: string,
   areaId: string,
+  smartAccount: string | undefined,
 ) => {
   const response = await fetch(
     `${process.env.EXPO_PUBLIC_API_URL}/areas/${farmId}/${areaId}`,
@@ -52,7 +56,15 @@ export const getAreaById = async (
     ...toDetailArea(rawArea),
     photoList: rawArea.photoList,
   };
-  return area;
+
+  const isVerified = await verifyRow(
+    smartAccount,
+    "areas",
+    area,
+    area.photoList,
+  );
+
+  return { ...area, isVerified };
 };
 
 export const registerAreaInFarm = async (

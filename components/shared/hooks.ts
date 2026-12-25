@@ -1,6 +1,16 @@
+import { appChain, smartAccountOptions, thirdwebClient } from "@/libs/thirdweb";
 import { IPhotoItem, usePhoto } from "@/providers/PhotoProvider";
 import { useFocusEffect } from "expo-router";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import type { PreparedTransaction } from "thirdweb";
+import { useAdminWallet } from "thirdweb/react";
+import {
+  bundleUserOp,
+  ENTRYPOINT_ADDRESS_v0_7,
+  prepareUserOp,
+  signUserOp,
+  waitForUserOpReceipt,
+} from "thirdweb/wallets/smart";
 
 export type UseCameraPhotosOptions = {
   maxPhotos: number;
@@ -33,4 +43,65 @@ export function useCameraPhotos({
       }
     }, [photoList]),
   );
+}
+
+export type UserOpStep = "building" | "signing" | "sending" | "confirming";
+
+// Builds a userOp for the given transactions, signs it with the admin wallet
+// and sends it to the bundler ourselves, instead of letting the smart wallet
+// do it, so the screen can show each step. Without sponsorship the smart
+// account pays its own gas. Resolves with the transaction hash once the
+// userOp is on chain; throws on any failure, leaving `step` on the one that
+// failed.
+export function useSendUserOp() {
+  // With accountAbstraction on, the admin wallet is the personal wallet that
+  // signs the smart account's userOps.
+  const adminAccount = useAdminWallet()?.getAccount();
+  const [step, setStep] = useState<UserOpStep | null>(null);
+
+  const sendUserOp = async (transactions: PreparedTransaction[]) => {
+    if (!adminAccount) throw new Error("Your wallet is not connected");
+
+    // 1. Nonce, initCode (if the account isn't deployed yet), callData, gas.
+    setStep("building");
+    const unsignedUserOp = await prepareUserOp({
+      client: thirdwebClient,
+      adminAccount,
+      smartWalletOptions: smartAccountOptions,
+      transactions,
+    });
+
+    // 2. The admin wallet signs the userOp hash.
+    setStep("signing");
+    const signedUserOp = await signUserOp({
+      client: thirdwebClient,
+      adminAccount,
+      chain: appChain,
+      entrypointAddress: ENTRYPOINT_ADDRESS_v0_7,
+      userOp: unsignedUserOp,
+    });
+
+    // 3. The bundler puts it on chain.
+    setStep("sending");
+    const userOpHash = await bundleUserOp({
+      userOp: signedUserOp,
+      options: {
+        client: thirdwebClient,
+        chain: appChain,
+        entrypointAddress: ENTRYPOINT_ADDRESS_v0_7,
+      },
+    });
+
+    // 4. Wait until it is mined.
+    setStep("confirming");
+    const receipt = await waitForUserOpReceipt({
+      client: thirdwebClient,
+      chain: appChain,
+      entrypointAddress: ENTRYPOINT_ADDRESS_v0_7,
+      userOpHash,
+    });
+    return receipt.transactionHash;
+  };
+
+  return { sendUserOp, step, resetStep: () => setStep(null) };
 }
