@@ -1,21 +1,5 @@
 import { ScreenLayout } from "@/components/ScreenLayout";
-import { AppButton } from "@/components/shared/AppButton";
-import { Stepper } from "@/components/shared/Stepper";
-import { StatusBanner } from "@/components/shared/StatusBanner";
-import { Text } from "@/components/ui/text";
 import { useAuthedMutation } from "@/components/authedRequests";
-import { queryKeys } from "@/libs/queryKeys";
-import { useAuth } from "@/providers/AuthProvider";
-import { registerClousureInPractice } from "@/server/practices";
-import type { CreateClousureInput } from "@/server/models/practices";
-import { useQueryClient } from "@tanstack/react-query";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, ChevronRight } from "lucide-react-native";
-import { useState } from "react";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useForm } from "react-hook-form";
-import { KeyboardAvoidingView, ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { HowItEndedStep } from "@/components/practices/clousure/HowItEndedStep";
 import { ReviewStep } from "@/components/practices/clousure/ReviewStep";
 import { SinceLastCheckInStep } from "@/components/practices/clousure/SinceLastCheckInStep";
@@ -23,6 +7,20 @@ import {
   clousureSchema,
   type ClousureInput,
 } from "@/components/practices/clousure/schemas";
+import { AppButton } from "@/components/shared/AppButton";
+import { StatusBanner } from "@/components/shared/StatusBanner";
+import { Stepper } from "@/components/shared/Stepper";
+import { queryKeys } from "@/libs/queryKeys";
+import { useAuth } from "@/providers/AuthProvider";
+import { registerClousureInPractice } from "@/server/practices";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { Check, ChevronRight } from "lucide-react-native";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { KeyboardAvoidingView, ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const STEPS = [
   {
@@ -43,7 +41,7 @@ const STEPS = [
 // What each step validates before "Next" moves on.
 const STEP_FIELDS: (keyof ClousureInput)[][] = [
   ["finishedAt", "endReason", "harvested", "harvestAt", "harvestAmountInKg"],
-  ["events", "tillage", "fertilizer", "photoList"],
+  ["events", "tillage", "fertilizer", "burning", "photoList"],
   [],
 ];
 
@@ -76,7 +74,7 @@ export default function Clousure() {
   };
 
   const mutation = useAuthedMutation({
-    mutationFn: (data: CreateClousureInput) =>
+    mutationFn: (data: ClousureInput) =>
       registerClousureInPractice(token, areaId, practiceId, data),
     onSuccess: () => {
       // The list and every practice type's detail share this prefix.
@@ -90,24 +88,12 @@ export default function Clousure() {
     },
   });
 
-  // harvested and events only drive the form.
-  const onSubmit = (data: ClousureInput) => {
-    const { harvested: _harvested, events: _events, ...payload } = data;
-    mutation.mutate(payload);
-  };
-
   return (
     <ScreenLayout>
       <KeyboardAvoidingView behavior="padding" className="flex-1 gap-6">
         <Stepper steps={STEPS} currentStep={step} onStepPress={goToStep} />
 
         <ScrollView className="flex-1" contentContainerClassName="gap-6">
-          <Text size="lg" bold className="text-foreground">
-            {step === 0 && "How did it end?"}
-            {step === 1 && "Since your last check-in"}
-            {isLast && "Review & sign"}
-          </Text>
-
           {step === 0 && (
             <HowItEndedStep control={control} setValue={setValue} />
           )}
@@ -138,7 +124,7 @@ export default function Clousure() {
                 }
                 icon={mutation.isPending ? undefined : Check}
                 disabled={mutation.isPending}
-                onPress={handleSubmit(onSubmit)}
+                onPress={handleSubmit((data) => mutation.mutate(data))}
               />
             ) : (
               <AppButton

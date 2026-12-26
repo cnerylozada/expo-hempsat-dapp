@@ -1,4 +1,7 @@
-import { BASELINE_EVENTS } from "@/components/practices/register-practice/mulching/models";
+import {
+  BASELINE_EVENTS,
+  BURN_MATERIALS,
+} from "@/components/practices/register-practice/mulching/models";
 import { FieldRow } from "@/components/shared/FieldRow";
 import {
   COVERAGE_LEVELS,
@@ -28,9 +31,6 @@ export const ReviewStep = ({ values }: { values: ClousureInput }) => (
     {values.events.includes("none") && (
       <FieldRow label="Since last check-in" value={BASELINE_EVENTS.none} />
     )}
-    {values.events.includes("burning") && (
-      <FieldRow label="Since last check-in" value={BASELINE_EVENTS.burning} />
-    )}
     {values.tillage && (
       <FieldRow
         label={BASELINE_EVENTS.tillage}
@@ -45,6 +45,17 @@ export const ReviewStep = ({ values }: { values: ClousureInput }) => (
             ? values.fertilizer.other
             : FERTILIZER_TYPES[values.fertilizer.type]
         }, ${values.fertilizer.amountInKg} kg`}
+      />
+    )}
+
+    {values.burning && (
+      <FieldRow
+        label={BASELINE_EVENTS.burning}
+        value={`${formatDate(values.burning.at)}, ${
+          values.burning.material === "other"
+            ? values.burning.other
+            : BURN_MATERIALS[values.burning.material]
+        }, ${COVERAGE_LEVELS[values.burning.area]}`}
       />
     )}
 

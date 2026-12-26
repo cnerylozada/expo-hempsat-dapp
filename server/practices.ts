@@ -38,7 +38,7 @@ export const getPracticeListByAreaId = async (
 };
 
 // Closes the practice (sets finishedAt). harvestAt and harvestAmountInKg go
-// together or not at all; tillage and fertilizer go as JSON, like in a check-in.
+// together or not at all; tillage, fertilizer and burning go as JSON.
 export const registerClousureInPractice = async (
   token: string | null,
   areaId: string,
@@ -71,6 +71,18 @@ export const registerClousureInPractice = async (
         ...fertilizer,
         at: toRequestDate(fertilizer.at),
         other: fertilizer.type === "other" ? fertilizer.other : undefined,
+      }),
+    );
+  }
+  if (requestBody.burning) {
+    // Same as the fertilizer: "other" only says what it was for "other".
+    const { burning } = requestBody;
+    formData.append(
+      "burning",
+      JSON.stringify({
+        ...burning,
+        at: toRequestDate(burning.at),
+        other: burning.material === "other" ? burning.other : undefined,
       }),
     );
   }

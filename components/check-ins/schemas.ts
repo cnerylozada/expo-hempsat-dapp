@@ -1,10 +1,12 @@
 import {
   BASELINE_EVENTS,
   type BaselineEvent,
+  BURN_MATERIALS,
   tillageTimes,
 } from "@/components/practices/register-practice/mulching/models";
 import { COVERAGE_LEVELS, FERTILIZER_TYPES } from "@/components/shared/models";
 import type { CoverageLevel, FertilizerType } from "@/server/models/practices";
+import type { BurnMaterial } from "@/server/models/practices_type/mulching";
 import { z } from "zod";
 
 // What every practice's check-in shares.
@@ -49,4 +51,23 @@ export const fertilizerSchema = z
   .refine((data) => data.type !== "other" || !!data.other?.trim(), {
     path: ["other"],
     message: "Say which product it was",
+  });
+
+export const burningSchema = z
+  .object({
+    at: whenSchema,
+    material: z.enum(
+      Object.keys(BURN_MATERIALS) as [BurnMaterial, ...BurnMaterial[]],
+      { message: "What you burned is required" },
+    ),
+    other: z.string().optional(),
+    area: z.enum(
+      Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]],
+      { message: "How much of the area is required" },
+    ),
+  })
+  // Only "other" has to say what was burned.
+  .refine((data) => data.material !== "other" || !!data.other?.trim(), {
+    path: ["other"],
+    message: "Say what you burned",
   });

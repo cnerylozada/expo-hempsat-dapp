@@ -1,22 +1,22 @@
+import { useAuthedQuery } from "@/components/authedRequests";
 import {
   CheckInTimeline,
   type CheckInTimelineItem,
 } from "@/components/check-ins/CheckInTimeline";
-import { useAuthedQuery } from "@/components/authedRequests";
-import { StatusBanner } from "@/components/shared/StatusBanner";
-import { Spinner } from "@/components/ui/spinner";
-import { queryKeys } from "@/libs/queryKeys";
-import { useAuth } from "@/providers/AuthProvider";
-import { getMulchingPracticeById } from "@/server/practices_type/mulching";
-import { RefreshCw } from "lucide-react-native";
 import { MULCH_MATERIALS } from "@/components/practices/register-practice/mulching/models";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
+import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Box } from "@/components/ui/box";
+import { Spinner } from "@/components/ui/spinner";
 import { Text } from "@/components/ui/text";
+import { queryKeys } from "@/libs/queryKeys";
+import { useAuth } from "@/providers/AuthProvider";
 import { getMulchingCheckInListByPracticeId } from "@/server/check_ins/mulching";
 import type { IMulchingCheckIn } from "@/server/models/check_ins/mulching";
 import type { CoverageLevel } from "@/server/models/practices";
 import type { MulchMaterial } from "@/server/models/practices_type/mulching";
+import { getMulchingPracticeById } from "@/server/practices_type/mulching";
+import { RefreshCw } from "lucide-react-native";
 
 export type MulchingPracticeDetailsProps = {
   areaId: string;

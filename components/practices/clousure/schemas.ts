@@ -1,5 +1,6 @@
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
 import {
+  burningSchema,
   dayOf,
   eventsSchema,
   fertilizerSchema,
@@ -27,6 +28,7 @@ export const clousureSchema = z
     events: eventsSchema,
     tillage: tillageSchema.optional(),
     fertilizer: fertilizerSchema.optional(),
+    burning: burningSchema.optional(),
     photoList: z
       .array(areaPhotoSchema)
       .min(1, "At least 1 photo is required")
@@ -35,50 +37,31 @@ export const clousureSchema = z
         `At most ${MAX_CLOUSURE_PHOTOS} photos allowed`,
       ),
   })
-  .superRefine((data, ctx) => {
-    // Days are compared, not timestamps: the pickers set the time of day.
-    if (dayOf(data.finishedAt) > dayOf(new Date()))
-      ctx.addIssue({
-        code: "custom",
-        path: ["finishedAt"],
-        message: "The end date can't be in the future",
-      });
-
-    // Nothing can have happened after the end date.
-    const happenedAt: [string[], Date | undefined][] = [
-      [["tillage", "at"], data.tillage?.at],
-      [["fertilizer", "at"], data.fertilizer?.at],
-    ];
-    for (const [path, date] of happenedAt) {
-      if (date && dayOf(date) > dayOf(data.finishedAt))
-        ctx.addIssue({
-          code: "custom",
-          path,
-          message: "This can't be after the end date",
-        });
-    }
-
-    if (!data.harvested) return;
-
-    if (!data.harvestAt)
-      ctx.addIssue({
-        code: "custom",
-        path: ["harvestAt"],
-        message: "Date is required",
-      });
-    else if (dayOf(data.harvestAt) > dayOf(data.finishedAt))
-      ctx.addIssue({
-        code: "custom",
-        path: ["harvestAt"],
-        message: "The harvest can't be after the end date",
-      });
-
-    if (data.harvestAmountInKg === undefined)
-      ctx.addIssue({
-        code: "custom",
-        path: ["harvestAmountInKg"],
-        message: "Amount is required",
-      });
-  });
+  .refine((data) => !data.harvested || data.harvestAmountInKg !== undefined, {
+    path: ["harvestAmountInKg"],
+    message: "Amount is required",
+  })
+  // Nothing can have happened after the end date. Days are compared, not times.
+  .refine(
+    (data) =>
+      !data.harvestAt || dayOf(data.harvestAt) <= dayOf(data.finishedAt),
+    {
+      path: ["harvestAt"],
+      message: "The harvest can't be after the end date",
+    },
+  )
+  .refine(
+    (data) => !data.tillage || dayOf(data.tillage.at) <= dayOf(data.finishedAt),
+    { path: ["tillage", "at"], message: "This can't be after the end date" },
+  )
+  .refine(
+    (data) =>
+      !data.fertilizer || dayOf(data.fertilizer.at) <= dayOf(data.finishedAt),
+    { path: ["fertilizer", "at"], message: "This can't be after the end date" },
+  )
+  .refine(
+    (data) => !data.burning || dayOf(data.burning.at) <= dayOf(data.finishedAt),
+    { path: ["burning", "at"], message: "This can't be after the end date" },
+  );
 
 export type ClousureInput = z.infer<typeof clousureSchema>;

@@ -22,12 +22,12 @@ export const appendPhotos = (
 };
 
 // The farmer picks a day; the app picks the time. Same time for every date,
-// so the same day always compares as equal. Noon stays on the same UTC day for
-// anyone within 11 hours of UTC.
+// so the same day always compares as equal. The start of the day, because the
+// backend rejects future dates and a later hour of today may not have come yet.
 export const toRequestDate = (date: Date) => {
-  const noon = new Date(date);
-  noon.setHours(12, 0, 0, 0);
-  return noon.toISOString();
+  const startOfDay = new Date(date);
+  startOfDay.setHours(0, 0, 0, 0);
+  return startOfDay.toISOString();
 };
 
 export const toDetailArea = (rawArea: IRawDetailArea): IDetailArea => ({

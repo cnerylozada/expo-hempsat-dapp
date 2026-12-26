@@ -1,5 +1,6 @@
 import {
   BASELINE_EVENTS,
+  burnMaterialOptions,
   tillageTimesOptions,
   type BaselineEvent,
 } from "@/components/practices/register-practice/mulching/models";
@@ -73,6 +74,7 @@ export const SinceLastCheckInStep = ({
   });
   const events = useWatch({ control, name: "events" });
   const fertilizerType = useWatch({ control, name: "fertilizer.type" });
+  const burnMaterial = useWatch({ control, name: "burning.material" });
 
   // "None of these" excludes the rest. A group that opens starts on today, a
   // group that closes forgets its answers, so they are not sent.
@@ -82,23 +84,18 @@ export const SinceLastCheckInStep = ({
     onChange: (events: BaselineEvent[]) => void,
   ) => {
     const others = events.filter((e) => e !== event && e !== "none");
-    const next =
-      event === "none"
-        ? isOn
-          ? ["none" as const]
-          : []
-        : isOn
-          ? [...others, event]
-          : others;
-    onChange(next);
-
-    if (next.includes("tillage") && !events.includes("tillage"))
-      setValue("tillage.at", new Date());
-    if (next.includes("fertilizer") && !events.includes("fertilizer"))
-      setValue("fertilizer.at", new Date());
-
-    if (!next.includes("tillage")) setValue("tillage", undefined);
-    if (!next.includes("fertilizer")) setValue("fertilizer", undefined);
+    if (event === "none") {
+      onChange(isOn ? ["none"] : []);
+      setValue("tillage", undefined);
+      setValue("fertilizer", undefined);
+      setValue("burning", undefined);
+    } else if (isOn) {
+      onChange([...others, event]);
+      setValue(`${event}.at`, new Date());
+    } else {
+      onChange(others);
+      setValue(event, undefined);
+    }
   };
 
   return (
@@ -141,12 +138,13 @@ export const SinceLastCheckInStep = ({
           <Controller
             control={control}
             name="tillage.at"
-            render={({ field: { value, onChange } }) => (
+            render={({ field: { value, onChange }, fieldState }) => (
               <AppDateInput
                 label="When?"
                 value={value ?? new Date()}
                 onChange={onChange}
                 maximumDate={new Date()}
+                errorMessage={fieldState.error?.message}
               />
             )}
           />
@@ -184,12 +182,13 @@ export const SinceLastCheckInStep = ({
           <Controller
             control={control}
             name="fertilizer.at"
-            render={({ field: { value, onChange } }) => (
+            render={({ field: { value, onChange }, fieldState }) => (
               <AppDateInput
                 label="When?"
                 value={value ?? new Date()}
                 onChange={onChange}
                 maximumDate={new Date()}
+                errorMessage={fieldState.error?.message}
               />
             )}
           />
@@ -201,11 +200,7 @@ export const SinceLastCheckInStep = ({
                 label="Which one?"
                 options={fertilizerTypeOptions}
                 value={value}
-                onChange={(next) => {
-                  onChange(next);
-                  // The backend takes a product name only for "other".
-                  if (next !== "other") setValue("fertilizer.other", undefined);
-                }}
+                onChange={onChange}
                 errorMessage={fieldState.error?.message}
               />
             )}
@@ -242,6 +237,71 @@ export const SinceLastCheckInStep = ({
                 value={value}
                 onChange={onChange}
                 onBlur={onBlur}
+                errorMessage={fieldState.error?.message}
+              />
+            )}
+          />
+        </EventCard>
+      )}
+
+      {events.includes("burning") && (
+        <EventCard title={BASELINE_EVENTS.burning}>
+          <Controller
+            control={control}
+            name="burning.at"
+            render={({ field: { value, onChange }, fieldState }) => (
+              <AppDateInput
+                label="When?"
+                value={value ?? new Date()}
+                onChange={onChange}
+                maximumDate={new Date()}
+                errorMessage={fieldState.error?.message}
+              />
+            )}
+          />
+          <Controller
+            control={control}
+            name="burning.material"
+            render={({ field: { value, onChange }, fieldState }) => (
+              <AppChipGroup
+                label="What did you burn?"
+                options={burnMaterialOptions}
+                value={value}
+                onChange={onChange}
+                errorMessage={fieldState.error?.message}
+              />
+            )}
+          />
+          {burnMaterial === "other" && (
+            <FollowUpFields>
+              <Controller
+                control={control}
+                name="burning.other"
+                render={({
+                  field: { value, onChange, onBlur },
+                  fieldState,
+                }) => (
+                  <AppTextInput
+                    label="What was it?"
+                    placeholder="e.g. Banana leaves"
+                    value={value ?? ""}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                    errorMessage={fieldState.error?.message}
+                  />
+                )}
+              />
+            </FollowUpFields>
+          )}
+          <Controller
+            control={control}
+            name="burning.area"
+            render={({ field: { value, onChange }, fieldState }) => (
+              <AppChipGroup
+                label="How much of the area?"
+                options={coverageOptions}
+                value={value}
+                onChange={onChange}
                 errorMessage={fieldState.error?.message}
               />
             )}

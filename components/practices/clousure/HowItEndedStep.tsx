@@ -2,8 +2,8 @@ import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppDateInput } from "@/components/shared/AppDateInput";
 import { AppNumberInput } from "@/components/shared/AppNumberInput";
 import { AppRadioGroup } from "@/components/shared/AppRadioGroup";
+import { FollowUpFields } from "@/components/shared/FollowUpFields";
 import { fromYesNo, toYesNo, yesNoOptions } from "@/components/shared/models";
-import { Text } from "@/components/ui/text";
 import {
   Control,
   Controller,
@@ -53,11 +53,7 @@ export const HowItEndedStep = ({ control, setValue }: HowItEndedStepProps) => {
         )}
       />
 
-      <View className="gap-4 rounded-xl border border-border bg-card p-4">
-        <Text size="sm" bold className="uppercase text-muted-foreground">
-          Harvest
-        </Text>
-
+      <View className="gap-3">
         <Controller
           control={control}
           name="harvested"
@@ -83,7 +79,7 @@ export const HowItEndedStep = ({ control, setValue }: HowItEndedStepProps) => {
         />
 
         {harvested && (
-          <>
+          <FollowUpFields>
             <Controller
               control={control}
               name="harvestAt"
@@ -112,10 +108,7 @@ export const HowItEndedStep = ({ control, setValue }: HowItEndedStepProps) => {
                 />
               )}
             />
-            <Text size="sm" className="text-muted-foreground">
-              From this area only. Tonnes? Enter kg: 1.85 t = 1850 kg.
-            </Text>
-          </>
+          </FollowUpFields>
         )}
       </View>
     </View>
