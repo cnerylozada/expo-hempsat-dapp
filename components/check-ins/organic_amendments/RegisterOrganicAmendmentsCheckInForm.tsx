@@ -28,7 +28,21 @@ export type RegisterOrganicAmendmentsCheckInFormProps = {
   practiceId: string;
 };
 
-const STEPS = ["The area today", "Since last check-in", "Review"];
+const STEPS = [
+  {
+    label: "The area today",
+    description:
+      "Show how the area looks now. Take the photos from the same spots as last time.",
+  },
+  {
+    label: "Since last check-in",
+    description: "Other work you did on this area since then.",
+  },
+  {
+    label: "Review",
+    description: "Check your answers. Once saved, they can't be changed.",
+  },
+];
 
 // What each step validates before "Next" moves on. The last step has no fields.
 const STEP_FIELDS: (keyof RegisterOrganicAmendmentsCheckInInput)[][] = [

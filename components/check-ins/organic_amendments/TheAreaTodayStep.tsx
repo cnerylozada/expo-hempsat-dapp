@@ -18,7 +18,6 @@ import {
   yesNoOptions,
 } from "@/components/shared/models";
 import { PhotoListField } from "@/components/shared/PhotoListField";
-import { Text } from "@/components/ui/text";
 import {
   Control,
   Controller,
@@ -74,11 +73,6 @@ export const TheAreaTodayStep = ({
 
   return (
     <View className="gap-6">
-      <Text className="text-muted-foreground">
-        Show how the area looks now. Take the photos from the same spots as last
-        time.
-      </Text>
-
       <Controller
         control={control}
         name="checkedAt"

@@ -24,10 +24,23 @@ import {
 } from "./schemas";
 
 const STEPS = [
-  "Your crop",
-  "Compost or manure",
-  "Since your baseline",
-  "Review",
+  {
+    label: "Your crop",
+    description:
+      "This practice runs for one crop season. You'll close it at harvest.",
+  },
+  {
+    label: "Compost or manure",
+    description: "What you applied, how much, and photos of it.",
+  },
+  {
+    label: "Since your baseline",
+    description: "Other work you did on this area since you registered it.",
+  },
+  {
+    label: "Review",
+    description: "Check your answers. Once saved, they can't be changed.",
+  },
 ];
 
 const STEP_FIELDS: (keyof RegisterOrganicAmendmentsInput)[][] = [

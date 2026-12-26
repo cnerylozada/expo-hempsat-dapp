@@ -9,6 +9,8 @@ export type MaterialState = "fresh_green" | "dry";
 
 export type MaterialSource = "this_farm" | "brought_in";
 
+export type BurnMaterial = "crop_residue" | "weeds_or_brush" | "other";
+
 // baselineEvents only decides which groups the form shows, it is not sent.
 export type CreateMulchingInput = Omit<RegisterPracticeInput, "baselineEvents">;
 

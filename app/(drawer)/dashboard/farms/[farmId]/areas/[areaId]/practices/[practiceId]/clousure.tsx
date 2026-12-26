@@ -24,7 +24,21 @@ import {
   type ClousureInput,
 } from "@/components/practices/clousure/schemas";
 
-const STEPS = ["How it ended", "Since last check-in + photos", "Review & sign"];
+const STEPS = [
+  {
+    label: "How it ended",
+    description: "When and why it ended, and what you harvested.",
+  },
+  {
+    label: "Since last check-in",
+    description: "Other work you did since then, and your last photos.",
+  },
+  {
+    label: "Review & sign",
+    description:
+      "Once finished, it can't be changed and you can't add more check-ins.",
+  },
+];
 
 // What each step validates before "Next" moves on.
 const STEP_FIELDS: (keyof ClousureInput)[][] = [

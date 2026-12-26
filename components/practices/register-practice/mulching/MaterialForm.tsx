@@ -49,6 +49,7 @@ export const MaterialForm = ({
         render={({ field: { value, onChange } }) => (
           <AppDateInput
             label="Date applied"
+            description="The day you spread the mulch this season, before or after planting."
             value={value}
             onChange={onChange}
             maximumDate={new Date()}

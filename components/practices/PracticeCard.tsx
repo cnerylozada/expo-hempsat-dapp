@@ -40,47 +40,57 @@ export const PracticeCard = ({
 
   const content = (
     <>
-      <Box className="flex-row items-center justify-between">
-        <PracticeLabel name={practice.name} color={PRACTICE_COLORS[type]} />
+      {/* A tab stuck to the top right corner. On its own row, so a long name
+          never runs under it. */}
+      {isActive && (
+        <Box className="flex-row items-center gap-2 self-end rounded-bl-xl bg-primary px-3 py-1">
+          <Box className="h-2 w-2 rounded-full bg-primary-foreground" />
+          <Text size="xs" bold className="text-primary-foreground">
+            In progress
+          </Text>
+        </Box>
+      )}
 
-        {isActive && (
-          <Box className="flex-row items-center gap-2 rounded-full bg-primary/10 px-3 py-1">
-            <Box className="h-2 w-2 rounded-full bg-primary" />
-            <Text size="xs" bold className="text-primary">
-              In progress
+      <Box
+        className={`flex-row items-center gap-3 ${
+          isActive ? "px-4 pb-4 pt-2" : "p-4"
+        }`}
+      >
+        <Box className="flex-1 gap-3">
+          <PracticeLabel name={practice.name} color={PRACTICE_COLORS[type]} />
+
+          <Box className="gap-1">
+            <Text
+              size={isActive ? "2xl" : "xl"}
+              bold
+              className="text-foreground"
+            >
+              {crop}
+            </Text>
+            <Text size="sm" className="text-muted-foreground">
+              {period} · {tillage}
             </Text>
           </Box>
-        )}
-      </Box>
+        </Box>
 
-      <Box className="gap-1">
-        <Text size={isActive ? "2xl" : "xl"} bold className="text-foreground">
-          {crop}
-        </Text>
-        <Text size="sm" className="text-muted-foreground">
-          {period} · {tillage}
-        </Text>
+        {/* An active card already stands out with its tab and border. */}
+        {onPress && !isActive && (
+          <Icon as={ChevronRight} size="md" className="text-muted-foreground" />
+        )}
       </Box>
     </>
   );
 
   // An active card is highlighted; any card is pressable only when it has onPress.
-  const surface = `rounded-2xl border p-4 ${
+  const surface = `overflow-hidden rounded-2xl border ${
     isActive ? "border-primary bg-primary/10" : "border-border bg-card"
   }`;
 
-  if (!onPress) return <Box className={`gap-4 ${surface}`}>{content}</Box>;
+  if (!onPress) return <Box className={surface}>{content}</Box>;
 
   return (
-    <Pressable
-      onPress={onPress}
-      className={`flex-row items-center gap-3 active:opacity-70 ${surface}`}
-    >
-      <Box className="flex-1 gap-4">{content}</Box>
-      {/* An active card has its "In progress" pill on the right instead. */}
-      {!isActive && (
-        <Icon as={ChevronRight} size="md" className="text-muted-foreground" />
-      )}
+    <Pressable onPress={onPress} className={`active:opacity-70 ${surface}`}>
+      {content}
     </Pressable>
   );
 };

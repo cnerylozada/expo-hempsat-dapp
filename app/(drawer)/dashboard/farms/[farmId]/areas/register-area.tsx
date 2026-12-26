@@ -33,7 +33,21 @@ import { useFieldArray, useForm } from "react-hook-form";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const STEPS = ["Your land", "Today", "The last 3 years", "Review"];
+const STEPS = [
+  {
+    label: "Your land",
+    description: "Name this area, add photos and mark its boundary.",
+  },
+  {
+    label: "Today",
+    description: "How you work this land now and what you grow on it.",
+  },
+  {
+    label: "The last 3 years",
+    description: "What you usually did here. Think of a normal year.",
+  },
+  { label: "Review", description: "Check your answers before you save." },
+];
 
 // What each step validates before "Next" moves on. The last step has no
 // fields: saving validates the whole form.

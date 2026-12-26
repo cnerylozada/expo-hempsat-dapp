@@ -1,12 +1,12 @@
-import { FERTILIZER_TYPES } from "@/components/shared/models";
-import { COVERAGE_LEVELS } from "@/components/shared/models";
+import { CardContainer } from "@/components/shared/CardContainer";
 import { FieldRow } from "@/components/shared/FieldRow";
+import { COVERAGE_LEVELS, FERTILIZER_TYPES } from "@/components/shared/models";
 import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
 import { CROPS } from "@/server/models/farms";
-import { View } from "react-native";
 import {
   BASELINE_EVENTS,
+  BURN_MATERIALS,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MULCH_MATERIALS,
@@ -18,8 +18,8 @@ export const ReviewAndSignStep = ({
 }: {
   values: RegisterPracticeInput;
 }) => (
-  <View className="gap-6">
-    <Box className="gap-3 rounded-xl border border-border bg-card p-4">
+  <CardContainer>
+    <Box className="gap-3 p-4">
       <FieldRow label="Crop" value={CROPS[values.crop]} />
       <FieldRow
         label="Planted"
@@ -59,6 +59,16 @@ export const ReviewAndSignStep = ({
           }, ${values.fertilizer.amountInKg} kg`}
         />
       )}
+      {values.burning && (
+        <FieldRow
+          label={BASELINE_EVENTS.burning}
+          value={`${
+            values.burning.material === "other"
+              ? values.burning.other
+              : BURN_MATERIALS[values.burning.material]
+          }, ${COVERAGE_LEVELS[values.burning.area]}`}
+        />
+      )}
     </Box>
-  </View>
+  </CardContainer>
 );

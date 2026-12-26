@@ -13,6 +13,7 @@ import { useState } from "react";
 
 export type AppDateInputProps = {
   label: string;
+  description?: string;
   value: Date;
   onChange: (value: Date) => void;
   /** Dates after this one can't be picked. */
@@ -24,6 +25,7 @@ export type AppDateInputProps = {
 // component on both platforms.
 export function AppDateInput({
   label,
+  description,
   value,
   onChange,
   maximumDate,
@@ -36,6 +38,12 @@ export function AppDateInput({
       <FormControlLabel className="mb-0">
         <FormControlLabelText>{label}</FormControlLabelText>
       </FormControlLabel>
+
+      {description && (
+        <Text size="sm" className="text-muted-foreground">
+          {description}
+        </Text>
+      )}
 
       <Pressable
         onPress={() => setShowPicker(true)}

@@ -1,5 +1,7 @@
-import { fertilizerTypeOptions } from "@/components/shared/models";
-import { coverageOptions } from "@/components/shared/models";
+import {
+  coverageOptions,
+  fertilizerTypeOptions,
+} from "@/components/shared/models";
 import { AppCheckbox } from "@/components/shared/AppCheckbox";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppNumberInput } from "@/components/shared/AppNumberInput";
@@ -16,6 +18,7 @@ import { View } from "react-native";
 import {
   BASELINE_EVENTS,
   type BaselineEvent,
+  burnMaterialOptions,
   tillageTimesOptions,
 } from "./models";
 import type { RegisterPracticeInput } from "./schemas";
@@ -43,13 +46,16 @@ export const BaselineForm = ({
     else onChange(isOn ? [...others, event] : others);
 
     if (event === "none" ? isOn : !isOn) {
-      const closed = event === "none" ? ["tillage", "fertilizer"] : [event];
+      const closed =
+        event === "none" ? ["tillage", "fertilizer", "burning"] : [event];
       if (closed.includes("tillage")) setValue("tillage", undefined);
       if (closed.includes("fertilizer")) setValue("fertilizer", undefined);
+      if (closed.includes("burning")) setValue("burning", undefined);
     }
   };
 
   const fertilizerType = useWatch({ control, name: "fertilizer.type" });
+  const burnMaterial = useWatch({ control, name: "burning.material" });
 
   return (
     <View className="gap-6">
@@ -174,6 +180,62 @@ export const BaselineForm = ({
                 value={value}
                 onChange={onChange}
                 onBlur={onBlur}
+                errorMessage={error?.message}
+              />
+            )}
+          />
+        </FollowUpFields>
+      )}
+
+      {events.includes("burning") && (
+        <FollowUpFields>
+          <Text bold className="uppercase text-primary">
+            {BASELINE_EVENTS.burning}
+          </Text>
+
+          <Controller
+            control={control}
+            name="burning.material"
+            render={({ field: { value, onChange }, fieldState: { error } }) => (
+              <AppChipGroup
+                label="What did you burn?"
+                options={burnMaterialOptions}
+                value={value}
+                onChange={onChange}
+                errorMessage={error?.message}
+              />
+            )}
+          />
+          {burnMaterial === "other" && (
+            <FollowUpFields>
+              <Controller
+                control={control}
+                name="burning.other"
+                render={({
+                  field: { value, onChange, onBlur },
+                  fieldState: { error },
+                }) => (
+                  <AppTextInput
+                    label="What was it?"
+                    placeholder="e.g. Banana leaves"
+                    value={value ?? ""}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                    errorMessage={error?.message}
+                  />
+                )}
+              />
+            </FollowUpFields>
+          )}
+          <Controller
+            control={control}
+            name="burning.area"
+            render={({ field: { value, onChange }, fieldState: { error } }) => (
+              <AppChipGroup
+                label="How much of the area?"
+                options={coverageOptions}
+                value={value}
+                onChange={onChange}
                 errorMessage={error?.message}
               />
             )}

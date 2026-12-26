@@ -113,11 +113,7 @@ export default function ValidateIDCardScreen() {
         </View>
       )}
 
-      {status === "approved" && (
-        <View>
-          <Text>Verified! Check the console.</Text>
-        </View>
-      )}
+      {status === "approved" && <Text>Verified! Check the console.</Text>}
     </View>
   );
 }

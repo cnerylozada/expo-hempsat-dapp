@@ -3,24 +3,20 @@ import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 
 export type StepperProps = {
-  steps: string[]; // one label per step
+  // The description tells the farmer what the step is about.
+  steps: { label: string; description: string }[];
   currentStep: number; // zero-based index of the active step
   onStepPress?: (index: number) => void;
 };
 
 export const Stepper = ({ steps, currentStep, onStepPress }: StepperProps) => (
   <Box className="gap-2">
-    <Box className="flex-row items-center justify-between gap-3">
-      <Text bold className="text-primary">
-        Step {currentStep + 1} of {steps.length}
-      </Text>
-      <Text className="shrink text-muted-foreground" numberOfLines={1}>
-        {steps[currentStep]}
-      </Text>
-    </Box>
+    <Text size="sm" className="text-muted-foreground">
+      Step {currentStep + 1} of {steps.length}
+    </Text>
 
     <Box className="flex-row gap-2">
-      {steps.map((label, index) => {
+      {steps.map(({ label }, index) => {
         const isDone = index < currentStep;
         const bar = (
           <Box
@@ -47,6 +43,15 @@ export const Stepper = ({ steps, currentStep, onStepPress }: StepperProps) => (
           </Box>
         );
       })}
+    </Box>
+
+    <Box className="gap-1">
+      <Text size="lg" bold className="text-foreground">
+        {steps[currentStep].label}
+      </Text>
+      <Text size="sm" className="text-muted-foreground">
+        {steps[currentStep].description}
+      </Text>
     </Box>
   </Box>
 );

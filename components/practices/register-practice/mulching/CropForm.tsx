@@ -20,10 +20,6 @@ export const CropForm = ({
 }) => {
   return (
     <View className="gap-6">
-      <Text className="text-muted-foreground">
-        Mulching runs for one crop season. You&apos;ll close it at harvest.
-      </Text>
-
       <Controller
         control={control}
         name="crop"
@@ -62,6 +58,7 @@ export const CropForm = ({
               <FollowUpFields>
                 <AppDateInput
                   label="Planting date"
+                  description="The day you planted the crop you're growing now."
                   value={value}
                   onChange={onChange}
                   maximumDate={new Date()}

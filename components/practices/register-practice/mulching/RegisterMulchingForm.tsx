@@ -21,10 +21,23 @@ import { ReviewAndSignStep } from "./ReviewAndSignStep";
 import { registerPracticeSchema, type RegisterPracticeInput } from "./schemas";
 
 const STEPS = [
-  "Your crop",
-  "The mulch",
-  "Since your baseline",
-  "Review & sign",
+  {
+    label: "Your crop",
+    description:
+      "Mulching runs for one crop season. You'll close it at harvest.",
+  },
+  {
+    label: "The mulch",
+    description: "What you spread, how much, and photos of it.",
+  },
+  {
+    label: "Since your baseline",
+    description: "Other work you did on this area since you registered it.",
+  },
+  {
+    label: "Review & sign",
+    description: "Check your answers. Once saved, they can't be changed.",
+  },
 ];
 
 const STEP_FIELDS: (keyof RegisterPracticeInput)[][] = [
@@ -40,7 +53,7 @@ const STEP_FIELDS: (keyof RegisterPracticeInput)[][] = [
     "coverage",
     "photoList",
   ],
-  ["baselineEvents", "tillage", "fertilizer"],
+  ["baselineEvents", "tillage", "fertilizer", "burning"],
   [],
 ];
 

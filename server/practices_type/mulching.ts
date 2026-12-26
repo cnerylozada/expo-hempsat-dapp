@@ -73,7 +73,26 @@ export const registerMulchingPracticeInArea = async (
     formData.append("tillage", JSON.stringify(requestBody.tillage));
   }
   if (requestBody.fertilizer) {
-    formData.append("fertilizer", JSON.stringify(requestBody.fertilizer));
+    // The product name only goes with "other": the backend rejects it otherwise.
+    const { fertilizer } = requestBody;
+    formData.append(
+      "fertilizer",
+      JSON.stringify({
+        ...fertilizer,
+        other: fertilizer.type === "other" ? fertilizer.other : undefined,
+      }),
+    );
+  }
+  if (requestBody.burning) {
+    // Same as the fertilizer: "other" only says what it was for "other".
+    const { burning } = requestBody;
+    formData.append(
+      "burning",
+      JSON.stringify({
+        ...burning,
+        other: burning.material === "other" ? burning.other : undefined,
+      }),
+    );
   }
 
   appendPhotos(formData, "photoList", requestBody.photoList, "mulching");

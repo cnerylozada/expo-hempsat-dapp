@@ -1,5 +1,4 @@
-import { FERTILIZER_TYPES } from "@/components/shared/models";
-import { COVERAGE_LEVELS } from "@/components/shared/models";
+import { COVERAGE_LEVELS, FERTILIZER_TYPES } from "@/components/shared/models";
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
 import { CROPS, type Crop } from "@/server/models/farms";
 import {
@@ -7,6 +6,7 @@ import {
   type FertilizerType,
 } from "@/server/models/practices";
 import {
+  type BurnMaterial,
   type MaterialSource,
   type MaterialState,
   type MulchMaterial,
@@ -15,6 +15,7 @@ import { z } from "zod";
 import {
   BASELINE_EVENTS,
   type BaselineEvent,
+  BURN_MATERIALS,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MAX_MULCH_PHOTOS,
@@ -92,6 +93,24 @@ export const registerPracticeSchema = z
         ),
       })
       .optional(),
+    burning: z
+      .object({
+        material: z.enum(
+          Object.keys(BURN_MATERIALS) as [BurnMaterial, ...BurnMaterial[]],
+          { message: "What you burned is required" },
+        ),
+        other: z.string().optional(),
+        area: z.enum(
+          Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]],
+          { message: "How much of the area is required" },
+        ),
+      })
+      // Only "other" has to say what was burned.
+      .refine((data) => data.material !== "other" || !!data.other?.trim(), {
+        path: ["other"],
+        message: "Say what you burned",
+      })
+      .optional(),
   })
   // Only "other" has to say what the material was.
   .refine((data) => data.material !== "other" || !!data.materialOther?.trim(), {
@@ -105,6 +124,22 @@ export const registerPracticeSchema = z
       path: ["sourceDescription"],
       message: "Say where it came from",
     },
-  );
+  )
+  // A ticked event needs its answers. The error goes on its first question.
+  .refine((data) => !data.baselineEvents.includes("tillage") || data.tillage, {
+    path: ["tillage", "times"],
+    message: "How many times is required",
+  })
+  .refine(
+    (data) => !data.baselineEvents.includes("fertilizer") || data.fertilizer,
+    {
+      path: ["fertilizer", "type"],
+      message: "Which fertilizer is required",
+    },
+  )
+  .refine((data) => !data.baselineEvents.includes("burning") || data.burning, {
+    path: ["burning", "material"],
+    message: "What you burned is required",
+  });
 
 export type RegisterPracticeInput = z.infer<typeof registerPracticeSchema>;

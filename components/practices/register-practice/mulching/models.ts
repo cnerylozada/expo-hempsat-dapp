@@ -3,6 +3,7 @@ import {
   type TillageTimes,
 } from "@/components/shared/models";
 import type {
+  BurnMaterial,
   MaterialSource,
   MaterialState,
   MulchMaterial,
@@ -23,6 +24,12 @@ export const MATERIAL_STATES: Record<MaterialState, string> = {
 export const MATERIAL_SOURCES: Record<MaterialSource, string> = {
   this_farm: "This farm",
   brought_in: "Brought in",
+};
+
+export const BURN_MATERIALS: Record<BurnMaterial, string> = {
+  crop_residue: "Crop residue",
+  weeds_or_brush: "Weeds or brush",
+  other: "Other",
 };
 
 export const BASELINE_EVENTS = {
@@ -46,6 +53,10 @@ export const materialStateOptions = (
 export const materialSourceOptions = (
   Object.keys(MATERIAL_SOURCES) as MaterialSource[]
 ).map((value) => ({ value, label: MATERIAL_SOURCES[value] }));
+
+export const burnMaterialOptions = (
+  Object.keys(BURN_MATERIALS) as BurnMaterial[]
+).map((value) => ({ value, label: BURN_MATERIALS[value] }));
 
 // A mulch's "plowed or hoed" event means at least once: "None" is not here.
 export const tillageTimesOptions = allTillageTimesOptions.filter(
