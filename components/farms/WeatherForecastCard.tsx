@@ -18,7 +18,7 @@ export const WeatherForecastCard = ({
 
   return (
     <Box className="gap-4 rounded-xl border border-border bg-card p-4">
-      <Box className="flex-row items-center gap-4">
+      <Box className="flex-row items-center gap-3">
         <Box className="rounded-full bg-primary/10 p-4">
           <Icon as={todayWeather.icon} size="xl" className="text-primary" />
         </Box>

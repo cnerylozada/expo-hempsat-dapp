@@ -69,14 +69,14 @@ export const PracticeCard = ({
     isActive ? "border-primary bg-primary/10" : "border-border bg-card"
   }`;
 
-  if (!onPress) return <Box className={`gap-3 ${surface}`}>{content}</Box>;
+  if (!onPress) return <Box className={`gap-4 ${surface}`}>{content}</Box>;
 
   return (
     <Pressable
       onPress={onPress}
       className={`flex-row items-center gap-3 active:opacity-70 ${surface}`}
     >
-      <Box className="flex-1 gap-3">{content}</Box>
+      <Box className="flex-1 gap-4">{content}</Box>
       {/* An active card has its "In progress" pill on the right instead. */}
       {!isActive && (
         <Icon as={ChevronRight} size="md" className="text-muted-foreground" />

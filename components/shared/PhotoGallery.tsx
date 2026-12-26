@@ -62,7 +62,7 @@ export const PhotoGallery = ({ uris }: PhotoGalleryProps) => {
         visible={openIndex !== null}
         onRequestClose={() => setOpenIndex(null)}
         HeaderComponent={() => (
-          <Box className="items-end px-4 pt-2" style={{ paddingTop: top }}>
+          <Box className="items-end px-4" style={{ paddingTop: top }}>
             <Pressable
               onPress={() => setOpenIndex(null)}
               accessibilityRole="button"

@@ -27,7 +27,7 @@ export const CheckInTimeline = ({ itemList }: CheckInTimelineProps) => (
       Check-ins
     </Text>
 
-    <Box className="rounded-2xl border border-border bg-card p-3">
+    <Box className="rounded-2xl border border-border bg-card p-4">
       {itemList.map((item, index) => {
         const isLast = index === itemList.length - 1;
 

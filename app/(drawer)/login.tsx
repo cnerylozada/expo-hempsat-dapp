@@ -48,7 +48,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <View className="flex-1 justify-center gap-4 px-6">
+    <View className="flex-1 justify-center gap-6 px-6">
       {error && (
         <StatusBanner
           theme="error"
@@ -79,7 +79,7 @@ export default function LoginScreen() {
         />
       )}
 
-      <Box className="gap-6 rounded-2xl border border-border bg-card p-6">
+      <Box className="gap-4 rounded-2xl border border-border bg-card p-4">
         <Box className="items-center gap-3">
           <Box className="h-14 w-14 items-center justify-center rounded-2xl bg-primary">
             <Icon as={Leaf} size="xl" className="text-primary-foreground" />

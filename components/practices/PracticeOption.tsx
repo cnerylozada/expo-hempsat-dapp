@@ -21,7 +21,7 @@ export const PracticeOption = ({
   onInfoPress,
 }: PracticeOptionProps) => (
   <Box
-    className={`flex-row items-center gap-4 rounded-2xl border p-4 ${
+    className={`flex-row items-center gap-3 rounded-2xl border p-4 ${
       selected ? "border-primary bg-primary/10" : "border-border bg-card"
     }`}
   >

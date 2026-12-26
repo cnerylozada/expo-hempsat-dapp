@@ -25,7 +25,7 @@ export const ReviewStep = ({
 }: {
   values: RegisterOrganicAmendmentsCheckInInput;
 }) => (
-  <View className="gap-4">
+  <View className="gap-6">
     <Text className="text-muted-foreground">
       Once saved, this check-in can&apos;t be changed.
     </Text>

@@ -166,11 +166,9 @@ export default function CameraScreen() {
 
   if (!cameraPermission?.granted || !galleryPermissionResponse?.granted) {
     return (
-      <View className="flex-1 justify-center">
-        <View className="p-3 border rounded-md dark:border-border-info-dark">
-          <Text className="mb-2">
-            We need your permission to access your camera and gallery
-          </Text>
+      <View className="flex-1 justify-center p-6">
+        <View className="gap-4 p-4 border rounded-md dark:border-border-info-dark">
+          <Text>We need your permission to access your camera and gallery</Text>
           <AppButton
             onPress={onRequestAccess}
             text="Grant permission"

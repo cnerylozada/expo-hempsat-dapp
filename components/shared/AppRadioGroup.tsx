@@ -57,7 +57,7 @@ export function AppRadioGroup<T extends string>({
             <Radio
               key={option.value}
               value={option.value}
-              className={`items-center rounded-xl border p-4 ${
+              className={`items-center rounded-xl border p-3 ${
                 isSelected
                   ? "border-primary bg-primary/10"
                   : "border-border bg-card"

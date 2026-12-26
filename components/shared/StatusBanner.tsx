@@ -92,7 +92,7 @@ export function StatusBanner({
             accessibilityRole="button"
             className={
               action.label
-                ? `flex-row items-center gap-2 rounded-md px-2 py-1 ${surface}`
+                ? `flex-row items-center gap-2 rounded-md px-3 py-1 ${surface}`
                 : undefined
             }
           >

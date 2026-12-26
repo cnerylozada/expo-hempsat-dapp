@@ -109,7 +109,7 @@ export default function DashboardScreen() {
     // the sheet can live in different parts of the tree and still share state.
     <BottomSheet ref={bottomSheetRef}>
       <ScreenLayout>
-        <View className="gap-y-6">
+        <View className="gap-6">
           <WalletAccount />
 
           {isError && (

@@ -54,37 +54,39 @@ export const BaselineForm = ({
   const fertilizerType = useWatch({ control, name: "fertilizer.type" });
 
   return (
-    <View className="gap-4">
-      <View className="gap-1">
-        <Text bold>Did any of these happen?</Text>
-        <Text size="sm" className="text-muted-foreground">
-          Tap all that apply.
-        </Text>
-      </View>
+    <View className="gap-6">
+      <View className="gap-3">
+        <View className="gap-1">
+          <Text bold>Did any of these happen?</Text>
+          <Text size="sm" className="text-muted-foreground">
+            Tap all that apply.
+          </Text>
+        </View>
 
-      <Controller
-        control={control}
-        name="baselineEvents"
-        render={({ field: { onChange }, fieldState: { error } }) => (
-          <View className="gap-1">
-            <View className="flex-row flex-wrap gap-3">
-              {EVENT_KEYS.map((event) => (
-                <AppCheckbox
-                  key={event}
-                  label={BASELINE_EVENTS[event]}
-                  value={events.includes(event)}
-                  onChange={(isOn) => toggle(event, isOn, onChange)}
-                />
-              ))}
+        <Controller
+          control={control}
+          name="baselineEvents"
+          render={({ field: { onChange }, fieldState: { error } }) => (
+            <View className="gap-1">
+              <View className="flex-row flex-wrap gap-3">
+                {EVENT_KEYS.map((event) => (
+                  <AppCheckbox
+                    key={event}
+                    label={BASELINE_EVENTS[event]}
+                    value={events.includes(event)}
+                    onChange={(isOn) => toggle(event, isOn, onChange)}
+                  />
+                ))}
+              </View>
+              {error?.message && (
+                <Text className="text-xs font-body text-destructive">
+                  {error.message}
+                </Text>
+              )}
             </View>
-            {error?.message && (
-              <Text className="text-xs font-body text-destructive">
-                {error.message}
-              </Text>
-            )}
-          </View>
-        )}
-      />
+          )}
+        />
+      </View>
 
       {events.includes("tillage") && (
         <FollowUpFields>

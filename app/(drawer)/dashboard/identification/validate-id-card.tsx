@@ -95,10 +95,8 @@ export default function ValidateIDCardScreen() {
   if (data?.inquiryId) return <Redirect href="/(drawer)/dashboard" />;
 
   return (
-    <View>
-      <View className="mb-6">
-        <InstructionsCard title="Before you start" items={tips} />
-      </View>
+    <View className="gap-6">
+      <InstructionsCard title="Before you start" items={tips} />
 
       {status === "idle" && (
         <AppButton

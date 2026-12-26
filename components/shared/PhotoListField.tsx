@@ -50,7 +50,7 @@ export function PhotoListField({
         ]}
       />
 
-      <Box className="gap-4">
+      <Box className="gap-3">
         {photoList.map((photo, index) => {
           const photoError = errors?.[index];
           const messages = [

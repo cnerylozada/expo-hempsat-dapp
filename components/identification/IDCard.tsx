@@ -41,7 +41,7 @@ export const IDCard = ({ imageUri, name, lastName, idNumber }: IDCardProps) => {
           )}
         </Box>
 
-        <Box className="flex-1 gap-2">
+        <Box className="flex-1 gap-3">
           <FieldRow label="Name" value={name} emphasis />
           <FieldRow label="Surname" value={lastName} emphasis />
           <FieldRow label="ID Number" value={idNumber} />

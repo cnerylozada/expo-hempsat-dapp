@@ -46,8 +46,8 @@ export const AreaCard = ({
       }}
     >
       <CardContainer size="sm">
-        <Box className="gap-3 p-4">
-          <Box className="flex-row items-center gap-4">
+        <Box className="gap-4 p-4">
+          <Box className="flex-row items-center gap-3">
             <Box className="rounded-full bg-primary/10 p-3">
               <Icon as={Leaf} size="lg" className="text-primary" />
             </Box>

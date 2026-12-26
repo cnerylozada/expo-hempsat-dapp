@@ -10,7 +10,7 @@ export type StepperProps = {
 
 export const Stepper = ({ steps, currentStep, onStepPress }: StepperProps) => (
   <Box className="gap-2">
-    <Box className="flex-row items-center justify-between gap-4">
+    <Box className="flex-row items-center justify-between gap-3">
       <Text bold className="text-primary">
         Step {currentStep + 1} of {steps.length}
       </Text>

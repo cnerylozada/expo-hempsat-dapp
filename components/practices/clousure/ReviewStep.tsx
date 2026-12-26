@@ -14,7 +14,7 @@ import type { ClousureInput } from "./schemas";
 
 // Step 3, "Review & sign": everything the farmer answered, before finishing.
 export const ReviewStep = ({ values }: { values: ClousureInput }) => (
-  <View className="gap-4">
+  <View className="gap-6">
     <Text className="text-muted-foreground">
       Once finished, this practice can&apos;t be changed and you can&apos;t add
       more check-ins.

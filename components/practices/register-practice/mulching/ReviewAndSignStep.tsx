@@ -18,7 +18,7 @@ export const ReviewAndSignStep = ({
 }: {
   values: RegisterPracticeInput;
 }) => (
-  <View className="gap-4">
+  <View className="gap-6">
     <Box className="gap-3 rounded-xl border border-border bg-card p-4">
       <FieldRow label="Crop" value={CROPS[values.crop]} />
       <FieldRow

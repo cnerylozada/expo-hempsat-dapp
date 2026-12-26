@@ -21,7 +21,7 @@ export function InstructionsCard({
 }: InstructionsCardProps) {
   return (
     <CardContainer>
-      <Box className="gap-3 p-4">
+      <Box className="gap-4 p-4">
         <Box className="flex-row items-center gap-2">
           <Icon as={icon} size="md" className="text-primary" />
           <Text bold className="text-foreground">

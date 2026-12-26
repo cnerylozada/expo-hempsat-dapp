@@ -26,7 +26,7 @@ export const FarmCard = ({ farmItem }: { farmItem: IFarm }) => {
           className="h-40 w-full"
         />
 
-        <Box className="gap-2 p-4">
+        <Box className="gap-3 p-4">
           <FieldRow label="Name" value={name} emphasis truncate />
           <FieldRow label="Parcel ID" value={parcelId} emphasis />
           <FieldRow label="Address" value={address} truncate />
