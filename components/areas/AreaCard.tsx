@@ -1,4 +1,14 @@
+import { CardContainer } from "@/components/shared/CardContainer";
+import {
+  formatArea,
+  formatDate,
+  polygonAreaInSquareMeters,
+} from "@/components/shared/utils";
+import { Box } from "@/components/ui/box";
 import { Icon } from "@/components/ui/icon";
+import { Text } from "@/components/ui/text";
+import { IAreaSummary } from "@/server/models/areas";
+import { Link } from "expo-router";
 import {
   Calendar,
   ChevronRight,
@@ -6,16 +16,6 @@ import {
   Maximize,
   type LucideIcon,
 } from "lucide-react-native";
-import {
-  formatArea,
-  formatDate,
-  polygonAreaInSquareMeters,
-} from "@/components/shared/utils";
-import { CardContainer } from "@/components/shared/CardContainer";
-import { Box } from "@/components/ui/box";
-import { Text } from "@/components/ui/text";
-import { IAreaSummary } from "@/server/models/areas";
-import { Link } from "expo-router";
 
 const Stat = ({ icon, text }: { icon: LucideIcon; text: string }) => (
   <Box className="flex-row items-center gap-2 rounded-full bg-muted px-3 py-1">
@@ -45,7 +45,7 @@ export const AreaCard = ({
         params: { farmId, areaId: id },
       }}
     >
-      <CardContainer>
+      <CardContainer size="sm">
         <Box className="gap-3 p-4">
           <Box className="flex-row items-center gap-4">
             <Box className="rounded-full bg-primary/10 p-3">

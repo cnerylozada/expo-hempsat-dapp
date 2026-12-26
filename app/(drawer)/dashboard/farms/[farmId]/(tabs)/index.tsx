@@ -1,4 +1,3 @@
-import { CirclePlus, Flower, RefreshCw } from "lucide-react-native";
 import { AreaCard } from "@/components/areas/AreaCard";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { FarmBoundaryViewer } from "@/components/farms/FarmBoundaryViewer";
@@ -12,6 +11,7 @@ import { useAuth } from "@/providers/AuthProvider";
 import { getAreaListByFarmId } from "@/server/areas";
 import { getMyFarmById } from "@/server/farms";
 import { Link, useGlobalSearchParams, useNavigation } from "expo-router";
+import { CirclePlus, Flower, RefreshCw } from "lucide-react-native";
 import { useEffect } from "react";
 import { FlatList, View } from "react-native";
 
@@ -59,7 +59,7 @@ export default function MyFarm() {
   return (
     <View className="flex-1 gap-6">
       <View className="gap-3">
-        <SectionTitle title="MyFarm" icon={Flower} />
+        <SectionTitle title="My Farm" icon={Flower} />
 
         {isFarmError ? (
           <StatusBanner

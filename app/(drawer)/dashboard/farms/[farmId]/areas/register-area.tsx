@@ -20,8 +20,10 @@ import {
   updateAreaSignature,
 } from "@/server/areas";
 import { CreateAreaInput } from "@/server/models/areas";
-import { getCanonicalHash, prepareRecordTx } from "@/server/traceability";
-import { sha256HexOfPhoto } from "@/server/utils";
+import {
+  getNewRowCanonicalHash,
+  prepareRecordHashTx,
+} from "@/server/traceability";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -114,20 +116,16 @@ export default function RegisterAreaForm() {
       resetUserOpStep();
       const newArea = await registerAreaInFarm(token, farmId, data);
 
-      // Hash the original photos (the ones uploaded), not the stored copies.
-      const imageHashes = await Promise.all(
-        data.photoList.map((photo) => sha256HexOfPhoto(photo.uri)),
-      );
-      const canonicalHash = await getCanonicalHash(
+      const canonicalHash = await getNewRowCanonicalHash(
         "areas",
         newArea,
-        imageHashes,
+        data.photoList,
       );
 
       // Record the area's hash on chain, keyed by its id. Without
       // sponsorship the smart account pays its own gas.
       const recordTxHash = await sendUserOp([
-        prepareRecordTx(newArea.id, canonicalHash),
+        prepareRecordHashTx(newArea.id, canonicalHash),
       ]);
 
       await updateAreaSignature(token, farmId, newArea.id, {

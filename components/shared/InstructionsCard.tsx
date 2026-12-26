@@ -1,5 +1,6 @@
 import { Icon } from "@/components/ui/icon";
 import { Info, type LucideIcon } from "lucide-react-native";
+import { CardContainer } from "@/components/shared/CardContainer";
 import { ReasonRow, type ReasonRowProps } from "@/components/shared/ReasonRow";
 import { Box } from "@/components/ui/box";
 import { Text } from "@/components/ui/text";
@@ -19,32 +20,34 @@ export function InstructionsCard({
   icon = Info,
 }: InstructionsCardProps) {
   return (
-    <Box className="gap-3 rounded-xl border border-border bg-card p-4">
-      <Box className="flex-row items-center gap-2">
-        <Icon as={icon} size="md" className="text-primary" />
-        <Text bold className="text-foreground">
-          {title}
-        </Text>
-      </Box>
+    <CardContainer>
+      <Box className="gap-3 p-4">
+        <Box className="flex-row items-center gap-2">
+          <Icon as={icon} size="md" className="text-primary" />
+          <Text bold className="text-foreground">
+            {title}
+          </Text>
+        </Box>
 
-      <Box className="gap-3">
-        {items.map((item, index) =>
-          typeof item !== "string" ? (
-            <ReasonRow key={index} {...item} />
-          ) : (
-            <Box key={index} className="flex-row items-start gap-3">
-              <Box className="h-5 w-5 items-center justify-center rounded-full bg-muted">
-                <Text size="xs" bold className="text-muted-foreground">
-                  {index + 1}
+        <Box className="gap-3">
+          {items.map((item, index) =>
+            typeof item !== "string" ? (
+              <ReasonRow key={index} {...item} />
+            ) : (
+              <Box key={index} className="flex-row items-start gap-3">
+                <Box className="h-5 w-5 items-center justify-center rounded-full bg-muted">
+                  <Text size="xs" bold className="text-muted-foreground">
+                    {index + 1}
+                  </Text>
+                </Box>
+                <Text size="sm" className="flex-1 text-muted-foreground">
+                  {item}
                 </Text>
               </Box>
-              <Text size="sm" className="flex-1 text-muted-foreground">
-                {item}
-              </Text>
-            </Box>
-          ),
-        )}
+            ),
+          )}
+        </Box>
       </Box>
-    </Box>
+    </CardContainer>
   );
 }

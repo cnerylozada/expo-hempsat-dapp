@@ -1,5 +1,3 @@
-import { Icon } from "@/components/ui/icon";
-import { ChevronRight, CircleHelp, ShieldCheck } from "lucide-react-native";
 import { PracticeInfoSheet } from "@/components/practices/PracticeInfoSheet";
 import { PracticeOption } from "@/components/practices/PracticeOption";
 import {
@@ -14,10 +12,12 @@ import { FlowProgress } from "@/components/shared/FlowProgress";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { BottomSheet, BottomSheetRef } from "@/components/ui/bottomsheet";
+import { Icon } from "@/components/ui/icon";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 import type { PracticeType } from "@/server/models/practices";
 import { router, useLocalSearchParams } from "expo-router";
+import { ChevronRight, CircleHelp, ShieldCheck } from "lucide-react-native";
 import { useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -81,10 +81,10 @@ export default function RegisterPracticeSummary() {
             accessibilityRole="button"
             className="flex-row items-center justify-center gap-2 active:opacity-70"
           >
-            <Icon as={CircleHelp} size="lg" className="text-primary" />
             <Text bold size="lg" className="text-primary">
               Why these {PRACTICES.length} practices?
             </Text>
+            <Icon as={CircleHelp} size="lg" className="text-primary" />
           </Pressable>
 
           <InstructionsCard

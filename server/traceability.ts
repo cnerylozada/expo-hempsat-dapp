@@ -1,6 +1,10 @@
 import { farmRecordsContract } from "@/libs/contracts";
 import { throwIfNotOk } from "@/server/http";
-import { getStoredPhotoHashes, toCamelCase } from "@/server/utils";
+import {
+  getStoredPhotoHashes,
+  sha256HexOfPhoto,
+  toCamelCase,
+} from "@/server/utils";
 import { type Hex, prepareContractCall, readContract } from "thirdweb";
 import { keccak256, padHex, stringToBytes } from "thirdweb/utils";
 
@@ -50,7 +54,7 @@ const buildCanonicalJson = (
 };
 
 // keccak256 of the row shaped by its table's template: what goes on chain.
-export const getCanonicalHash = async (
+const getCanonicalHash = async (
   tableName: string,
   row: object,
   imageHashes?: string[],
@@ -62,12 +66,25 @@ export const getCanonicalHash = async (
   return keccak256(stringToBytes(canonicalJson));
 };
 
+// The hash to record for a row that was just saved. Uses the original photos
+// (the ones uploaded), not the stored copies.
+export const getNewRowCanonicalHash = async (
+  tableName: string,
+  row: object,
+  photoList: { uri: string }[] = [],
+) => {
+  const imageHashes = await Promise.all(
+    photoList.map((photo) => sha256HexOfPhoto(photo.uri)),
+  );
+  return getCanonicalHash(tableName, row, imageHashes);
+};
+
 // A row's uuid as the bytes32 recordId the contract keys records by.
 const uuidToRecordId = (uuid: string) =>
   padHex(`0x${uuid.replaceAll("-", "")}`, { dir: "right", size: 32 });
 
 // The transaction that records a row's hash on chain, keyed by the row's id.
-export const prepareRecordTx = (id: string, canonicalHash: Hex) =>
+export const prepareRecordHashTx = (id: string, canonicalHash: Hex) =>
   prepareContractCall({
     contract: farmRecordsContract,
     method: "function record(bytes32 recordId, bytes32 canonicalHash)",
@@ -76,7 +93,7 @@ export const prepareRecordTx = (id: string, canonicalHash: Hex) =>
 
 // Whether the hash matches the one the smart account recorded on chain for
 // this row. No account or a failed read counts as not verified.
-const verifyRecordOnChain = async (
+const isHashRecordedOnChain = async (
   smartAccount: string | undefined,
   id: string,
   canonicalHash: Hex,
@@ -92,7 +109,7 @@ const verifyRecordOnChain = async (
 };
 
 // Whether a row and its stored photos still match what was recorded on chain.
-export const verifyRow = async (
+export const verifyRowOnChain = async (
   smartAccount: string | undefined,
   tableName: string,
   row: { id: string },
@@ -100,5 +117,5 @@ export const verifyRow = async (
 ) => {
   const imageHashes = await getStoredPhotoHashes(photoList);
   const canonicalHash = await getCanonicalHash(tableName, row, imageHashes);
-  return verifyRecordOnChain(smartAccount, row.id, canonicalHash);
+  return isHashRecordedOnChain(smartAccount, row.id, canonicalHash);
 };

@@ -6,7 +6,7 @@ import {
   IRawAreaSummary,
   IRawDetailArea,
 } from "@/server/models/areas";
-import { verifyRow } from "@/server/traceability";
+import { verifyRowOnChain } from "@/server/traceability";
 import { appendPhotos, toDetailArea } from "@/server/utils";
 
 export const getAreaListByFarmId = async (
@@ -57,7 +57,7 @@ export const getAreaById = async (
     photoList: rawArea.photoList,
   };
 
-  const isVerified = await verifyRow(
+  const isVerified = await verifyRowOnChain(
     smartAccount,
     "areas",
     area,

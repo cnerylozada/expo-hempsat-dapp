@@ -1,8 +1,7 @@
-import { Icon } from "@/components/ui/icon";
-import { Leaf, X } from "lucide-react-native";
-import { PRACTICE_COLORS } from "@/components/shared/models";
+import { CardContainer } from "@/components/shared/CardContainer";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { InstructionsCard } from "@/components/shared/InstructionsCard";
+import { PRACTICE_COLORS } from "@/components/shared/models";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import {
   BottomSheetBackdrop,
@@ -11,8 +10,10 @@ import {
   BottomSheetPortal,
 } from "@/components/ui/bottomsheet";
 import { Box } from "@/components/ui/box";
+import { Icon } from "@/components/ui/icon";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
+import { Leaf, X } from "lucide-react-native";
 import { PracticeLabel } from "./PracticeLabel";
 import { PracticeInfo } from "./utils";
 
@@ -56,11 +57,13 @@ export const PracticeInfoSheet = ({
         />
 
         <SectionTitle title="What we'll ask you" />
-        <Box className="gap-3 rounded-xl border border-border bg-card p-4">
-          {practice.info.asks.map((ask) => (
-            <FieldRow key={ask.label} label={ask.label} value={ask.value} />
-          ))}
-        </Box>
+        <CardContainer size="sm">
+          <Box className="gap-3 p-4">
+            {practice.info.asks.map((ask) => (
+              <FieldRow key={ask.label} label={ask.label} value={ask.value} />
+            ))}
+          </Box>
+        </CardContainer>
       </BottomSheetContent>
     )}
   </BottomSheetPortal>
