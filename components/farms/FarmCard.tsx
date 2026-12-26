@@ -1,6 +1,6 @@
 import { FieldRow } from "@/components/shared/FieldRow";
+import { CardContainer } from "@/components/shared/CardContainer";
 import { Box } from "@/components/ui/box";
-import { Pressable } from "@/components/ui/pressable";
 import { IFarm } from "@/server/models/farms";
 import { Link } from "expo-router";
 import { Image } from "react-native";
@@ -19,7 +19,7 @@ export const FarmCard = ({ farmItem }: { farmItem: IFarm }) => {
         params: { farmId: id },
       }}
     >
-      <Pressable className="overflow-hidden rounded-xl border border-border bg-card active:opacity-70">
+      <CardContainer>
         <Image
           source={{ uri: PLACEHOLDER_IMAGE_URL }}
           resizeMode="cover"
@@ -32,7 +32,7 @@ export const FarmCard = ({ farmItem }: { farmItem: IFarm }) => {
           <FieldRow label="Address" value={address} truncate />
           <FieldRow label="Country" value={country} />
         </Box>
-      </Pressable>
+      </CardContainer>
     </Link>
   );
 };

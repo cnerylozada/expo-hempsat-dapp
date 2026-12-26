@@ -21,7 +21,7 @@ export const MapHeader = ({ title, onBack }: MapHeaderProps) => {
         onPress={onBack}
         className="absolute left-0 z-10 h-10 w-10 items-center justify-center rounded-full border border-border bg-background/75"
       >
-        <Icon as={ArrowLeft} size="lg" className="text-foreground" />
+        <Icon as={ArrowLeft} size="lg" color={"white"} />
       </TouchableOpacity>
 
       <View className="flex-row justify-center">

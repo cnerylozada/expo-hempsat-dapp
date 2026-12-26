@@ -13,18 +13,14 @@ import { Spinner } from "@/components/ui/spinner";
 import { Text } from "@/components/ui/text";
 import { Check, Circle, X } from "lucide-react-native";
 
-// What every save goes through: the request, the userOp, then the signature.
-export type SaveStep = "saving" | "hashing" | UserOpStep | "saving_signature";
+// What every save goes through: the request, then the userOp.
+type SaveStep = "saving" | UserOpStep;
 
 // In the order they run.
 const SAVE_STEPS: Record<SaveStep, string> = {
   saving: "Save data",
-  hashing: "Hash data",
-  building: "Build transaction",
   signing: "Sign transaction",
-  sending: "Send transaction",
   confirming: "Confirm on chain",
-  saving_signature: "Save signature",
 };
 
 export type SaveProgressModalProps = {

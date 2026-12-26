@@ -45,7 +45,8 @@ export function useCameraPhotos({
   );
 }
 
-export type UserOpStep = "building" | "signing" | "sending" | "confirming";
+// signing: build and sign the userOp. confirming: send it and wait for it.
+export type UserOpStep = "signing" | "confirming";
 
 // Builds a userOp for the given transactions, signs it with the admin wallet
 // and sends it to the bundler ourselves, instead of letting the smart wallet
@@ -63,7 +64,7 @@ export function useSendUserOp() {
     if (!adminAccount) throw new Error("Your wallet is not connected");
 
     // 1. Nonce, initCode (if the account isn't deployed yet), callData, gas.
-    setUserOpStep("building");
+    setUserOpStep("signing");
     const unsignedUserOp = await prepareUserOp({
       client: thirdwebClient,
       adminAccount,
@@ -72,7 +73,6 @@ export function useSendUserOp() {
     });
 
     // 2. The admin wallet signs the userOp hash.
-    setUserOpStep("signing");
     const signedUserOp = await signUserOp({
       client: thirdwebClient,
       adminAccount,
@@ -82,7 +82,7 @@ export function useSendUserOp() {
     });
 
     // 3. The bundler puts it on chain.
-    setUserOpStep("sending");
+    setUserOpStep("confirming");
     const userOpHash = await bundleUserOp({
       userOp: signedUserOp,
       options: {
@@ -93,7 +93,6 @@ export function useSendUserOp() {
     });
 
     // 4. Wait until it is mined.
-    setUserOpStep("confirming");
     const receipt = await waitForUserOpReceipt({
       client: thirdwebClient,
       chain: appChain,

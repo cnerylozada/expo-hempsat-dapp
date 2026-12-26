@@ -12,7 +12,7 @@ Flow: sign in with a wallet → verify identity (Persona) → register a **farm*
 
 Rules the app enforces or shows today. If one changes, change its zod schema or constant, not the screen.
 
-- **Identity.** A user is verified when `inquiry_id` is set (Persona, `validate-id-card`). Verified users see their ID card; the rest see `KycExplainer` ("Compliance", "Trust", "Access") and a "Please identify yourself" button. The app does **not** block farm registration without verification today; the copy only says verification unlocks it. Confirm with the backend before relying on either.
+- **Identity.** A user is verified when `inquiry_id` is set (Persona, `validate-id-card`). Everyone sees an `InstructionsCard` with the reasons ("Compliance", "Trust", "Access"). Verified users see their ID card; the rest see a "Please identify yourself" button. The app does **not** block farm registration without verification today; the copy only says verification unlocks it. Confirm with the backend before relying on either.
 - **Farm** (`registerFarmSchema`): name of 10+ characters, 1 to 3 title-deed photos (`MAX_TITLE_DEED_PHOTOS`), each at least 600×900 and portrait, a location, and a boundary of at least 3 points.
 - **Area** (`registerAreaSchema`): name 10+ characters, description 30+, a tillage practice (conventional / reduced / no-till / native-fallow) and a crop, 1 to 3 photos (`MAX_AREA_PHOTOS`, either orientation, at least 600×900), years and months already under the practice (months 0 to 11), a boundary of at least 3 points, and a wallet signature (`attestationSignature`) added by "Sign and save" right before the request.
 - **Crops:** hemp, maize, beans, potato, quinoa, coffee, cacao, fallow (`CROPS`).

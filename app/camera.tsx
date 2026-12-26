@@ -1,4 +1,12 @@
+import { AppButton } from "@/components/shared/AppButton";
 import { Icon } from "@/components/ui/icon";
+import { Text } from "@/components/ui/text";
+import { IPhotoItem, usePhoto } from "@/providers/PhotoProvider";
+import { CameraView, useCameraPermissions } from "expo-camera";
+import { getInfoAsync } from "expo-file-system/legacy";
+import { launchImageLibraryAsync } from "expo-image-picker";
+import { usePermissions } from "expo-media-library";
+import { useRouter } from "expo-router";
 import {
   ArrowLeft,
   CircleCheck,
@@ -7,14 +15,6 @@ import {
   Images,
   LockOpen,
 } from "lucide-react-native";
-import { AppButton } from "@/components/shared/AppButton";
-import { Text } from "@/components/ui/text";
-import { IPhotoItem, usePhoto } from "@/providers/PhotoProvider";
-import { CameraView, useCameraPermissions } from "expo-camera";
-import { getInfoAsync } from "expo-file-system/legacy";
-import { launchImageLibraryAsync } from "expo-image-picker";
-import { usePermissions } from "expo-media-library";
-import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { Alert, Image, TouchableOpacity, View } from "react-native";
 
@@ -25,7 +25,7 @@ const GoBackButton = () => {
       onPress={() => router.back()}
       className="absolute left-4 top-12 h-10 w-10 items-center justify-center rounded-full border border-border bg-background/75"
     >
-      <Icon as={ArrowLeft} size="lg" className="text-foreground" />
+      <Icon as={ArrowLeft} size="lg" color={"white"} />
     </TouchableOpacity>
   );
 };
@@ -56,8 +56,11 @@ const GalleryButton = () => {
 
   return (
     <View className="absolute left-4 bottom-20">
-      <TouchableOpacity onPress={onSelectImages}>
-        <Icon as={Images} size="xl" color={"white"} />
+      <TouchableOpacity
+        onPress={onSelectImages}
+        className="h-12 w-12 items-center justify-center rounded-full border border-border bg-background/75"
+      >
+        <Icon as={Images} size="lg" color={"white"} />
       </TouchableOpacity>
     </View>
   );
@@ -72,7 +75,7 @@ const ShutterButton = ({
     <View className="absolute bottom-20 left-1/2 -translate-x-1/2">
       <TouchableOpacity
         onPress={onTakePhoto}
-        className="bg-black/40 rounded-full"
+        className="h-12 w-12 items-center justify-center rounded-full border border-border bg-background/75"
       >
         <Icon as={CirclePlus} size="xl" color={"white"} />
       </TouchableOpacity>
@@ -91,7 +94,7 @@ const ConfirmPhotoButton = ({ photoTaken }: { photoTaken: IPhotoItem }) => {
           addPhoto(photoTaken);
           router.back();
         }}
-        className="bg-black/40 rounded-full"
+        className="h-12 w-12 items-center justify-center rounded-full border border-border bg-background/75"
       >
         <Icon as={CircleCheck} size="xl" color={"white"} />
       </TouchableOpacity>
@@ -102,7 +105,10 @@ const ConfirmPhotoButton = ({ photoTaken }: { photoTaken: IPhotoItem }) => {
 const DiscardPhotoButton = ({ onPress }: { onPress: () => void }) => {
   return (
     <View className="absolute bottom-20 right-4 items-center">
-      <TouchableOpacity onPress={onPress} className="bg-black/40 rounded-full">
+      <TouchableOpacity
+        onPress={onPress}
+        className="h-12 w-12 items-center justify-center rounded-full border border-border bg-background/75"
+      >
         <Icon as={CircleX} size="xl" color={"white"} />
       </TouchableOpacity>
     </View>

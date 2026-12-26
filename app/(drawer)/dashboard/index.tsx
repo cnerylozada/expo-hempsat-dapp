@@ -1,10 +1,11 @@
 import { useAuthedQuery } from "@/components/authedRequests";
 import { IdentityCardSheet } from "@/components/identification/IdentityCardSheet";
-import { KycExplainer } from "@/components/identification/KycExplainer";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { ScreenLayout } from "@/components/ScreenLayout";
 import { AppButton } from "@/components/shared/AppButton";
 import { InfoCard } from "@/components/shared/InfoCard";
+import { InstructionsCard } from "@/components/shared/InstructionsCard";
+import type { ReasonRowProps } from "@/components/shared/ReasonRow";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { BottomSheet, BottomSheetRef } from "@/components/ui/bottomsheet";
 import { queryKeys } from "@/libs/queryKeys";
@@ -17,7 +18,14 @@ import {
 import { useAuth } from "@/providers/AuthProvider";
 import { getMyUser } from "@/server/users";
 import { Link } from "expo-router";
-import { CreditCard, Fingerprint, Mail, RefreshCw } from "lucide-react-native";
+import {
+  CreditCard,
+  Fingerprint,
+  Key,
+  Mail,
+  RefreshCw,
+  ShieldCheck,
+} from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import {
@@ -26,6 +34,28 @@ import {
   useActiveWallet,
 } from "thirdweb/react";
 import { getUserEmail } from "thirdweb/wallets/in-app";
+
+// Why we ask for identity verification.
+const KYC_REASONS: ReasonRowProps[] = [
+  {
+    icon: ShieldCheck,
+    title: "Compliance",
+    description:
+      "Hemp farming is regulated — verifying who's behind each farm keeps the whole network compliant.",
+  },
+  {
+    icon: Fingerprint,
+    title: "Trust",
+    description:
+      "Buyers and partners can trust that every registered farm is tied to a real, verified person.",
+  },
+  {
+    icon: Key,
+    title: "Access",
+    description:
+      "Verification unlocks farm registration and the blockchain certificates tied to your wallet.",
+  },
+];
 
 const WalletAccount = () => {
   const wallet = useActiveWallet();
@@ -104,7 +134,10 @@ export default function DashboardScreen() {
               />
             ) : (
               <View className="gap-3">
-                <KycExplainer />
+                <InstructionsCard
+                  title="Why we ask for identity verification"
+                  items={KYC_REASONS}
+                />
 
                 <Link
                   href={"/(drawer)/dashboard/identification/validate-id-card"}

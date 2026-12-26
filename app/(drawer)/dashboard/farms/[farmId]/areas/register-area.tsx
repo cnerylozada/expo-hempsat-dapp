@@ -9,10 +9,7 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 import { ScreenLayout } from "@/components/ScreenLayout";
 import { AppButton } from "@/components/shared/AppButton";
 import { useCameraPhotos, useSendUserOp } from "@/components/shared/hooks";
-import {
-  SaveProgressModal,
-  type SaveStep,
-} from "@/components/shared/SaveProgressModal";
+import { SaveProgressModal } from "@/components/shared/SaveProgressModal";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Stepper } from "@/components/shared/Stepper";
 import { queryKeys } from "@/libs/queryKeys";
@@ -111,17 +108,13 @@ export default function RegisterAreaForm() {
   const isLast = stepIndex === STEPS.length - 1;
 
   const { sendUserOp, userOpStep, resetUserOpStep } = useSendUserOp();
-  // The save step that runs outside the userOp (save, hash, signature).
-  const [saveStep, setSaveStep] = useState<SaveStep>("saving");
 
   const mutation = useAuthedMutation({
     mutationFn: async (data: CreateAreaInput) => {
       resetUserOpStep();
-      setSaveStep("saving");
       const newArea = await registerAreaInFarm(token, farmId, data);
 
       // Hash the original photos (the ones uploaded), not the stored copies.
-      setSaveStep("hashing");
       const imageHashes = await Promise.all(
         data.photoList.map((photo) => sha256HexOfPhoto(photo.uri)),
       );
@@ -137,8 +130,6 @@ export default function RegisterAreaForm() {
         prepareRecordTx(newArea.id, canonicalHash),
       ]);
 
-      resetUserOpStep();
-      setSaveStep("saving_signature");
       await updateAreaSignature(token, farmId, newArea.id, {
         signature: recordTxHash,
       });
@@ -233,7 +224,7 @@ export default function RegisterAreaForm() {
 
       <SaveProgressModal
         isOpen={mutation.isPending}
-        currentStep={userOpStep ?? saveStep}
+        currentStep={userOpStep ?? "saving"}
       />
     </ScreenLayout>
   );

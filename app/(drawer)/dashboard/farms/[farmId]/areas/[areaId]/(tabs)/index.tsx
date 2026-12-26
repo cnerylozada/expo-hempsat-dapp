@@ -1,6 +1,7 @@
 import { Images, Leaf, RefreshCw } from "lucide-react-native";
 import { useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { CardContainer } from "@/components/shared/CardContainer";
 import { FieldRow } from "@/components/shared/FieldRow";
 import { TILLAGE_PRACTICES } from "@/components/shared/models";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
@@ -69,20 +70,25 @@ export default function AreaDetail() {
           <>
             {area.isVerified && <VerifiedOnChainBanner />}
 
-            <Box className="gap-3 rounded-xl border border-border bg-card p-4">
-              <FieldRow label="Name" value={area.name} emphasis />
-              <FieldRow label="Description" value={area.description} />
-              <FieldRow label="Crop" value={CROPS[area.crop]} />
-              <FieldRow
-                label="Tillage"
-                value={TILLAGE_PRACTICES[area.tillagePractice].label}
-              />
-              <FieldRow
-                label="Months practicing"
-                value={String(area.monthsUnderPractice)}
-              />
-              <FieldRow label="Registered" value={formatDate(area.createdAt)} />
-            </Box>
+            <CardContainer>
+              <Box className="gap-3 p-4">
+                <FieldRow label="Name" value={area.name} emphasis />
+                <FieldRow label="Description" value={area.description} />
+                <FieldRow label="Crop" value={CROPS[area.crop]} />
+                <FieldRow
+                  label="Tillage"
+                  value={TILLAGE_PRACTICES[area.tillagePractice].label}
+                />
+                <FieldRow
+                  label="Months practicing"
+                  value={String(area.monthsUnderPractice)}
+                />
+                <FieldRow
+                  label="Registered"
+                  value={formatDate(area.createdAt)}
+                />
+              </Box>
+            </CardContainer>
 
             {area.photoList.length > 0 && (
               <>

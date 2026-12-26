@@ -1,4 +1,5 @@
 import { FieldRow } from "@/components/shared/FieldRow";
+import { CardContainer } from "@/components/shared/CardContainer";
 import { Box } from "@/components/ui/box";
 import { Icon } from "@/components/ui/icon";
 import { CircleUser } from "lucide-react-native";
@@ -25,9 +26,7 @@ export const IDCard = ({ imageUri, name, lastName, idNumber }: IDCardProps) => {
   const showFallback = !imageUri || failedToLoad;
 
   return (
-    <Box className="overflow-hidden rounded-xl border border-border bg-card">
-      <Box className="h-1.5 bg-primary" />
-
+    <CardContainer>
       <Box className="flex-row gap-4 p-4">
         <Box className="h-36 w-28 items-center justify-center rounded-lg border border-border bg-muted">
           {showFallback ? (
@@ -42,12 +41,12 @@ export const IDCard = ({ imageUri, name, lastName, idNumber }: IDCardProps) => {
           )}
         </Box>
 
-        <Box className="flex-1 justify-center gap-2">
+        <Box className="flex-1 gap-2">
           <FieldRow label="Name" value={name} emphasis />
           <FieldRow label="Surname" value={lastName} emphasis />
           <FieldRow label="ID Number" value={idNumber} />
         </Box>
       </Box>
-    </Box>
+    </CardContainer>
   );
 };

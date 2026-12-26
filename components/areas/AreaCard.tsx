@@ -11,8 +11,8 @@ import {
   formatDate,
   polygonAreaInSquareMeters,
 } from "@/components/shared/utils";
+import { CardContainer } from "@/components/shared/CardContainer";
 import { Box } from "@/components/ui/box";
-import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 import { IAreaSummary } from "@/server/models/areas";
 import { Link } from "expo-router";
@@ -45,9 +45,7 @@ export const AreaCard = ({
         params: { farmId, areaId: id },
       }}
     >
-      <Pressable className="overflow-hidden rounded-xl border border-border bg-card active:opacity-70">
-        <Box className="h-1.5 bg-primary" />
-
+      <CardContainer>
         <Box className="gap-3 p-4">
           <Box className="flex-row items-center gap-4">
             <Box className="rounded-full bg-primary/10 p-3">
@@ -84,7 +82,7 @@ export const AreaCard = ({
             <Stat icon={Calendar} text={formatDate(createdAt)} />
           </Box>
         </Box>
-      </Pressable>
+      </CardContainer>
     </Link>
   );
 };
