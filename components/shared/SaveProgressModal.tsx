@@ -44,9 +44,12 @@ export function SaveProgressModal({
     <Modal isOpen={isOpen} onClose={() => {}}>
       <ModalBackdrop />
       <ModalContent>
-        <ModalHeader>
+        <ModalHeader className="flex-col items-start gap-1">
           <Text bold size="lg" className="text-foreground">
             Saving your data
+          </Text>
+          <Text size="sm" className="text-muted-foreground">
+            This can take a moment. Keep the app open, we do the rest.
           </Text>
         </ModalHeader>
 

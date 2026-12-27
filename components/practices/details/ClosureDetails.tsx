@@ -49,7 +49,7 @@ const EventRow = ({
 }) => (
   <Box className="flex-row items-center gap-3">
     <Box className="h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-      <Icon as={icon} size="sm" className="text-primary" />
+      <Icon as={icon} size="lg" className="text-primary" />
     </Box>
     <Box className="flex-1">
       <Text bold className="text-foreground">

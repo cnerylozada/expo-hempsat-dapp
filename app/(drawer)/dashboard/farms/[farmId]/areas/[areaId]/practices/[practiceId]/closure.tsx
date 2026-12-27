@@ -8,11 +8,20 @@ import {
   type ClosureInput,
 } from "@/components/practices/closure/schemas";
 import { AppButton } from "@/components/shared/AppButton";
+import { useSendUserOp } from "@/components/shared/hooks";
+import { SaveProgressModal } from "@/components/shared/SaveProgressModal";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Stepper } from "@/components/shared/Stepper";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import { registerClosureInPractice } from "@/server/practices";
+import {
+  registerClosureInPractice,
+  updateClosureSignature,
+} from "@/server/practices";
+import {
+  getNewRowCanonicalHash,
+  prepareRecordHashTx,
+} from "@/server/traceability";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -44,8 +53,7 @@ const STEP_FIELDS: (keyof ClosureInput)[][] = [
   [],
 ];
 
-// Where a farmer finishes a practice. No wallet signature yet: the design
-// for "sign" is not agreed.
+// Where a farmer finishes a practice.
 export default function Closure() {
   const { farmId, areaId, practiceId } = useLocalSearchParams<{
     farmId: string;
@@ -72,9 +80,34 @@ export default function Closure() {
     setStep(target);
   };
 
+  const { sendUserOp, userOpStep, resetUserOpStep } = useSendUserOp();
+
   const mutation = useAuthedMutation({
-    mutationFn: (data: ClosureInput) =>
-      registerClosureInPractice(token, areaId, practiceId, data),
+    mutationFn: async (data: ClosureInput) => {
+      resetUserOpStep();
+      const newClosure = await registerClosureInPractice(
+        token,
+        areaId,
+        practiceId,
+        data,
+      );
+
+      const canonicalHash = await getNewRowCanonicalHash(
+        "practice_closures",
+        newClosure,
+        data.photoList,
+      );
+
+      // Record the closure's hash on chain, keyed by its id. Without
+      // sponsorship the smart account pays its own gas.
+      const recordTxHash = await sendUserOp([
+        prepareRecordHashTx(newClosure.id, canonicalHash),
+      ]);
+
+      await updateClosureSignature(token, areaId, practiceId, {
+        signature: recordTxHash,
+      });
+    },
     onSuccess: () => {
       // The list and every practice type's detail share this prefix.
       queryClient.invalidateQueries({
@@ -143,6 +176,11 @@ export default function Closure() {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      <SaveProgressModal
+        isOpen={mutation.isPending}
+        currentStep={userOpStep ?? "saving"}
+      />
     </ScreenLayout>
   );
 }

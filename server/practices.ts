@@ -140,3 +140,24 @@ export const registerClosureInPractice = async (
   const closure: IClosure = toClosure(rawClosure);
   return closure;
 };
+
+export const updateClosureSignature = async (
+  token: string | null,
+  areaId: string,
+  practiceId: string,
+  requestBody: { signature: string },
+) => {
+  const response = await fetch(
+    `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/${practiceId}/closure/signature`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(requestBody),
+    },
+  );
+
+  await throwIfNotOk(response);
+};
