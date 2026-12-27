@@ -12,11 +12,11 @@ import {
 } from "react-hook-form";
 import { View } from "react-native";
 import { endReasonOptions } from "./models";
-import type { ClousureInput } from "./schemas";
+import type { ClosureInput } from "./schemas";
 
 export type HowItEndedStepProps = {
-  control: Control<ClousureInput>;
-  setValue: UseFormSetValue<ClousureInput>;
+  control: Control<ClosureInput>;
+  setValue: UseFormSetValue<ClosureInput>;
 };
 
 // Step 1, "How it ended": when, why, and whether the crop was harvested.

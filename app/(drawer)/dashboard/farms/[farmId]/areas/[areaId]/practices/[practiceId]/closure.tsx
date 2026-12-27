@@ -1,18 +1,18 @@
 import { ScreenLayout } from "@/components/ScreenLayout";
 import { useAuthedMutation } from "@/components/authedRequests";
-import { HowItEndedStep } from "@/components/practices/clousure/HowItEndedStep";
-import { ReviewStep } from "@/components/practices/clousure/ReviewStep";
-import { SinceLastCheckInStep } from "@/components/practices/clousure/SinceLastCheckInStep";
+import { HowItEndedStep } from "@/components/practices/closure/HowItEndedStep";
+import { ReviewStep } from "@/components/practices/closure/ReviewStep";
+import { SinceLastCheckInStep } from "@/components/practices/closure/SinceLastCheckInStep";
 import {
-  clousureSchema,
-  type ClousureInput,
-} from "@/components/practices/clousure/schemas";
+  closureSchema,
+  type ClosureInput,
+} from "@/components/practices/closure/schemas";
 import { AppButton } from "@/components/shared/AppButton";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Stepper } from "@/components/shared/Stepper";
 import { queryKeys } from "@/libs/queryKeys";
 import { useAuth } from "@/providers/AuthProvider";
-import { registerClousureInPractice } from "@/server/practices";
+import { registerClosureInPractice } from "@/server/practices";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -38,7 +38,7 @@ const STEPS = [
 ];
 
 // What each step validates before "Next" moves on.
-const STEP_FIELDS: (keyof ClousureInput)[][] = [
+const STEP_FIELDS: (keyof ClosureInput)[][] = [
   ["finishedAt", "endReason", "harvested", "harvestAt", "harvestAmountInKg"],
   ["events", "tillage", "fertilizer", "burning", "photoList"],
   [],
@@ -46,7 +46,7 @@ const STEP_FIELDS: (keyof ClousureInput)[][] = [
 
 // Where a farmer finishes a practice. No wallet signature yet: the design
 // for "sign" is not agreed.
-export default function Clousure() {
+export default function Closure() {
   const { farmId, areaId, practiceId } = useLocalSearchParams<{
     farmId: string;
     areaId: string;
@@ -60,8 +60,8 @@ export default function Clousure() {
   const isLast = step === STEPS.length - 1;
 
   const { control, getValues, setValue, trigger, handleSubmit } =
-    useForm<ClousureInput>({
-      resolver: zodResolver(clousureSchema),
+    useForm<ClosureInput>({
+      resolver: zodResolver(closureSchema),
       mode: "all",
       defaultValues: { finishedAt: new Date(), events: [], photoList: [] },
     });
@@ -73,8 +73,8 @@ export default function Clousure() {
   };
 
   const mutation = useAuthedMutation({
-    mutationFn: (data: ClousureInput) =>
-      registerClousureInPractice(token, areaId, practiceId, data),
+    mutationFn: (data: ClosureInput) =>
+      registerClosureInPractice(token, areaId, practiceId, data),
     onSuccess: () => {
       // The list and every practice type's detail share this prefix.
       queryClient.invalidateQueries({

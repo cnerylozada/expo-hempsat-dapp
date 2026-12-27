@@ -14,7 +14,7 @@ export default function PracticeLayout() {
         options={{ title: "Add a check-in" }}
       />
       <Stack.Screen
-        name="clousure"
+        name="closure"
         options={{ title: "Finish your practice" }}
       />
     </Stack>

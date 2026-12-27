@@ -7,13 +7,13 @@ import {
   tillageSchema,
 } from "@/components/check-ins/schemas";
 import { z } from "zod";
-import { END_REASONS, MAX_CLOUSURE_PHOTOS, type EndReason } from "./models";
+import { END_REASONS, MAX_CLOSURE_PHOTOS, type EndReason } from "./models";
 
 // Step 1. The keys are the ones the backend takes (finishedAt, endReason,
 // harvestAt, harvestAmountInKg); harvested only decides if the harvest is sent.
 // Step 2 adds what happened since the last check-in (events only decides which
 // groups show, it is not sent) and the photos. Step 3 adds nothing to the data.
-export const clousureSchema = z
+export const closureSchema = z
   .object({
     finishedAt: z.date({ message: "Say when it ended" }),
     endReason: z.enum(Object.keys(END_REASONS) as [EndReason, ...EndReason[]], {
@@ -32,10 +32,7 @@ export const clousureSchema = z
     photoList: z
       .array(areaPhotoSchema)
       .min(1, "At least 1 photo is required")
-      .max(
-        MAX_CLOUSURE_PHOTOS,
-        `At most ${MAX_CLOUSURE_PHOTOS} photos allowed`,
-      ),
+      .max(MAX_CLOSURE_PHOTOS, `At most ${MAX_CLOSURE_PHOTOS} photos allowed`),
   })
   .refine((data) => !data.harvested || data.harvestAmountInKg !== undefined, {
     path: ["harvestAmountInKg"],
@@ -73,4 +70,4 @@ export const clousureSchema = z
     },
   );
 
-export type ClousureInput = z.infer<typeof clousureSchema>;
+export type ClosureInput = z.infer<typeof closureSchema>;

@@ -28,13 +28,13 @@ import {
   type UseFormSetValue,
 } from "react-hook-form";
 import { View } from "react-native";
-import { MAX_CLOUSURE_PHOTOS } from "./models";
-import type { ClousureInput } from "./schemas";
+import { MAX_CLOSURE_PHOTOS } from "./models";
+import type { ClosureInput } from "./schemas";
 
 export type SinceLastCheckInStepProps = {
-  control: Control<ClousureInput>;
-  getValues: UseFormGetValues<ClousureInput>;
-  setValue: UseFormSetValue<ClousureInput>;
+  control: Control<ClosureInput>;
+  getValues: UseFormGetValues<ClosureInput>;
+  setValue: UseFormSetValue<ClosureInput>;
 };
 
 const EVENT_KEYS = Object.keys(BASELINE_EVENTS) as BaselineEvent[];
@@ -68,7 +68,7 @@ export const SinceLastCheckInStep = ({
     name: "photoList",
   });
   useCameraPhotos({
-    maxPhotos: MAX_CLOUSURE_PHOTOS,
+    maxPhotos: MAX_CLOSURE_PHOTOS,
     getPhotoCount: () => getValues("photoList").length,
     onAddPhotos: append,
   });
@@ -315,7 +315,7 @@ export const SinceLastCheckInStep = ({
       <PhotoListField
         label="Photos of the area now"
         photoList={fields}
-        maxPhotos={MAX_CLOUSURE_PHOTOS}
+        maxPhotos={MAX_CLOSURE_PHOTOS}
         errors={errors.photoList}
         onRemovePhoto={remove}
       />

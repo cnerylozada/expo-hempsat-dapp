@@ -24,4 +24,4 @@ export const endReasonOptions = (
   Object.entries(END_REASONS) as [EndReason, (typeof END_REASONS)[EndReason]][]
 ).map(([value, { label, hint }]) => ({ value, label, hint }));
 
-export const MAX_CLOUSURE_PHOTOS = 10;
+export const MAX_CLOSURE_PHOTOS = 10;

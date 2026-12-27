@@ -69,7 +69,7 @@ export const PracticeActions = ({ type }: PracticeActionsProps) => {
         outline
         href={{
           pathname:
-            "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/practices/[practiceId]/clousure",
+            "/(drawer)/dashboard/farms/[farmId]/areas/[areaId]/practices/[practiceId]/closure",
           params: { farmId, areaId, practiceId, type },
         }}
       />

@@ -1,6 +1,6 @@
 import { throwIfNotOk } from "@/server/http";
 import {
-  CreateClousureInput,
+  CreateClosureInput,
   IPracticeSummary,
   IRawPracticeSummary,
 } from "@/server/models/practices";
@@ -39,11 +39,11 @@ export const getPracticeListByAreaId = async (
 
 // Closes the practice (sets finishedAt). harvestAt and harvestAmountInKg go
 // together or not at all; tillage, fertilizer and burning go as JSON.
-export const registerClousureInPractice = async (
+export const registerClosureInPractice = async (
   token: string | null,
   areaId: string,
   practiceId: string,
-  requestBody: CreateClousureInput,
+  requestBody: CreateClosureInput,
 ) => {
   const formData = new FormData();
   formData.append("finishedAt", toRequestDate(requestBody.finishedAt));
@@ -87,7 +87,7 @@ export const registerClousureInPractice = async (
     );
   }
 
-  appendPhotos(formData, "photoList", requestBody.photoList, "clousure");
+  appendPhotos(formData, "photoList", requestBody.photoList, "closure");
 
   const response = await fetch(
     `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/${practiceId}/closure`,
