@@ -15,7 +15,7 @@ import { END_REASONS, MAX_CLOUSURE_PHOTOS, type EndReason } from "./models";
 // groups show, it is not sent) and the photos. Step 3 adds nothing to the data.
 export const clousureSchema = z
   .object({
-    finishedAt: z.date({ message: "Date is required" }),
+    finishedAt: z.date({ message: "Say when it ended" }),
     endReason: z.enum(Object.keys(END_REASONS) as [EndReason, ...EndReason[]], {
       message: "Say why it ended",
     }),
@@ -47,21 +47,30 @@ export const clousureSchema = z
       !data.harvestAt || dayOf(data.harvestAt) <= dayOf(data.finishedAt),
     {
       path: ["harvestAt"],
-      message: "The harvest can't be after the end date",
+      message: "Pick the day the practice ended, or an earlier day",
     },
   )
   .refine(
     (data) => !data.tillage || dayOf(data.tillage.at) <= dayOf(data.finishedAt),
-    { path: ["tillage", "at"], message: "This can't be after the end date" },
+    {
+      path: ["tillage", "at"],
+      message: "Pick the end date you chose in step 1, or an earlier day",
+    },
   )
   .refine(
     (data) =>
       !data.fertilizer || dayOf(data.fertilizer.at) <= dayOf(data.finishedAt),
-    { path: ["fertilizer", "at"], message: "This can't be after the end date" },
+    {
+      path: ["fertilizer", "at"],
+      message: "Pick the end date you chose in step 1, or an earlier day",
+    },
   )
   .refine(
     (data) => !data.burning || dayOf(data.burning.at) <= dayOf(data.finishedAt),
-    { path: ["burning", "at"], message: "This can't be after the end date" },
+    {
+      path: ["burning", "at"],
+      message: "Pick the end date you chose in step 1, or an earlier day",
+    },
   );
 
 export type ClousureInput = z.infer<typeof clousureSchema>;

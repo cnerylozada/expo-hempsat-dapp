@@ -31,6 +31,7 @@ export const HowItEndedStep = ({ control, setValue }: HowItEndedStepProps) => {
         render={({ field: { value, onChange }, fieldState }) => (
           <AppDateInput
             label="When did it end?"
+            description="The day you harvested, or the day you stopped this practice."
             value={value}
             onChange={onChange}
             maximumDate={new Date()}
@@ -60,6 +61,7 @@ export const HowItEndedStep = ({ control, setValue }: HowItEndedStepProps) => {
           render={({ field: { value, onChange }, fieldState }) => (
             <AppChipGroup
               label="Did you harvest this crop?"
+              description="Choose Yes even if you only harvested part of it."
               options={yesNoOptions}
               value={toYesNo(value)}
               onChange={(answer) => {
@@ -85,7 +87,7 @@ export const HowItEndedStep = ({ control, setValue }: HowItEndedStepProps) => {
               name="harvestAt"
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppDateInput
-                  label="When?"
+                  label="When did you harvest?"
                   value={value ?? new Date()}
                   onChange={onChange}
                   maximumDate={new Date()}

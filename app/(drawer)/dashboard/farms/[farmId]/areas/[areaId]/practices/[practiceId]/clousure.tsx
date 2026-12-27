@@ -33,8 +33,7 @@ const STEPS = [
   },
   {
     label: "Review & sign",
-    description:
-      "Once finished, it can't be changed and you can't add more check-ins.",
+    description: "Check your answers before you finish.",
   },
 ];
 

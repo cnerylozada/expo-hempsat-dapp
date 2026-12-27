@@ -104,7 +104,8 @@ export const SinceLastCheckInStep = ({
         <View className="gap-1">
           <Text bold>Did any of these happen?</Text>
           <Text size="sm" className="text-muted-foreground">
-            Tap all that apply.
+            Since your last check-in, or since you started if you had none. Tap
+            all that apply.
           </Text>
         </View>
 
@@ -141,6 +142,7 @@ export const SinceLastCheckInStep = ({
             render={({ field: { value, onChange }, fieldState }) => (
               <AppDateInput
                 label="When?"
+                description="If it was more than once, pick the last time."
                 value={value ?? new Date()}
                 onChange={onChange}
                 maximumDate={new Date()}
@@ -198,6 +200,7 @@ export const SinceLastCheckInStep = ({
             render={({ field: { value, onChange }, fieldState }) => (
               <AppChipGroup
                 label="Which one?"
+                description="If you used more than one, pick the one you used most."
                 options={fertilizerTypeOptions}
                 value={value}
                 onChange={onChange}
