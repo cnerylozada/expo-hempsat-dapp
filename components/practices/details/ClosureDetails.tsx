@@ -28,6 +28,7 @@ import {
   Wheat,
   type LucideIcon,
 } from "lucide-react-native";
+import { useActiveAccount } from "thirdweb/react";
 
 export type ClosureDetailsProps = {
   areaId: string;
@@ -65,6 +66,8 @@ const EventRow = ({
 // date is not here: PracticeCard already shows it.
 export const ClosureDetails = ({ areaId, practiceId }: ClosureDetailsProps) => {
   const { token } = useAuth();
+  // With accountAbstraction on, the active account is the smart account.
+  const smartAccount = useActiveAccount()?.address;
 
   const {
     data: closure,
@@ -73,7 +76,7 @@ export const ClosureDetails = ({ areaId, practiceId }: ClosureDetailsProps) => {
     error,
     refetch,
   } = useAuthedQuery(queryKeys.practices.closure(areaId, practiceId), () =>
-    getClosureByPracticeId(token, areaId, practiceId),
+    getClosureByPracticeId(token, areaId, practiceId, smartAccount),
   );
 
   if (isLoading) return <Spinner size="large" />;
@@ -107,10 +110,9 @@ export const ClosureDetails = ({ areaId, practiceId }: ClosureDetailsProps) => {
       </Text>
 
       <CardContainer>
-        {/* TODO: show only when the closure is verified, like the area. */}
-        <VerifiedOnChain variant="card" />
+        {closure.isVerified && <VerifiedOnChain variant="card" />}
 
-        <Box className="gap-4 px-4 pb-4 pt-2">
+        <Box className="gap-4 p-4">
           <Text size="lg" bold className="text-foreground">
             {END_REASONS[endReason].label}
           </Text>

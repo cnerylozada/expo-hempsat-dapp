@@ -8,6 +8,7 @@ import {
   IPracticeSummary,
   IRawPracticeSummary,
 } from "@/server/models/practices";
+import { verifyRowOnChain } from "@/server/traceability";
 import { appendPhotos, toClosure, toRequestDate } from "@/server/utils";
 
 export const getPracticeListByAreaId = async (
@@ -41,10 +42,13 @@ export const getPracticeListByAreaId = async (
   return practiceList;
 };
 
+// isVerified: the closure's current hash, including the stored photos' hashes,
+// matches the one the farmer's smart account recorded on chain.
 export const getClosureByPracticeId = async (
   token: string | null,
   areaId: string,
   practiceId: string,
+  smartAccount: string | undefined,
 ) => {
   const response = await fetch(
     `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/${practiceId}/closure`,
@@ -57,9 +61,16 @@ export const getClosureByPracticeId = async (
   await throwIfNotOk(response);
 
   const rawClosure: IRawClosure = await response.json();
-
   const closure: IClosure = toClosure(rawClosure);
-  return closure;
+
+  const isVerified = await verifyRowOnChain(
+    smartAccount,
+    "practice_closures",
+    closure,
+    closure.photoList,
+  );
+
+  return { ...closure, isVerified };
 };
 
 // Closes the practice (sets finishedAt). harvestAt and harvestAmountInKg go

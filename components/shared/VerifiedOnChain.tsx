@@ -10,7 +10,7 @@ import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 import { ShieldCheck } from "lucide-react-native";
 
-const TITLE = "Verified on the blockchain";
+const TITLE = "Verified onchain";
 
 export type VerifiedOnChainProps = {
   /** screen: full banner. card: a tab for the top right corner of a card. icon: only the shield, touch it to read what it means. */

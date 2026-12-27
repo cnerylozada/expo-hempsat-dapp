@@ -15,6 +15,8 @@ interface ICanonicalTemplate {
   fields: string[];
   // The row has images: their sha256 goes in the canonical JSON.
   images?: boolean;
+  // Tables whose rows come inside this row and are hashed with it.
+  children?: ICanonicalTemplate[];
 }
 
 const getCanonicalTemplateByTableName = async (tableName: string) => {
@@ -50,6 +52,16 @@ const buildCanonicalJson = (
     row: pickTemplateFields(template.fields, row),
   };
   if (template.images) canonical.images = [...imageHashes].sort();
+  if (template.children) {
+    // Child rows sit in the row under their table's camelCase name.
+    const values = new Map<string, object[]>(Object.entries(row));
+    canonical.children = template.children.flatMap(({ table, fields }) =>
+      (values.get(toCamelCase(table)) ?? []).map((childRow) => ({
+        table,
+        row: pickTemplateFields(fields, childRow),
+      })),
+    );
+  }
   return JSON.stringify(canonical);
 };
 
