@@ -2,6 +2,7 @@ import { residueManagementOptions } from "@/components/areas/register-area/model
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppNumberInput } from "@/components/shared/AppNumberInput";
 import { AppTextInput } from "@/components/shared/AppTextInput";
+import { FollowUpFields } from "@/components/shared/FollowUpFields";
 import {
   fertilizerTypeOptions,
   fromYesNo,
@@ -55,13 +56,14 @@ export function AreaHistoryStep({ control }: AreaHistoryStepProps) {
         />
 
         {usedFertilizer && (
-          <View className="gap-4 rounded-xl border border-border bg-card p-4">
+          <FollowUpFields>
             <Controller
               control={control}
               name="fertilizerType"
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppChipGroup
-                  label="Which one did you use most?"
+                  label="Which one?"
+                  description="If you used more than one, pick the one you used most."
                   options={fertilizerTypeOptions}
                   value={value}
                   onChange={onChange}
@@ -95,7 +97,7 @@ export function AreaHistoryStep({ control }: AreaHistoryStepProps) {
               name="fertilizerYearlyAmountInKg"
               render={({ field: { value, onChange, onBlur }, fieldState }) => (
                 <AppNumberInput
-                  label="How many kg in a normal year?"
+                  label="How much a year, in kg?"
                   placeholder="0"
                   unit="kg"
                   value={value}
@@ -105,7 +107,7 @@ export function AreaHistoryStep({ control }: AreaHistoryStepProps) {
                 />
               )}
             />
-          </View>
+          </FollowUpFields>
         )}
       </View>
 
@@ -129,8 +131,8 @@ export function AreaHistoryStep({ control }: AreaHistoryStepProps) {
         name="grewCoverCrops"
         render={({ field: { value, onChange }, fieldState }) => (
           <AppChipGroup
-            label="Did you usually grow a cover crop or beans, between main crops or alongside them?"
-            description="Like oats or vetch after harvest, or beans between maize rows."
+            label="Did you usually grow cover crops or beans?"
+            description="Between main crops or alongside them, like oats after harvest or beans between maize rows."
             options={yesNoOptions}
             value={toYesNo(value)}
             onChange={(answer) => onChange(fromYesNo(answer))}

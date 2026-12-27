@@ -26,8 +26,8 @@ export function TimeUnderPracticeField({
           How long have you worked the soil this way?
         </Text>
         <Text size="sm" className="text-muted-foreground">
-          Count the time this has already been the norm here. It shows the
-          practice is a real baseline, not a recent change.
+          Count from when you started plowing or hoeing as often as you do now.
+          If you never do, count the years without it.
         </Text>
       </Box>
 

@@ -81,6 +81,12 @@ export function ReviewStep({
         <FieldRow label="Irrigated" value={values.irrigated ? "Yes" : "No"} />
       </Box>
 
+      <StatusBanner
+        theme="warning"
+        title="Check before you save"
+        description="Once saved, this area can't be changed."
+      />
+
       {saveError && (
         <StatusBanner
           theme="error"

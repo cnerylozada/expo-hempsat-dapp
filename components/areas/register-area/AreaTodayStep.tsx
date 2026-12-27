@@ -2,6 +2,7 @@ import { cropOptions } from "@/components/areas/register-area/models";
 import { TimeUnderPracticeField } from "@/components/areas/register-area/TimeUnderPracticeField";
 import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppSelect } from "@/components/shared/AppSelect";
+import { FollowUpFields } from "@/components/shared/FollowUpFields";
 import {
   coverageOptions,
   fromYesNo,
@@ -40,7 +41,7 @@ export function AreaTodayStep({ control }: AreaTodayStepProps) {
         />
 
         {tillageTimes !== undefined && tillageTimes > 0 && (
-          <View className="rounded-xl border border-border bg-card p-4">
+          <FollowUpFields>
             <Controller
               control={control}
               name="tillageArea"
@@ -54,7 +55,7 @@ export function AreaTodayStep({ control }: AreaTodayStepProps) {
                 />
               )}
             />
-          </View>
+          </FollowUpFields>
         )}
       </View>
 
@@ -84,8 +85,8 @@ export function AreaTodayStep({ control }: AreaTodayStepProps) {
         name="crop"
         render={({ field: { value, onChange }, fieldState }) => (
           <AppSelect
-            label="Current / most recent crop"
-            description="What is growing now, or what was last harvested here."
+            label="What is growing here?"
+            description="If nothing is growing now, pick the last crop you harvested."
             placeholder="Select a crop"
             options={cropOptions}
             value={value}
@@ -100,7 +101,8 @@ export function AreaTodayStep({ control }: AreaTodayStepProps) {
         name="irrigated"
         render={({ field: { value, onChange }, fieldState }) => (
           <AppChipGroup
-            label="Do you water it beyond rain?"
+            label="Do you water this area?"
+            description="By hand, hose, canal or sprinklers. Only rain = No."
             options={yesNoOptions}
             value={toYesNo(value)}
             onChange={(answer) => onChange(fromYesNo(answer))}

@@ -45,7 +45,7 @@ export function AreaDetailsStep({
         render={({ field: { value, onChange, onBlur }, fieldState }) => (
           <AppTextInput
             label="Area name"
-            placeholder="e.g. North paddock"
+            placeholder="e.g. North maize field"
             value={value}
             onChangeText={onChange}
             onBlur={onBlur}
@@ -59,8 +59,8 @@ export function AreaDetailsStep({
         name="description"
         render={({ field: { value, onChange, onBlur }, fieldState }) => (
           <AppTextInput
-            label="Description"
-            placeholder="What makes this area distinct — crop, soil, irrigation zone..."
+            label="Describe this area"
+            placeholder="e.g. Gentle slope with dark soil, next to the river"
             value={value}
             onChangeText={onChange}
             onBlur={onBlur}
@@ -71,7 +71,7 @@ export function AreaDetailsStep({
       />
 
       <PhotoListField
-        label="Upload photos of this area"
+        label="Photos of the area"
         photoList={photoList}
         maxPhotos={MAX_AREA_PHOTOS}
         errors={photoErrors}
