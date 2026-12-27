@@ -1,4 +1,5 @@
 import { IDetailArea, IRawDetailArea } from "@/server/models/areas";
+import { IClosure, IRawClosure } from "@/server/models/closure";
 import { File, Paths } from "expo-file-system";
 import { sha256 } from "thirdweb/utils";
 
@@ -49,6 +50,36 @@ export const toDetailArea = (rawArea: IRawDetailArea): IDetailArea => ({
   addedAmendments: rawArea.added_amendments,
   grewCoverCrops: rawArea.grew_cover_crops,
   createdAt: new Date(rawArea.created_at),
+});
+
+export const toClosure = (rawClosure: IRawClosure): IClosure => ({
+  id: rawClosure.id,
+  practiceId: rawClosure.practice_id,
+  checkedAt: new Date(rawClosure.checked_at),
+  tillageAt: rawClosure.tillage_at ? new Date(rawClosure.tillage_at) : null,
+  tillageTimes: rawClosure.tillage_times,
+  tillageArea: rawClosure.tillage_area,
+  tillagePractice: rawClosure.tillage_practice,
+  fertilizerAt: rawClosure.fertilizer_at
+    ? new Date(rawClosure.fertilizer_at)
+    : null,
+  fertilizerType: rawClosure.fertilizer_type,
+  fertilizerOther: rawClosure.fertilizer_other,
+  fertilizerAmountInKg: rawClosure.fertilizer_amount_in_kg,
+  burnAt: rawClosure.burn_at ? new Date(rawClosure.burn_at) : null,
+  burnMaterial: rawClosure.burn_material,
+  burnMaterialOther: rawClosure.burn_material_other,
+  burnArea: rawClosure.burn_area,
+  practiceClosures: rawClosure.practice_closures.map((rawPracticeClosure) => ({
+    id: rawPracticeClosure.id,
+    practiceId: rawPracticeClosure.practice_id,
+    endReason: rawPracticeClosure.end_reason,
+    harvestAt: rawPracticeClosure.harvest_at
+      ? new Date(rawPracticeClosure.harvest_at)
+      : null,
+    harvestAmountInKg: rawPracticeClosure.harvest_amount_in_kg,
+  })),
+  photoList: rawClosure.photoList,
 });
 
 // sha256 of a photo's bytes, as hex without 0x. Hash the original file (the

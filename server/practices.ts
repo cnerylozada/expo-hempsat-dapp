@@ -1,10 +1,14 @@
 import { throwIfNotOk } from "@/server/http";
 import {
   CreateClosureInput,
+  IClosure,
+  IRawClosure,
+} from "@/server/models/closure";
+import {
   IPracticeSummary,
   IRawPracticeSummary,
 } from "@/server/models/practices";
-import { appendPhotos, toRequestDate } from "@/server/utils";
+import { appendPhotos, toClosure, toRequestDate } from "@/server/utils";
 
 export const getPracticeListByAreaId = async (
   token: string | null,
@@ -35,6 +39,27 @@ export const getPracticeListByAreaId = async (
   );
 
   return practiceList;
+};
+
+export const getClosureByPracticeId = async (
+  token: string | null,
+  areaId: string,
+  practiceId: string,
+) => {
+  const response = await fetch(
+    `${process.env.EXPO_PUBLIC_API_URL}/practices/${areaId}/${practiceId}/closure`,
+    {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+
+  await throwIfNotOk(response);
+
+  const rawClosure: IRawClosure = await response.json();
+
+  const closure: IClosure = toClosure(rawClosure);
+  return closure;
 };
 
 // Closes the practice (sets finishedAt). harvestAt and harvestAmountInKg go
@@ -99,4 +124,8 @@ export const registerClosureInPractice = async (
   );
 
   await throwIfNotOk(response);
+
+  const rawClosure: IRawClosure = await response.json();
+  const closure: IClosure = toClosure(rawClosure);
+  return closure;
 };

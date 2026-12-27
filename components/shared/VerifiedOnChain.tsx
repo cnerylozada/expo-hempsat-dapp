@@ -13,7 +13,7 @@ import { ShieldCheck } from "lucide-react-native";
 const TITLE = "Verified on the blockchain";
 
 export type VerifiedOnChainProps = {
-  /** screen: full banner. card: a pill. icon: only the shield, touch it to read what it means. */
+  /** screen: full banner. card: a tab for the top right corner of a card. icon: only the shield, touch it to read what it means. */
   variant?: "screen" | "card" | "icon";
 };
 
@@ -21,7 +21,7 @@ export type VerifiedOnChainProps = {
 export function VerifiedOnChain({ variant = "screen" }: VerifiedOnChainProps) {
   if (variant === "card")
     return (
-      <Box className="flex-row items-center gap-2 self-start rounded-full bg-green-600/10 px-3 py-1">
+      <Box className="flex-row items-center gap-2 self-end rounded-bl-xl bg-green-600/10 px-3 py-1">
         <Icon as={ShieldCheck} size="sm" className="text-green-600" />
         <Text size="sm" bold className="text-green-600">
           {TITLE}

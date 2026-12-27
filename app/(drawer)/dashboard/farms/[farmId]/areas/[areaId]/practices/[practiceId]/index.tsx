@@ -1,5 +1,6 @@
 import { useAuthedQuery } from "@/components/authedRequests";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { ClosureDetails } from "@/components/practices/details/ClosureDetails";
 import { MulchingPracticeDetails } from "@/components/practices/details/MulchingPracticeDetails";
 import { OrganicAmendmentsPracticeDetails } from "@/components/practices/details/OrganicAmendmentsPracticeDetails";
 import { PracticeActions } from "@/components/practices/PracticeActions";
@@ -66,7 +67,11 @@ export default function PracticeDetail() {
               />
               <PracticeCard practiceSummary={practice} />
 
-              {!practice.finishedAt && <PracticeActions type={practice.type} />}
+              {practice.finishedAt ? (
+                <ClosureDetails areaId={areaId} practiceId={practiceId} />
+              ) : (
+                <PracticeActions type={practice.type} />
+              )}
 
               {practice.type === "mulching" && (
                 <MulchingPracticeDetails

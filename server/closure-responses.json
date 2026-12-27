@@ -1,0 +1,108 @@
+{
+  "sameSuccessBody": "GET and POST return the same body. GET answers 200, POST answers 201.",
+  "success": {
+    "harvestedWithEverything": {
+      "id": "5f0c7a52-3b1e-4c1d-9a57-2f6f0d9b8e11",
+      "practice_id": "c2a4e6f8-1b3d-4f5a-8c7e-9d0b1a2c3e4f",
+      "checked_at": "2026-12-20T15:00:00+00:00",
+      "tillage_at": "2026-12-10T15:00:00+00:00",
+      "tillage_times": 1,
+      "tillage_area": "about_half",
+      "tillage_practice": "conventional",
+      "fertilizer_at": "2026-11-05T15:00:00+00:00",
+      "fertilizer_type": "other",
+      "fertilizer_other": "Ammonium sulfate",
+      "fertilizer_amount_in_kg": 40.5,
+      "burn_at": "2026-12-15T15:00:00+00:00",
+      "burn_material": "other",
+      "burn_material_other": "Old fence posts",
+      "burn_area": "small_part",
+      "practice_closures": [
+        {
+          "id": "8d2b6c14-7e9f-4a3b-b5c6-1e2f3a4b5c6d",
+          "practice_id": "c2a4e6f8-1b3d-4f5a-8c7e-9d0b1a2c3e4f",
+          "end_reason": "season_finished",
+          "harvest_at": "2026-12-18T15:00:00+00:00",
+          "harvest_amount_in_kg": 1200
+        }
+      ],
+      "photoList": [
+        "https://<project>.supabase.co/storage/v1/object/sign/check_ins_photos/<userId>/<checkInId>/photo-1.jpg?token=<token>"
+      ]
+    },
+    "noHarvestAndNothingElseHappened": {
+      "id": "5f0c7a52-3b1e-4c1d-9a57-2f6f0d9b8e11",
+      "practice_id": "c2a4e6f8-1b3d-4f5a-8c7e-9d0b1a2c3e4f",
+      "checked_at": "2026-12-20T15:00:00+00:00",
+      "tillage_at": null,
+      "tillage_times": null,
+      "tillage_area": null,
+      "tillage_practice": "no_till",
+      "fertilizer_at": null,
+      "fertilizer_type": null,
+      "fertilizer_other": null,
+      "fertilizer_amount_in_kg": null,
+      "burn_at": null,
+      "burn_material": null,
+      "burn_material_other": null,
+      "burn_area": null,
+      "practice_closures": [
+        {
+          "id": "8d2b6c14-7e9f-4a3b-b5c6-1e2f3a4b5c6d",
+          "practice_id": "c2a4e6f8-1b3d-4f5a-8c7e-9d0b1a2c3e4f",
+          "end_reason": "crop_failed",
+          "harvest_at": null,
+          "harvest_amount_in_kg": null
+        }
+      ],
+      "photoList": [
+        "https://<project>.supabase.co/storage/v1/object/sign/check_ins_photos/<userId>/<checkInId>/photo-1.jpg?token=<token>"
+      ]
+    }
+  },
+  "possibleValues": {
+    "tillage_times": [1, 2, 3, null],
+    "tillage_area": ["all", "about_half", "small_part", null],
+    "tillage_practice": ["no_till", "conventional"],
+    "fertilizer_type": ["urea", "npk", "other", null],
+    "burn_material": ["crop_residue", "weeds_or_brush", "other", null],
+    "burn_area": ["all", "about_half", "small_part", null],
+    "end_reason": ["season_finished", "crop_failed", "switching", "cannot_continue"]
+  },
+  "errors": {
+    "both": {
+      "401": [
+        { "error": "Missing token, sign in first" },
+        { "error": "jwt expired", "code": "TOKEN_EXPIRED" },
+        { "error": "Session not found, sign in again: <database message>" }
+      ],
+      "500": [{ "error": "<original error message>" }]
+    },
+    "GET": {
+      "404": [{ "error": "Closure not found: <database message>" }]
+    },
+    "POST": {
+      "400_photos": [
+        { "error": "Send 1 to 10 JPG or PNG images of up to 5 MB each in the \"photoList\" field" }
+      ],
+      "400_body_error_is_an_object": [
+        { "error": { "finishedAt": ["The date can't be in the future"] } },
+        { "error": { "harvestAt": ["Send harvestAt and harvestAmountInKg together, or none"] } },
+        { "error": { "harvestAt": ["Can't be after the end date (finishedAt)"] } },
+        { "error": { "tillage": ["tillage.times: Too big: expected number to be <=3"] } },
+        { "error": { "fertilizer": ["fertilizer.other: Product name (other) is required when the fertilizer is other, and only then"] } }
+      ],
+      "400_dates_against_saved_data_error_is_a_string": [
+        { "error": "finishedAt (<date>) is before the practice started (<date>)" },
+        { "error": "finishedAt (<date>) is before the last check-in (<date>)" },
+        { "error": "harvestAt (<date>) must be between the start (<date>) and finishedAt (<date>)" },
+        { "error": "harvestAt (<date>) is before the crop was planted (<date>)" },
+        { "error": "tillage.at (<date>) is before the practice started (<date>)" },
+        { "error": "fertilizer.at (<date>) is before the practice started (<date>)" },
+        { "error": "burning.at (<date>) is before the practice started (<date>)" }
+      ],
+      "404": [{ "error": "Practice not found or already finished: <database message>" }],
+      "500": [{ "error": "Practice finished, but failed to fetch its closure: <database message>" }]
+    }
+  }
+}
