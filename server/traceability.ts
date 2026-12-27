@@ -61,7 +61,6 @@ const getCanonicalHash = async (
 ) => {
   const template = await getCanonicalTemplateByTableName(tableName);
   const canonicalJson = buildCanonicalJson(template, row, imageHashes);
-  console.log("canonicalJson", canonicalJson);
 
   return keccak256(stringToBytes(canonicalJson));
 };

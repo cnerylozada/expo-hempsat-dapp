@@ -3,7 +3,6 @@ import { AppChipGroup } from "@/components/shared/AppChipGroup";
 import { AppDateInput } from "@/components/shared/AppDateInput";
 import { AppSelect } from "@/components/shared/AppSelect";
 import { FollowUpFields } from "@/components/shared/FollowUpFields";
-import { Text } from "@/components/ui/text";
 import { Control, Controller } from "react-hook-form";
 import { View } from "react-native";
 import type { RegisterPracticeInput } from "./schemas";
@@ -25,7 +24,8 @@ export const CropForm = ({
         name="crop"
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <AppSelect
-            label="What are you growing?"
+            label="What is growing here?"
+            description="If it isn't planted yet, pick the crop you will plant."
             placeholder="Select a crop"
             options={cropOptions}
             value={value}
@@ -42,18 +42,13 @@ export const CropForm = ({
           <View className="gap-3">
             <AppChipGroup
               label="Is it planted yet?"
+              description="If not, you'll add the planting date later, in a check-in."
               options={[...PLANTED_OPTIONS]}
               value={value ? "yes" : "no"}
               onChange={(answer) =>
                 onChange(answer === "no" ? null : new Date())
               }
             />
-            {!value && (
-              <Text size="sm" className="text-muted-foreground">
-                Not planted yet? You&apos;ll record the planting date in a
-                check-in.
-              </Text>
-            )}
             {value && (
               <FollowUpFields>
                 <AppDateInput

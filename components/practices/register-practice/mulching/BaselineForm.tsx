@@ -63,7 +63,7 @@ export const BaselineForm = ({
         <View className="gap-1">
           <Text bold>Did any of these happen?</Text>
           <Text size="sm" className="text-muted-foreground">
-            Tap all that apply.
+            Since you registered this area. Tap all that apply.
           </Text>
         </View>
 
@@ -139,6 +139,7 @@ export const BaselineForm = ({
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <AppChipGroup
                 label="Which one?"
+                description="If you used more than one, pick the one you used most."
                 options={fertilizerTypeOptions}
                 value={value}
                 onChange={onChange}

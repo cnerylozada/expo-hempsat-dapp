@@ -7,7 +7,7 @@ import { TILLAGE_PRACTICES } from "@/components/shared/models";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { StatusBanner } from "@/components/shared/StatusBanner";
-import { VerifiedOnChainBanner } from "@/components/shared/VerifiedOnChainBanner";
+import { VerifiedOnChain } from "@/components/shared/VerifiedOnChain";
 import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
 import { queryKeys } from "@/libs/queryKeys";
@@ -69,7 +69,7 @@ export default function AreaDetail() {
         ) : (
           area && (
             <>
-              {area.isVerified && <VerifiedOnChainBanner />}
+              {area.isVerified && <VerifiedOnChain />}
 
               <CardContainer>
                 <Box className="gap-3 p-4">

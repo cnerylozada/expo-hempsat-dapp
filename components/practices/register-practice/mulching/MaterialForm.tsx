@@ -48,8 +48,8 @@ export const MaterialForm = ({
         name="startedAt"
         render={({ field: { value, onChange } }) => (
           <AppDateInput
-            label="Date applied"
-            description="The day you spread the mulch this season, before or after planting."
+            label="When did you spread the mulch?"
+            description="This season. It can be before or after planting."
             value={value}
             onChange={onChange}
             maximumDate={new Date()}
@@ -63,7 +63,8 @@ export const MaterialForm = ({
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <View className="gap-3">
             <AppChipGroup
-              label="Material"
+              label="What did you use as mulch?"
+              description="The plant material you spread to cover the soil. If you mixed several, pick the main one."
               options={materialOptions}
               value={value}
               onChange={onChange}
@@ -100,7 +101,7 @@ export const MaterialForm = ({
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <AppChipGroup
             label="Fresh or dry?"
-            description="Fresh material is mostly water."
+            description="Fresh = just cut and still green. It weighs more because it holds water."
             options={materialStateOptions}
             value={value}
             onChange={onChange}
@@ -116,6 +117,7 @@ export const MaterialForm = ({
           <View className="gap-3">
             <AppChipGroup
               label="Where did it come from?"
+              description="Brought in = from outside your farm, bought or given to you."
               options={materialSourceOptions}
               value={value}
               onChange={onChange}
