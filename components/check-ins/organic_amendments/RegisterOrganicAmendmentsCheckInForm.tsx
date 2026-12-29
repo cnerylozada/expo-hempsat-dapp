@@ -40,7 +40,7 @@ const STEPS = [
   },
   {
     label: "Review",
-    description: "Check your answers. Once saved, they can't be changed.",
+    description: "Check your answers before you save.",
   },
 ];
 
@@ -60,7 +60,7 @@ const STEP_FIELDS: (keyof RegisterOrganicAmendmentsCheckInInput)[][] = [
     "amendmentAmountInKg",
     "coverage",
   ],
-  ["events", "tillage", "fertilizer", "cropPlanted", "plantedAt"],
+  ["events", "tillage", "fertilizer", "burning", "cropPlanted", "plantedAt"],
   [],
 ];
 

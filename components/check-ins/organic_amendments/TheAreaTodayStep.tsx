@@ -78,6 +78,7 @@ export const TheAreaTodayStep = ({
         render={({ field: { value, onChange } }) => (
           <AppDateInput
             label="Check-in date"
+            description="The day you looked at the area and took the photos."
             value={value}
             onChange={onChange}
             maximumDate={new Date()}
@@ -100,6 +101,7 @@ export const TheAreaTodayStep = ({
           render={({ field: { value, onChange }, fieldState }) => (
             <AppChipGroup
               label="Did you apply more compost or manure?"
+              description="Since your last check-in, or since you started if you had none."
               options={yesNoOptions}
               value={toYesNo(value)}
               onChange={(answer) => {
@@ -120,12 +122,14 @@ export const TheAreaTodayStep = ({
             <Controller
               control={control}
               name="amendmentAddedAt"
-              render={({ field: { value, onChange } }) => (
+              render={({ field: { value, onChange }, fieldState }) => (
                 <AppDateInput
                   label="When did you apply it?"
+                  description="If it was more than once, pick the last time."
                   value={value ?? new Date()}
                   onChange={onChange}
                   maximumDate={new Date()}
+                  errorMessage={fieldState.error?.message}
                 />
               )}
             />
@@ -135,8 +139,8 @@ export const TheAreaTodayStep = ({
               name="amendmentType"
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppChipGroup
-                  label="What was it?"
-                  description={"Picking “Other” asks you what it was."}
+                  label="What did you apply?"
+                  description="Compost = plant or animal waste that has already rotted down. If you mixed several, pick the main one."
                   options={amendmentTypeOptions}
                   value={value}
                   onChange={(next) => {
@@ -182,7 +186,7 @@ export const TheAreaTodayStep = ({
                   render={({ field: { value, onChange }, fieldState }) => (
                     <AppChipGroup
                       label="From which animals?"
-                      description="Only asked for manure."
+                      description="If it came from several, pick the main one."
                       options={manureAnimalOptions}
                       value={value}
                       onChange={(next) => {
@@ -224,6 +228,7 @@ export const TheAreaTodayStep = ({
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppChipGroup
                   label="Wet or dry?"
+                  description="Wet = fresh or still moist. It weighs more because it holds water."
                   options={moistureOptions}
                   value={value}
                   onChange={onChange}
@@ -238,7 +243,7 @@ export const TheAreaTodayStep = ({
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppChipGroup
                   label="Where did it come from?"
-                  description={"Picking “Brought in” asks where from."}
+                  description="Brought in = from outside your farm, bought or given to you."
                   options={materialSourceOptions}
                   value={value}
                   onChange={(next) => {

@@ -78,6 +78,18 @@ export const registerOrganicAmendmentsCheckInInPractice = async (
     );
   }
 
+  if (requestBody.burning) {
+    const { burning } = requestBody;
+    formData.append(
+      "burning",
+      JSON.stringify({
+        ...burning,
+        at: toRequestDate(burning.at),
+        other: burning.material === "other" ? burning.other : undefined,
+      }),
+    );
+  }
+
   appendPhotos(formData, "photoList", requestBody.photoList, "check-in");
 
   const response = await fetch(

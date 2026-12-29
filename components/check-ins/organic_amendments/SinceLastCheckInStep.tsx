@@ -1,5 +1,6 @@
 import {
   BASELINE_EVENTS,
+  burnMaterialOptions,
   tillageTimesOptions,
   type BaselineEvent,
 } from "@/components/practices/register-practice/mulching/models";
@@ -59,6 +60,7 @@ export const SinceLastCheckInStep = ({
   const events = useWatch({ control, name: "events" });
   const cropPlanted = useWatch({ control, name: "cropPlanted" });
   const fertilizerType = useWatch({ control, name: "fertilizer.type" });
+  const burnMaterial = useWatch({ control, name: "burning.material" });
 
   // "None of these" excludes the rest. A group that opens starts on today, a
   // group that closes forgets its answers, so they are not sent.
@@ -82,9 +84,12 @@ export const SinceLastCheckInStep = ({
       setValue("tillage.at", new Date());
     if (next.includes("fertilizer") && !events.includes("fertilizer"))
       setValue("fertilizer.at", new Date());
+    if (next.includes("burning") && !events.includes("burning"))
+      setValue("burning.at", new Date());
 
     if (!next.includes("tillage")) setValue("tillage", undefined);
     if (!next.includes("fertilizer")) setValue("fertilizer", undefined);
+    if (!next.includes("burning")) setValue("burning", undefined);
   };
 
   return (
@@ -93,7 +98,9 @@ export const SinceLastCheckInStep = ({
         <View className="gap-1">
           <Text bold>Did any of these happen?</Text>
           <Text size="sm" className="text-muted-foreground">
-            Tap all that apply.
+            Since your last check-in, or since you started if you had none. Tap
+            all that apply. If you dug the compost or manure into the soil, tap
+            &quot;Plowed or hoed&quot;.
           </Text>
         </View>
 
@@ -122,22 +129,19 @@ export const SinceLastCheckInStep = ({
         />
       </View>
 
-      <Text size="sm" className="text-muted-foreground">
-        Dug the compost or manure into the soil? That counts as plowing or
-        hoeing.
-      </Text>
-
       {events.includes("tillage") && (
         <EventCard title={BASELINE_EVENTS.tillage}>
           <Controller
             control={control}
             name="tillage.at"
-            render={({ field: { value, onChange } }) => (
+            render={({ field: { value, onChange }, fieldState }) => (
               <AppDateInput
                 label="When?"
+                description="If it was more than once, pick the last time."
                 value={value ?? new Date()}
                 onChange={onChange}
                 maximumDate={new Date()}
+                errorMessage={fieldState.error?.message}
               />
             )}
           />
@@ -175,12 +179,13 @@ export const SinceLastCheckInStep = ({
           <Controller
             control={control}
             name="fertilizer.at"
-            render={({ field: { value, onChange } }) => (
+            render={({ field: { value, onChange }, fieldState }) => (
               <AppDateInput
                 label="When?"
                 value={value ?? new Date()}
                 onChange={onChange}
                 maximumDate={new Date()}
+                errorMessage={fieldState.error?.message}
               />
             )}
           />
@@ -190,6 +195,7 @@ export const SinceLastCheckInStep = ({
             render={({ field: { value, onChange }, fieldState }) => (
               <AppChipGroup
                 label="Which one?"
+                description="If you used more than one, pick the one you used most."
                 options={fertilizerTypeOptions}
                 value={value}
                 onChange={(next) => {
@@ -239,6 +245,71 @@ export const SinceLastCheckInStep = ({
         </EventCard>
       )}
 
+      {events.includes("burning") && (
+        <EventCard title={BASELINE_EVENTS.burning}>
+          <Controller
+            control={control}
+            name="burning.at"
+            render={({ field: { value, onChange }, fieldState }) => (
+              <AppDateInput
+                label="When?"
+                value={value ?? new Date()}
+                onChange={onChange}
+                maximumDate={new Date()}
+                errorMessage={fieldState.error?.message}
+              />
+            )}
+          />
+          <Controller
+            control={control}
+            name="burning.material"
+            render={({ field: { value, onChange }, fieldState }) => (
+              <AppChipGroup
+                label="What did you burn?"
+                options={burnMaterialOptions}
+                value={value}
+                onChange={onChange}
+                errorMessage={fieldState.error?.message}
+              />
+            )}
+          />
+          {burnMaterial === "other" && (
+            <FollowUpFields>
+              <Controller
+                control={control}
+                name="burning.other"
+                render={({
+                  field: { value, onChange, onBlur },
+                  fieldState,
+                }) => (
+                  <AppTextInput
+                    label="What was it?"
+                    placeholder="e.g. Banana leaves"
+                    value={value ?? ""}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                    errorMessage={fieldState.error?.message}
+                  />
+                )}
+              />
+            </FollowUpFields>
+          )}
+          <Controller
+            control={control}
+            name="burning.area"
+            render={({ field: { value, onChange }, fieldState }) => (
+              <AppChipGroup
+                label="How much of the area?"
+                options={coverageOptions}
+                value={value}
+                onChange={onChange}
+                errorMessage={fieldState.error?.message}
+              />
+            )}
+          />
+        </EventCard>
+      )}
+
       <View className="gap-3">
         <Controller
           control={control}
@@ -246,7 +317,7 @@ export const SinceLastCheckInStep = ({
           render={({ field: { value, onChange }, fieldState }) => (
             <AppChipGroup
               label="Is your crop planted now?"
-              description="Only asked while the crop isn't planted yet."
+              description="Skip this if you already gave us the planting date."
               options={plantedOptions}
               value={toYesNo(value)}
               onChange={(answer) => {
@@ -266,7 +337,8 @@ export const SinceLastCheckInStep = ({
               name="plantedAt"
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppDateInput
-                  label="Planted on"
+                  label="Planting date"
+                  description="The day you planted the crop you're growing now."
                   value={value ?? new Date()}
                   onChange={onChange}
                   maximumDate={new Date()}

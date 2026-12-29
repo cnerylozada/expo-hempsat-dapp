@@ -1,5 +1,6 @@
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
 import {
+  burningSchema,
   dayOf,
   eventsSchema,
   fertilizerSchema,
@@ -74,6 +75,7 @@ export const registerOrganicAmendmentsCheckInSchema = z
     plantedAt: z.date().optional(),
     tillage: tillageSchema.optional(),
     fertilizer: fertilizerSchema.optional(),
+    burning: burningSchema.optional(),
   })
   .superRefine((data, ctx) => {
     // Days are compared, not timestamps: the pickers set the time of day.
@@ -92,6 +94,7 @@ export const registerOrganicAmendmentsCheckInSchema = z
       [["plantedAt"], data.cropPlanted ? data.plantedAt : undefined],
       [["tillage", "at"], data.tillage?.at],
       [["fertilizer", "at"], data.fertilizer?.at],
+      [["burning", "at"], data.burning?.at],
     ];
     for (const [path, date] of happenedAt) {
       if (date && dayOf(date) > dayOf(data.checkedAt))
