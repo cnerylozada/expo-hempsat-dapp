@@ -25,7 +25,6 @@ export type ReviewStepProps = {
   saveError?: string | null;
 };
 
-// Last step: what the farmer is about to save.
 export function ReviewStep({
   values,
   onSave,

@@ -22,7 +22,6 @@ import type {
 } from "@/server/models/practices_type/organic_amendments";
 import { z } from "zod";
 
-// Required only when appliedAmendment is true.
 const APPLIED_REQUIRED = {
   amendmentAddedAt: "Date is required",
   amendmentType: "Compost or manure is required",
@@ -32,8 +31,6 @@ const APPLIED_REQUIRED = {
   coverage: "Coverage is required",
 } as const;
 
-// Steps 1 and 2. The review adds nothing to the data. The keys are the ones the
-// backend takes; appliedAmendment and events only decide what the form shows.
 export const registerOrganicAmendmentsCheckInSchema = z
   .object({
     checkedAt: z.date({ message: "Date is required" }),
@@ -47,7 +44,6 @@ export const registerOrganicAmendmentsCheckInSchema = z
     appliedAmendment: z.boolean({
       message: "Say if you applied more compost or manure",
     }),
-    // What was applied, only when appliedAmendment is true.
     amendmentAddedAt: z.date().optional(),
     amendmentType: z
       .enum(Object.keys(AMENDMENT_TYPES) as [AmendmentType, ...AmendmentType[]])
@@ -74,7 +70,6 @@ export const registerOrganicAmendmentsCheckInSchema = z
       .enum(Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]])
       .optional(),
     events: eventsSchema,
-    // cropPlanted only decides if plantedAt is asked, it is not sent.
     cropPlanted: z.boolean().optional(),
     plantedAt: z.date().optional(),
     tillage: tillageSchema.optional(),
@@ -89,7 +84,6 @@ export const registerOrganicAmendmentsCheckInSchema = z
         message: "The check-in date can't be in the future",
       });
 
-    // Nothing can have happened after the check-in date.
     const happenedAt: [(string | number)[], Date | undefined][] = [
       [
         ["amendmentAddedAt"],
@@ -121,14 +115,12 @@ export const registerOrganicAmendmentsCheckInSchema = z
       if (data[key as keyof typeof APPLIED_REQUIRED] === undefined)
         ctx.addIssue({ code: "custom", path: [key], message });
     }
-    // Only "other" has to say what it was.
     if (data.amendmentType === "other" && !data.amendmentOther?.trim())
       ctx.addIssue({
         code: "custom",
         path: ["amendmentOther"],
         message: "Say what it was",
       });
-    // Only manure has to say which animals it came from.
     if (data.amendmentType === "manure") {
       if (!data.manureAnimal)
         ctx.addIssue({
@@ -143,7 +135,6 @@ export const registerOrganicAmendmentsCheckInSchema = z
           message: "Say which animal it was",
         });
     }
-    // Only "brought in" has to say where it came from.
     if (data.source === "brought_in" && !data.sourceDescription?.trim())
       ctx.addIssue({
         code: "custom",

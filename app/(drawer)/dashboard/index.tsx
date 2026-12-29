@@ -35,7 +35,6 @@ import {
 } from "thirdweb/react";
 import { getUserEmail } from "thirdweb/wallets/in-app";
 
-// Why we ask for identity verification.
 const KYC_REASONS: ReasonRowProps[] = [
   {
     icon: ShieldCheck,

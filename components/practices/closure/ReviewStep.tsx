@@ -14,7 +14,6 @@ import { Box } from "@/components/ui/box";
 import { END_REASONS } from "./models";
 import type { ClosureInput } from "./schemas";
 
-// Step 3, "Review & sign": everything the farmer answered, before finishing.
 export const ReviewStep = ({ values }: { values: ClosureInput }) => (
   <>
     <Box className="gap-3 rounded-xl border border-border bg-card p-4">

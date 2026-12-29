@@ -4,7 +4,6 @@ export const LOCATION_OFF_TITLE = "Location is turned off";
 export const LOCATION_OFF_MESSAGE =
   "Turn location on in your device settings to continue.";
 
-// Location is on, but this app isn't allowed to use it.
 export const PERMISSION_DENIED_TITLE = "Location access denied";
 export const PERMISSION_DENIED_MESSAGE =
   "Please enable location access in your device settings.";

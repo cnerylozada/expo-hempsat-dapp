@@ -1,6 +1,5 @@
 import type { Crop, TillagePractice } from "@/server/models/farms";
 
-// Column types of the practices table (coverage_level is also used by mulching_practices).
 export type PracticeType = "mulching" | "organic_amendments" | "cover_crops";
 
 export type CoverageLevel = "all" | "about_half" | "small_part";

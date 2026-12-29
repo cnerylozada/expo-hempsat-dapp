@@ -26,10 +26,6 @@ const SIZES = {
   },
 } as const;
 
-/**
- * One reason, benefit or point: an icon in a tinted circle, a bold title and a
- * muted description. It draws no card, the caller decides what holds it.
- */
 export function ReasonRow({
   icon,
   title,

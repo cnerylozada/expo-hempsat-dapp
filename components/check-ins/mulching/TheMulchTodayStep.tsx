@@ -54,7 +54,6 @@ export type TheMulchTodayStepProps = {
   setValue: UseFormSetValue<RegisterMulchingCheckInInput>;
 };
 
-// Step 1, "The mulch today": how it looks now, and the mulch added since.
 export const TheMulchTodayStep = ({
   control,
   getValues,
@@ -143,13 +142,14 @@ export const TheMulchTodayStep = ({
             <Controller
               control={control}
               name="mulchAddedAt"
-              render={({ field: { value, onChange } }) => (
+              render={({ field: { value, onChange }, fieldState }) => (
                 <AppDateInput
                   label="When?"
                   description="If it was more than once, pick the last time."
                   value={value ?? new Date()}
                   onChange={onChange}
                   maximumDate={new Date()}
+                  errorMessage={fieldState.error?.message}
                 />
               )}
             />

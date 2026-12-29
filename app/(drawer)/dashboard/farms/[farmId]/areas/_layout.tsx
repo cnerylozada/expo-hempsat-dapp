@@ -12,11 +12,7 @@ export default function AreasLayout() {
         name="register-area"
         options={{ title: "Register your area" }}
       />
-      <Stack.Screen
-        name="[areaId]"
-        // The nested area Stack draws its own header.
-        options={{ headerShown: false }}
-      />
+      <Stack.Screen name="[areaId]" options={{ headerShown: false }} />
     </Stack>
   );
 }

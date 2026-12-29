@@ -9,11 +9,7 @@ export default function AreaLayout() {
       }}
     >
       <Stack.Screen name="(tabs)" />
-      <Stack.Screen
-        name="practices"
-        // The nested practices Stack draws its own header.
-        options={{ headerShown: false }}
-      />
+      <Stack.Screen name="practices" options={{ headerShown: false }} />
     </Stack>
   );
 }

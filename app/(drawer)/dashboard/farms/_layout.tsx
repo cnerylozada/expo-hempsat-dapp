@@ -14,11 +14,7 @@ export default function FarmsLayout() {
         options={{ title: "Register your farm" }}
       />
       <Stack.Screen name="[farmId]/(tabs)" />
-      <Stack.Screen
-        name="[farmId]/areas"
-        // The nested areas Stack draws its own header.
-        options={{ headerShown: false }}
-      />
+      <Stack.Screen name="[farmId]/areas" options={{ headerShown: false }} />
     </Stack>
   );
 }

@@ -26,8 +26,6 @@ const Stat = ({ icon, text }: { icon: LucideIcon; text: string }) => (
   </Box>
 );
 
-// The whole card is a link to the area, so the list only renders it. The
-// summary has no farm id, so the farm screen passes it.
 export const AreaCard = ({
   areaSummary,
   farmId,

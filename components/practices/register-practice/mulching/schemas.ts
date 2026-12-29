@@ -76,7 +76,6 @@ export const registerPracticeSchema = z
           .number({ message: "Amount is required" })
           .positive("Amount must be greater than 0"),
       })
-      // Only "other" has to name the product.
       .refine((data) => data.type !== "other" || !!data.other?.trim(), {
         path: ["other"],
         message: "Say which product it was",
@@ -105,19 +104,16 @@ export const registerPracticeSchema = z
           { message: "How much of the area is required" },
         ),
       })
-      // Only "other" has to say what was burned.
       .refine((data) => data.material !== "other" || !!data.other?.trim(), {
         path: ["other"],
         message: "Say what you burned",
       })
       .optional(),
   })
-  // Only "other" has to say what the material was.
   .refine((data) => data.material !== "other" || !!data.materialOther?.trim(), {
     path: ["materialOther"],
     message: "Say what the material was",
   })
-  // Only "brought in" has to say where the material came from.
   .refine(
     (data) => data.source !== "brought_in" || !!data.sourceDescription?.trim(),
     {

@@ -35,7 +35,6 @@ export type ClosureDetailsProps = {
   practiceId: string;
 };
 
-// One thing that happened before finishing. Only used here.
 const EventRow = ({
   icon,
   title,

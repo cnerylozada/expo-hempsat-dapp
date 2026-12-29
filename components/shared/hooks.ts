@@ -63,7 +63,6 @@ export function useSendUserOp() {
   const sendUserOp = async (transactions: PreparedTransaction[]) => {
     if (!adminAccount) throw new Error("Your wallet is not connected");
 
-    // 1. Nonce, initCode (if the account isn't deployed yet), callData, gas.
     setUserOpStep("signing");
     const unsignedUserOp = await prepareUserOp({
       client: thirdwebClient,
@@ -72,7 +71,6 @@ export function useSendUserOp() {
       transactions,
     });
 
-    // 2. The admin wallet signs the userOp hash.
     const signedUserOp = await signUserOp({
       client: thirdwebClient,
       adminAccount,
@@ -81,7 +79,6 @@ export function useSendUserOp() {
       userOp: unsignedUserOp,
     });
 
-    // 3. The bundler puts it on chain.
     setUserOpStep("confirming");
     const userOpHash = await bundleUserOp({
       userOp: signedUserOp,
@@ -92,7 +89,6 @@ export function useSendUserOp() {
       },
     });
 
-    // 4. Wait until it is mined.
     const receipt = await waitForUserOpReceipt({
       client: thirdwebClient,
       chain: appChain,

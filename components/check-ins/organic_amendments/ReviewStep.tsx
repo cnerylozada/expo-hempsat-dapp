@@ -17,7 +17,6 @@ import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
 import type { RegisterOrganicAmendmentsCheckInInput } from "./schemas";
 
-// Step 3, "Review": everything the farmer answered, before saving.
 export const ReviewStep = ({
   values,
 }: {

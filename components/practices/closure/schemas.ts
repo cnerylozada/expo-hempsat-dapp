@@ -9,10 +9,6 @@ import {
 import { z } from "zod";
 import { END_REASONS, MAX_CLOSURE_PHOTOS, type EndReason } from "./models";
 
-// Step 1. The keys are the ones the backend takes (finishedAt, endReason,
-// harvestAt, harvestAmountInKg); harvested only decides if the harvest is sent.
-// Step 2 adds what happened since the last check-in (events only decides which
-// groups show, it is not sent) and the photos. Step 3 adds nothing to the data.
 export const closureSchema = z
   .object({
     finishedAt: z.date({ message: "Say when it ended" }),

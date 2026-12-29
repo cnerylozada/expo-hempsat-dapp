@@ -9,8 +9,6 @@ export type PracticeActionsProps = {
   type: PracticeType;
 };
 
-// Always in the same order: title, description, button. Title is optional.
-// With an href the button is wrapped in a Link. Only used here.
 const ActionBlock = ({
   title,
   description,
@@ -37,7 +35,6 @@ const ActionBlock = ({
   </Box>
 );
 
-// What a farmer can do on an active practice: check in, or finish it.
 export const PracticeActions = ({ type }: PracticeActionsProps) => {
   const { farmId, areaId, practiceId } = useLocalSearchParams<{
     farmId: string;

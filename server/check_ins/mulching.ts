@@ -51,7 +51,6 @@ export const registerMulchingCheckInInPractice = async (
     );
   }
   if (requestBody.fertilizer) {
-    // Only "other" sends the product name.
     const { fertilizer } = requestBody;
     formData.append(
       "fertilizer",
@@ -59,6 +58,17 @@ export const registerMulchingCheckInInPractice = async (
         ...fertilizer,
         at: toRequestDate(fertilizer.at),
         other: fertilizer.type === "other" ? fertilizer.other : undefined,
+      }),
+    );
+  }
+  if (requestBody.burning) {
+    const { burning } = requestBody;
+    formData.append(
+      "burning",
+      JSON.stringify({
+        ...burning,
+        at: toRequestDate(burning.at),
+        other: burning.material === "other" ? burning.other : undefined,
       }),
     );
   }
@@ -77,7 +87,6 @@ export const registerMulchingCheckInInPractice = async (
   await throwIfNotOk(response);
 };
 
-// The backend returns them newest first.
 export const getMulchingCheckInListByPracticeId = async (
   token: string | null,
   areaId: string,

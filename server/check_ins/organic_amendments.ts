@@ -67,7 +67,6 @@ export const registerOrganicAmendmentsCheckInInPractice = async (
     );
   }
   if (requestBody.fertilizer) {
-    // Only "other" sends the product name.
     const { fertilizer } = requestBody;
     formData.append(
       "fertilizer",

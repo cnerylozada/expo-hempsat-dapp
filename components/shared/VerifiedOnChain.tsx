@@ -17,7 +17,6 @@ export type VerifiedOnChainProps = {
   variant?: "screen" | "card" | "icon";
 };
 
-// Shown on a record whose data matches the hash recorded on chain.
 export function VerifiedOnChain({ variant = "screen" }: VerifiedOnChainProps) {
   if (variant === "card")
     return (

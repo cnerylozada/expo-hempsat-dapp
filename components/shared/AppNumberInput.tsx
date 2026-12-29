@@ -12,9 +12,7 @@ export type AppNumberInputProps = {
   value: number | undefined;
   onChange: (value: number | undefined) => void;
   onBlur?: () => void;
-  /** Optional — leave it out when a shared heading above already labels the input. */
   label?: string;
-  /** Shown inside the box, after the number (e.g. "years"). */
   unit?: string;
   placeholder?: string;
   errorMessage?: string;

@@ -29,7 +29,6 @@ const SPREAD_SENTENCES: Record<CoverageLevel, string> = {
   small_part: "Spread on a small part of the area",
 };
 
-// "other" is described in the farmer's own words.
 const getAmendmentName = ({
   amendmentType,
   amendmentOther,

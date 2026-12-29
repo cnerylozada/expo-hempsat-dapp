@@ -76,7 +76,6 @@ export const BoundaryDrawingMap = ({
         return;
       }
 
-      // Returns at once if already granted or blocked; asks otherwise.
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== "granted") {
         Alert.alert(PERMISSION_DENIED_TITLE, PERMISSION_DENIED_MESSAGE);

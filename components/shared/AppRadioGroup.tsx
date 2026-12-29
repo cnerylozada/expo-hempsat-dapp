@@ -63,8 +63,6 @@ export function AppRadioGroup<T extends string>({
                   : "border-border bg-card"
               }`}
             >
-              {/* The vendored RadioIcon needs an SVG icon library (lucide),
-                  which this project doesn't install — a plain dot does the job. */}
               <RadioIndicator
                 className={isSelected ? "border-primary" : undefined}
               >

@@ -10,11 +10,8 @@ export type AppButtonProps = {
   text: string;
   onPress?: () => void;
   theme?: AppButtonTheme;
-  /** Icon rendered after the text. */
   icon?: IconName;
-  /** Border + tinted text instead of a filled background. */
   outline?: boolean;
-  /** Shows a spinner in place of text/icon and disables the button. */
   loading?: boolean;
   disabled?: boolean;
 };

@@ -6,8 +6,6 @@ import { CircleUser } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { Image } from "react-native";
 
-// Icons are not styled by NativeWind unless they opt in, same as gluestack does
-// for its own UIIcon in components/ui/button/index.tsx.
 type IDCardProps = {
   imageUri: string;
   name: string;

@@ -84,7 +84,6 @@ export const registerMulchingPracticeInArea = async (
     );
   }
   if (requestBody.burning) {
-    // Same as the fertilizer: "other" only says what it was for "other".
     const { burning } = requestBody;
     formData.append(
       "burning",

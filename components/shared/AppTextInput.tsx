@@ -14,7 +14,6 @@ export type AppTextInputProps = {
   onBlur?: () => void;
   placeholder?: string;
   errorMessage?: string;
-  /** Taller box with text anchored to the top, for free-form descriptions. */
   multiline?: boolean;
 };
 

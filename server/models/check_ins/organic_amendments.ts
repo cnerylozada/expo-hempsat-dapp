@@ -5,8 +5,6 @@ import type {
   ManureAnimal,
 } from "@/server/models/practices_type/organic_amendments";
 
-// appliedAmendment, events and cropPlanted only decide what the form shows,
-// they are not sent.
 export type CreateOrganicAmendmentsCheckInInput = Omit<
   RegisterOrganicAmendmentsCheckInInput,
   "appliedAmendment" | "events" | "cropPlanted"

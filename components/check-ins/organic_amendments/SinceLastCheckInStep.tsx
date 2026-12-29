@@ -37,7 +37,6 @@ const plantedOptions = [
 
 const EVENT_KEYS = Object.keys(BASELINE_EVENTS) as BaselineEvent[];
 
-// One event's questions. Only used here.
 const EventCard = ({
   title,
   children,
@@ -53,7 +52,6 @@ const EventCard = ({
   </FollowUpFields>
 );
 
-// Step 2, "Since last check-in": what happened, each with a "When?".
 export const SinceLastCheckInStep = ({
   control,
   setValue,
@@ -196,7 +194,6 @@ export const SinceLastCheckInStep = ({
                 value={value}
                 onChange={(next) => {
                   onChange(next);
-                  // The backend takes a product name only for "other".
                   if (next !== "other") setValue("fertilizer.other", undefined);
                 }}
                 errorMessage={fieldState.error?.message}
@@ -255,7 +252,6 @@ export const SinceLastCheckInStep = ({
               onChange={(answer) => {
                 const planted = answer === "yes";
                 onChange(planted);
-                // Opening starts the date on today, closing forgets it.
                 setValue("plantedAt", planted ? new Date() : undefined);
               }}
               errorMessage={fieldState.error?.message}

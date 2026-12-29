@@ -18,7 +18,6 @@ export type AreaTodayStepProps = {
   control: Control<CreateAreaInput>;
 };
 
-// Step 2, "Today": how the land is worked and used now.
 export function AreaTodayStep({ control }: AreaTodayStepProps) {
   const tillageTimes = useWatch({ control, name: "tillageTimes" });
 

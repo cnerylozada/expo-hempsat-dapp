@@ -14,7 +14,6 @@ import { Alert } from "react-native";
 import { LatLng } from "react-native-maps";
 
 export type FarmLocationFieldProps = {
-  /** Coordinates captured so far — omit until the farmer shares a position. */
   value?: LatLng;
   onChange: (coords: LatLng) => void;
   errorMessage?: string;

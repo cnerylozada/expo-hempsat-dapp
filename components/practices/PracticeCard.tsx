@@ -16,7 +16,6 @@ export type PracticeCardProps = {
     IPracticeSummary,
     "type" | "crop" | "startedAt" | "finishedAt" | "tillagePractice"
   >;
-  // Without it the card is display only: no button, no chevron.
   onPress?: () => void;
 };
 
@@ -27,7 +26,6 @@ export const PracticeCard = ({
   const { type, crop, startedAt, finishedAt, tillagePractice } =
     practiceSummary;
   const practice = PRACTICES.find((p) => p.id === type);
-  // A type the app doesn't know yet has nothing to draw.
   if (!practice) return null;
 
   const isActive = finishedAt === null;
@@ -93,7 +91,6 @@ export const PracticeCard = ({
           </Box>
         </Box>
 
-        {/* An active card already stands out with its tab and border. */}
         {onPress && !isActive && (
           <Icon as={ChevronRight} size="md" className="text-muted-foreground" />
         )}
@@ -101,7 +98,6 @@ export const PracticeCard = ({
     </>
   );
 
-  // An active card is highlighted; any card is pressable only when it has onPress.
   const surface = `overflow-hidden rounded-2xl border ${
     isActive ? "border-primary bg-primary/10" : "border-border bg-card"
   }`;

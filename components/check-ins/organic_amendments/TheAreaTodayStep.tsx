@@ -49,7 +49,6 @@ export type TheAreaTodayStepProps = {
   setValue: UseFormSetValue<RegisterOrganicAmendmentsCheckInInput>;
 };
 
-// Step 1, "The area today": how it looks now, and what was applied since.
 export const TheAreaTodayStep = ({
   control,
   getValues,
@@ -142,7 +141,6 @@ export const TheAreaTodayStep = ({
                   value={value}
                   onChange={(next) => {
                     onChange(next);
-                    // Each answer sends only its own follow-ups.
                     if (next !== "other") setValue("amendmentOther", undefined);
                     if (next !== "manure") {
                       setValue("manureAnimal", undefined);
@@ -245,7 +243,6 @@ export const TheAreaTodayStep = ({
                   value={value}
                   onChange={(next) => {
                     onChange(next);
-                    // Only "brought in" says where from.
                     if (next !== "brought_in")
                       setValue("sourceDescription", undefined);
                   }}

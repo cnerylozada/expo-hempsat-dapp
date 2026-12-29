@@ -5,7 +5,6 @@ import { Text } from "@/components/ui/text";
 export type CheckInTimelineItem = {
   title: string;
   date: Date;
-  // What was recorded that day. It changes with each practice type.
   detailList?: string[];
   // The practice's own start: a filled dot instead of a ring.
   isStart?: boolean;
@@ -16,7 +15,6 @@ export type CheckInTimelineProps = {
   itemList: CheckInTimelineItem[];
 };
 
-// The check-ins of any practice. It only draws the items it is given.
 export const CheckInTimeline = ({ itemList }: CheckInTimelineProps) => (
   <Box className="gap-3">
     <Text

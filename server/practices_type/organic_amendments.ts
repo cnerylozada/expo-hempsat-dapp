@@ -86,7 +86,6 @@ export const registerOrganicAmendmentsPracticeInArea = async (
     formData.append("tillage", JSON.stringify(requestBody.tillage));
   }
   if (requestBody.fertilizer) {
-    // Only "other" sends the product name.
     const { fertilizer } = requestBody;
     formData.append(
       "fertilizer",
@@ -97,7 +96,6 @@ export const registerOrganicAmendmentsPracticeInArea = async (
     );
   }
   if (requestBody.burning) {
-    // Same as the fertilizer: only "other" says what was burned.
     const { burning } = requestBody;
     formData.append(
       "burning",

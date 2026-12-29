@@ -9,7 +9,6 @@ type IconName = LucideIcon;
 
 export type InstructionsCardProps = {
   title: string;
-  /** A text is a numbered row; a reason has its own icon and title. */
   items: (string | ReasonRowProps)[];
   icon?: IconName;
 };

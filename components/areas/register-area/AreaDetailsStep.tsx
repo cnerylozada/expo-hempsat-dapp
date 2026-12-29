@@ -20,7 +20,6 @@ export type AreaDetailsStepProps = {
   existingAreaList: IAreaSummary[];
 };
 
-// Step 1, "Your land": what it is called, how it looks and where it is.
 export function AreaDetailsStep({
   control,
   photoList,

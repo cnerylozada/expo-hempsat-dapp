@@ -49,8 +49,6 @@ const STEPS = [
   { label: "Review", description: "Check your answers before you save." },
 ];
 
-// What each step validates before "Next" moves on. The last step has no
-// fields: saving validates the whole form.
 const STEP_FIELDS: (keyof CreateAreaInput)[][] = [
   ["name", "description", "photoList", "boundaries"],
   [
@@ -157,7 +155,6 @@ export default function RegisterAreaForm() {
 
   const save = handleSubmit((area) => mutation.mutate(area));
 
-  // Going back never validates; going forward needs the current step valid.
   const goToStep = async (target: number) => {
     if (target > stepIndex && !(await trigger(STEP_FIELDS[stepIndex]))) return;
     setStepIndex(target);

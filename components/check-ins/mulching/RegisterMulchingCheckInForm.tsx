@@ -44,7 +44,6 @@ const STEPS = [
   },
 ];
 
-// What each step validates before "Next" moves on. The last step has no fields.
 const STEP_FIELDS: (keyof RegisterMulchingCheckInInput)[][] = [
   [
     "checkedAt",
@@ -59,7 +58,7 @@ const STEP_FIELDS: (keyof RegisterMulchingCheckInInput)[][] = [
     "sourceDescription",
     "mulchAmountInKg",
   ],
-  ["events", "tillage", "fertilizer", "cropPlanted", "plantedAt"],
+  ["events", "tillage", "fertilizer", "burning", "cropPlanted", "plantedAt"],
   [],
 ];
 
@@ -82,7 +81,6 @@ export const RegisterMulchingCheckInForm = ({
       defaultValues: { checkedAt: new Date(), photoList: [], events: [] },
     });
 
-  // Going back never validates; going forward needs the current step valid.
   const goToStep = async (target: number) => {
     if (target > step && !(await trigger(STEP_FIELDS[step]))) return;
     setStep(target);

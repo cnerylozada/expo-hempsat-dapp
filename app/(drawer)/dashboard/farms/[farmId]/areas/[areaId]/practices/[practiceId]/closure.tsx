@@ -46,14 +46,12 @@ const STEPS = [
   },
 ];
 
-// What each step validates before "Next" moves on.
 const STEP_FIELDS: (keyof ClosureInput)[][] = [
   ["finishedAt", "endReason", "harvested", "harvestAt", "harvestAmountInKg"],
   ["events", "tillage", "fertilizer", "burning", "photoList"],
   [],
 ];
 
-// Where a farmer finishes a practice.
 export default function Closure() {
   const { farmId, areaId, practiceId } = useLocalSearchParams<{
     farmId: string;
@@ -74,7 +72,6 @@ export default function Closure() {
       defaultValues: { finishedAt: new Date(), events: [], photoList: [] },
     });
 
-  // Going back never validates; going forward needs the current step valid.
   const goToStep = async (target: number) => {
     if (target > step && !(await trigger(STEP_FIELDS[step]))) return;
     setStep(target);

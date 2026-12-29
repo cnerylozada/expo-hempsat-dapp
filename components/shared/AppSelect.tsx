@@ -20,15 +20,12 @@ import {
 } from "@/components/ui/select";
 import { Text } from "@/components/ui/text";
 
-// Icons are not styled by NativeWind unless they opt in, same as gluestack does
-// for its own UIIcon in components/ui/button/index.tsx.
 export type AppSelectOption<T extends string> = {
   value: T;
   label: string;
 };
 
 export type AppSelectProps<T extends string> = {
-  /** Optional — leave it out when a shared heading above already labels the select. */
   label?: string;
   description?: string;
   options: AppSelectOption<T>[];

@@ -14,8 +14,6 @@ import {
 import { TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-// Icons are not styled by NativeWind unless they opt in, same as gluestack does
-// for its own UIIcon in components/ui/button/index.tsx.
 export const MAP_TYPES = ["standard", "satellite"] as const;
 export type MapType = (typeof MAP_TYPES)[number];
 
@@ -30,17 +28,14 @@ export type BoundaryDrawingPanelProps = {
   mapType: MapType;
   onCycleMapType: () => void;
   pointCount: number;
-  /** Raw m² — formatted here so the caller only ever deals in numbers. */
   areaInSquareMeters: number;
   canConfirm: boolean;
-  /** A polygon needs at least 3 points to enclose any area. */
   canFinish: boolean;
   onConfirm: () => void;
   onReset: () => void;
   onDone: () => void;
 };
 
-// "LABEL value" inline; `flex-1` keeps both stats aligned as two columns.
 const InfoItem = ({ label, value }: { label: string; value: string }) => (
   <Box className="flex-1 flex-row items-baseline gap-2">
     <Text size="2xs" className="uppercase tracking-wide text-muted-foreground">
@@ -52,12 +47,6 @@ const InfoItem = ({ label, value }: { label: string; value: string }) => (
   </Box>
 );
 
-/**
- * The floating bottom overlay for drawing a farm boundary: a map-type toggle,
- * a live point/area readout, and Confirm/Reset/Done. Presentational — the
- * caller owns the vertices and the map-type index; this only renders them
- * and forwards taps.
- */
 export const BoundaryDrawingPanel = ({
   mapType,
   onCycleMapType,

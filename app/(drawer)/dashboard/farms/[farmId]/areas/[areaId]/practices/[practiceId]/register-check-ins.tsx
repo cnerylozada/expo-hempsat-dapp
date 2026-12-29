@@ -8,8 +8,6 @@ import type { PracticeType } from "@/server/models/practices";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";
 
-// The check-in form of the practice's type. areaId, practiceId and type come
-// from the route.
 export default function RegisterCheckIns() {
   const { farmId, areaId, practiceId, type } = useLocalSearchParams<{
     farmId: string;

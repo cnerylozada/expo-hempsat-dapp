@@ -3,7 +3,6 @@ import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 
 export type StepperProps = {
-  // The description tells the farmer what the step is about.
   steps: { label: string; description: string }[];
   currentStep: number; // zero-based index of the active step
   onStepPress?: (index: number) => void;

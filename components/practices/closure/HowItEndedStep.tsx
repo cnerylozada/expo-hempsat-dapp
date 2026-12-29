@@ -19,7 +19,6 @@ export type HowItEndedStepProps = {
   setValue: UseFormSetValue<ClosureInput>;
 };
 
-// Step 1, "How it ended": when, why, and whether the crop was harvested.
 export const HowItEndedStep = ({ control, setValue }: HowItEndedStepProps) => {
   const harvested = useWatch({ control, name: "harvested" });
 

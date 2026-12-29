@@ -99,7 +99,6 @@ export const registerClosureInPractice = async (
     );
   }
   if (requestBody.fertilizer) {
-    // Only "other" sends the product name.
     const { fertilizer } = requestBody;
     formData.append(
       "fertilizer",
@@ -111,7 +110,6 @@ export const registerClosureInPractice = async (
     );
   }
   if (requestBody.burning) {
-    // Same as the fertilizer: "other" only says what it was for "other".
     const { burning } = requestBody;
     formData.append(
       "burning",

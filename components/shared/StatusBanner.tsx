@@ -9,8 +9,6 @@ import { Box } from "@/components/ui/box";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 
-// Icons are not styled by NativeWind unless they opt in, same as gluestack does
-// for its own UIIcon in components/ui/button/index.tsx.
 export type StatusBannerTheme = "success" | "warning" | "error";
 
 type IconName = LucideIcon;

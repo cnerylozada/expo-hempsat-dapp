@@ -15,14 +15,8 @@ export type PhotoGalleryProps = {
 // From this many photos on, a screen can show fewer than all of them.
 const MORE_THAN_FITS = 3;
 
-/**
- * A row of thumbnails that scrolls sideways. Tapping one opens it full screen,
- * where you can swipe between photos and zoom. With more than a few photos, a
- * caption under the row gives the total so you know there are more to scroll to.
- */
 export const PhotoGallery = ({ uris }: PhotoGalleryProps) => {
   const { top } = useSafeAreaInsets();
-  // Index of the photo open full screen, or null when the viewer is closed.
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (

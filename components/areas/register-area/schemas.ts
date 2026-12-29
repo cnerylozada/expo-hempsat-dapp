@@ -34,7 +34,6 @@ export const registerAreaSchema = z
       tillageTimesOptions.map((option) => option.value),
       { message: "Say how many times you plow or hoe" },
     ),
-    // Only asked when the soil is worked at all (tillageTimes above 0).
     tillageArea: z
       .enum(Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]])
       .optional(),
@@ -54,13 +53,11 @@ export const registerAreaSchema = z
     usedFertilizer: z.boolean({
       message: "Say whether you used chemical fertilizer",
     }),
-    // Only asked when usedFertilizer is true.
     fertilizerType: z
       .enum(
         Object.keys(FERTILIZER_TYPES) as [FertilizerType, ...FertilizerType[]],
       )
       .optional(),
-    // Only when the type is "other": the name of the product.
     fertilizerOther: z.string().optional(),
     fertilizerYearlyAmountInKg: z.number().optional(),
     irrigated: z.boolean({ message: "Say whether you water this area" }),

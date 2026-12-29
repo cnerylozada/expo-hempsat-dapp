@@ -25,7 +25,6 @@ export default function AreaPractices() {
 
   if (isLoading || isRefetching) return <LoadingScreen />;
 
-  // A practice with no finish date is still running; only one at a time.
   const hasActivePractice = data?.some((p) => p.finishedAt === null) ?? false;
 
   return (

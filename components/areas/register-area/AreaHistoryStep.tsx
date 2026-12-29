@@ -17,7 +17,6 @@ export type AreaHistoryStepProps = {
   control: Control<CreateAreaInput>;
 };
 
-// Step 3, "The last 3 years": what usually happened on the land before today.
 export function AreaHistoryStep({ control }: AreaHistoryStepProps) {
   const usedFertilizer = useWatch({ control, name: "usedFertilizer" });
   const fertilizerType = useWatch({ control, name: "fertilizerType" });

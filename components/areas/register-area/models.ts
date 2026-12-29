@@ -7,7 +7,6 @@ export const cropOptions = (Object.keys(CROPS) as Crop[]).map((crop) => ({
 
 export const MAX_AREA_PHOTOS = 4;
 
-// What the farmer usually does with crop leftovers after the harvest.
 export const RESIDUE_MANAGEMENT = {
   burned: "Burned them",
   removed: "Took them away",

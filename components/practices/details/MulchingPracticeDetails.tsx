@@ -35,7 +35,6 @@ const REMAINING_SENTENCES: Record<CoverageLevel, string> = {
   small_part: "Still covers a small part of the area",
 };
 
-// "other" is described in the farmer's own words.
 const getMaterialName = (
   material: MulchMaterial,
   materialOther: string | null,

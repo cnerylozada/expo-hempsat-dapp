@@ -8,7 +8,6 @@ import { Image } from "react-native";
 const PLACEHOLDER_IMAGE_URL =
   "https://ladymoonfarms.com/wp-content/uploads/2024/04/LMF-Marc-Laucks-Chambersburg-8216-sunrise-workers-standing-on-trailer-tractor6-1-scaled.jpg";
 
-// The whole card is a link to the farm, so the list only renders it.
 export const FarmCard = ({ farmItem }: { farmItem: IFarm }) => {
   const { id, name, country, address, parcelId } = farmItem;
   return (

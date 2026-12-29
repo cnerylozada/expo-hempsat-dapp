@@ -11,18 +11,14 @@ import type { PracticeType } from "@/server/models/practices";
 export type PracticeInfo = {
   id: PracticeType;
   name: string;
-  /** One line shown on the option card. */
   summary: string;
-  /** Everything the "what is this?" sheet shows. */
   info: {
     about: string;
     benefits: string[];
-    /** What the forms will ask: a label and a short hint of the answer. */
     asks: { label: string; value: string }[];
   };
 };
 
-// The life of a practice, for FlowProgress.
 export const PRACTICE_FLOW_STEPS: FlowStep[] = [
   {
     title: "Start",
@@ -41,13 +37,11 @@ export const PRACTICE_FLOW_STEPS: FlowStep[] = [
   },
 ];
 
-// What the farmer should know before starting a practice.
 export const PRACTICE_RULES = [
   "Only one practice at a time on each area.",
   "Once you sign it, the start of the practice can't be changed.",
 ];
 
-// Why the app offers only these practices, for WhyPracticesSheet.
 export const WHY_THESE_PRACTICES: {
   icon: LucideIcon;
   title: string;

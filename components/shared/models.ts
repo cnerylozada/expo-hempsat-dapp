@@ -31,8 +31,6 @@ export const PRACTICE_COLORS: Record<PracticeType, string> = {
   cover_crops: "#8FD9C4",
 };
 
-// How much of an area something touched: shared by a mulch's coverage and by
-// how much of an area is plowed or hoed.
 export const COVERAGE_LEVELS: Record<CoverageLevel, string> = {
   all: "All of it",
   about_half: "About half",

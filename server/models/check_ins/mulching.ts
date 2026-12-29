@@ -2,8 +2,6 @@ import type { RegisterMulchingCheckInInput } from "@/components/check-ins/mulchi
 import type { CoverageLevel } from "@/server/models/practices";
 import type { MulchMaterial } from "@/server/models/practices_type/mulching";
 
-// addedMulch, events and cropPlanted only decide what the form shows, and "None left" is
-// sent by leaving mulchRemaining out.
 export type CreateMulchingCheckInInput = Omit<
   RegisterMulchingCheckInInput,
   "addedMulch" | "events" | "cropPlanted" | "mulchRemaining"

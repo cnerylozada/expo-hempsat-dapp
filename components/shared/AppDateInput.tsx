@@ -16,13 +16,10 @@ export type AppDateInputProps = {
   description?: string;
   value: Date;
   onChange: (value: Date) => void;
-  /** Dates after this one can't be picked. */
   maximumDate?: Date;
   errorMessage?: string;
 };
 
-// A box showing the date that opens the system's own date picker, the same
-// component on both platforms.
 export function AppDateInput({
   label,
   description,

@@ -1,6 +1,7 @@
 import { FieldRow } from "@/components/shared/FieldRow";
 import {
   BASELINE_EVENTS,
+  BURN_MATERIALS,
   MATERIAL_SOURCES,
   MATERIAL_STATES,
   MULCH_MATERIALS,
@@ -15,7 +16,6 @@ import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
 import type { RegisterMulchingCheckInInput } from "./schemas";
 
-// Step 3, "Review": everything the farmer answered, before saving.
 export const ReviewStep = ({
   values,
 }: {
@@ -86,6 +86,16 @@ export const ReviewStep = ({
               ? values.fertilizer.other
               : FERTILIZER_TYPES[values.fertilizer.type]
           }, ${values.fertilizer.amountInKg} kg`}
+        />
+      )}
+      {values.burning && (
+        <FieldRow
+          label={BASELINE_EVENTS.burning}
+          value={`${formatDate(values.burning.at)}, ${
+            values.burning.material === "other"
+              ? values.burning.other
+              : BURN_MATERIALS[values.burning.material]
+          }, ${COVERAGE_LEVELS[values.burning.area]}`}
         />
       )}
     </Box>

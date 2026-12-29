@@ -1,5 +1,6 @@
 import { areaPhotoSchema } from "@/components/areas/register-area/schemas";
 import {
+  burningSchema,
   dayOf,
   eventsSchema,
   fertilizerSchema,
@@ -20,8 +21,6 @@ import type {
 } from "@/server/models/practices_type/mulching";
 import { z } from "zod";
 
-// Steps 1 and 2. The review adds nothing to the data. The keys are the ones the
-// backend takes; addedMulch and events only decide what the form shows.
 const ADDED_MULCH_REQUIRED = {
   mulchAddedAt: "Date is required",
   material: "Material is required",
@@ -43,7 +42,6 @@ export const registerMulchingCheckInSchema = z
       .min(1, "At least 1 photo is required")
       .max(MAX_MULCH_PHOTOS, `At most ${MAX_MULCH_PHOTOS} photos allowed`),
     addedMulch: z.boolean({ message: "Say if you added more mulch" }),
-    // The mulch added, only when addedMulch is true.
     mulchAddedAt: z.date().optional(),
     material: z
       .enum(Object.keys(MULCH_MATERIALS) as [MulchMaterial, ...MulchMaterial[]])
@@ -62,13 +60,12 @@ export const registerMulchingCheckInSchema = z
       .number()
       .positive("Amount must be greater than 0")
       .optional(),
-    // Only decides which groups the form shows, it is not sent.
     events: eventsSchema,
-    // cropPlanted only decides if plantedAt is asked, it is not sent.
     cropPlanted: z.boolean().optional(),
     plantedAt: z.date().optional(),
     tillage: tillageSchema.optional(),
     fertilizer: fertilizerSchema.optional(),
+    burning: burningSchema.optional(),
   })
   .superRefine((data, ctx) => {
     // Days are compared, not timestamps: the pickers set the time of day.
@@ -79,12 +76,12 @@ export const registerMulchingCheckInSchema = z
         message: "The check-in date can't be in the future",
       });
 
-    // Nothing can have happened after the check-in date.
     const happenedAt: [(string | number)[], Date | undefined][] = [
       [["mulchAddedAt"], data.addedMulch ? data.mulchAddedAt : undefined],
       [["plantedAt"], data.cropPlanted ? data.plantedAt : undefined],
       [["tillage", "at"], data.tillage?.at],
       [["fertilizer", "at"], data.fertilizer?.at],
+      [["burning", "at"], data.burning?.at],
     ];
     for (const [path, date] of happenedAt) {
       if (date && dayOf(date) > dayOf(data.checkedAt))
@@ -108,14 +105,12 @@ export const registerMulchingCheckInSchema = z
       if (data[key as keyof typeof ADDED_MULCH_REQUIRED] === undefined)
         ctx.addIssue({ code: "custom", path: [key], message });
     }
-    // Only "other" has to say what the material was.
     if (data.material === "other" && !data.materialOther?.trim())
       ctx.addIssue({
         code: "custom",
         path: ["materialOther"],
         message: "Say what the material was",
       });
-    // Only "brought in" has to say where the material came from.
     if (data.source === "brought_in" && !data.sourceDescription?.trim())
       ctx.addIssue({
         code: "custom",

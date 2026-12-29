@@ -39,7 +39,6 @@ export type SinceLastCheckInStepProps = {
 
 const EVENT_KEYS = Object.keys(BASELINE_EVENTS) as BaselineEvent[];
 
-// One event's questions. Only used here.
 const EventCard = ({
   title,
   children,
@@ -55,8 +54,6 @@ const EventCard = ({
   </FollowUpFields>
 );
 
-// Step 2, "Since last check-in + photos": what happened, each with a "When?",
-// then the photos of the area now.
 export const SinceLastCheckInStep = ({
   control,
   getValues,

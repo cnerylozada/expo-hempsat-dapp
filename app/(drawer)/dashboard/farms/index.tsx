@@ -28,7 +28,6 @@ export default function FarmsScreen() {
     () => getMyUser(token),
   );
 
-  // Only a user who passed the KYC (inquiryId set) can register a farm.
   const isVerified = !!user?.inquiryId;
 
   if (isLoading || isRefetching || isUserLoading) return <LoadingScreen />;

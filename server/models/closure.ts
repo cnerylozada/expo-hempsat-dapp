@@ -5,7 +5,6 @@ import type { TillagePractice } from "@/server/models/farms";
 import type { CoverageLevel, FertilizerType } from "@/server/models/practices";
 import type { BurnMaterial } from "@/server/models/practices_type/mulching";
 
-// harvested and events only decide what the form shows, they are not sent.
 export type CreateClosureInput = Omit<ClosureInput, "harvested" | "events">;
 
 // A closure is saved as the practice's last check-in, with its

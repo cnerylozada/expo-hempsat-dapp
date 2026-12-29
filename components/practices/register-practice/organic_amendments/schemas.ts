@@ -128,7 +128,6 @@ export const registerOrganicAmendmentsSchema = z
     (data) => data.amendmentType !== "other" || !!data.amendmentOther?.trim(),
     { path: ["amendmentOther"], message: "Say what it was" },
   )
-  // Only manure has to say which animals it came from.
   .refine((data) => data.amendmentType !== "manure" || !!data.manureAnimal, {
     path: ["manureAnimal"],
     message: "Which animals is required",

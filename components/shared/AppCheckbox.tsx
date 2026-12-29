@@ -11,8 +11,6 @@ export type AppCheckboxProps = {
 };
 
 // Meant for a flex-row flex-wrap parent: two per row, one if the label is long.
-// Same look as an AppRadioGroup option, with chip padding. Built from a Pressable because the
-// vendored gluestack checkbox needs lucide, which this project doesn't install.
 export function AppCheckbox({ label, value, onChange }: AppCheckboxProps) {
   return (
     <Pressable

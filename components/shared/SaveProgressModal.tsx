@@ -13,10 +13,8 @@ import { Spinner } from "@/components/ui/spinner";
 import { Text } from "@/components/ui/text";
 import { Check, Circle, X } from "lucide-react-native";
 
-// What every save goes through: the request, then the userOp.
 type SaveStep = "saving" | UserOpStep;
 
-// In the order they run.
 const SAVE_STEPS: Record<SaveStep, string> = {
   saving: "Save data",
   signing: "Sign transaction",
@@ -25,9 +23,7 @@ const SAVE_STEPS: Record<SaveStep, string> = {
 
 export type SaveProgressModalProps = {
   isOpen: boolean;
-  /** The running step. */
   currentStep: SaveStep;
-  /** Set when the current step failed. */
   error?: string | null;
 };
 

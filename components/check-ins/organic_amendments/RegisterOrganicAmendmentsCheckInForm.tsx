@@ -44,7 +44,6 @@ const STEPS = [
   },
 ];
 
-// What each step validates before "Next" moves on. The last step has no fields.
 const STEP_FIELDS: (keyof RegisterOrganicAmendmentsCheckInInput)[][] = [
   [
     "checkedAt",
@@ -84,7 +83,6 @@ export const RegisterOrganicAmendmentsCheckInForm = ({
       defaultValues: { checkedAt: new Date(), photoList: [], events: [] },
     });
 
-  // Going back never validates; going forward needs the current step valid.
   const goToStep = async (target: number) => {
     if (target > step && !(await trigger(STEP_FIELDS[step]))) return;
     setStep(target);

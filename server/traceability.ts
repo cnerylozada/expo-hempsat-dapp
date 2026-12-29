@@ -94,7 +94,6 @@ export const getNewRowCanonicalHash = async (
 const uuidToRecordId = (uuid: string) =>
   padHex(`0x${uuid.replaceAll("-", "")}`, { dir: "right", size: 32 });
 
-// The transaction that records a row's hash on chain, keyed by the row's id.
 export const prepareRecordHashTx = (id: string, canonicalHash: Hex) =>
   prepareContractCall({
     contract: farmRecordsContract,

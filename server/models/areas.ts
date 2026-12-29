@@ -42,7 +42,6 @@ export interface IRawDetailArea {
   created_at: string;
 }
 
-// Only the snake_case fields change; the single-word ones are the same.
 export interface IDetailArea extends Pick<
   IRawDetailArea,
   "id" | "name" | "description" | "boundaries" | "crop" | "irrigated"
