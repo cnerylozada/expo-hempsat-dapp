@@ -95,7 +95,8 @@ export const SinceLastCheckInStep = ({
         <View className="gap-1">
           <Text bold>Did any of these happen?</Text>
           <Text size="sm" className="text-muted-foreground">
-            Tap all that apply.
+            Since your last check-in, or since you started if you had none. Tap
+            all that apply.
           </Text>
         </View>
 
@@ -132,6 +133,7 @@ export const SinceLastCheckInStep = ({
             render={({ field: { value, onChange } }) => (
               <AppDateInput
                 label="When?"
+                description="If it was more than once, pick the last time."
                 value={value ?? new Date()}
                 onChange={onChange}
                 maximumDate={new Date()}
@@ -187,6 +189,7 @@ export const SinceLastCheckInStep = ({
             render={({ field: { value, onChange }, fieldState }) => (
               <AppChipGroup
                 label="Which one?"
+                description="If you used more than one, pick the one you used most."
                 options={fertilizerTypeOptions}
                 value={value}
                 onChange={onChange}
@@ -240,7 +243,7 @@ export const SinceLastCheckInStep = ({
           render={({ field: { value, onChange }, fieldState }) => (
             <AppChipGroup
               label="Is your crop planted now?"
-              description="Only asked while the crop isn't planted yet."
+              description="Skip this if you already gave us the planting date."
               options={plantedOptions}
               value={toYesNo(value)}
               onChange={(answer) => {
@@ -261,7 +264,8 @@ export const SinceLastCheckInStep = ({
               name="plantedAt"
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppDateInput
-                  label="Planted on"
+                  label="Planting date"
+                  description="The day you planted the crop you're growing now."
                   value={value ?? new Date()}
                   onChange={onChange}
                   maximumDate={new Date()}

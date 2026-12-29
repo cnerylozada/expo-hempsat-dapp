@@ -83,6 +83,7 @@ export const TheMulchTodayStep = ({
         render={({ field: { value, onChange } }) => (
           <AppDateInput
             label="Check-in date"
+            description="The day you looked at the mulch and took the photos."
             value={value}
             onChange={onChange}
             maximumDate={new Date()}
@@ -104,6 +105,7 @@ export const TheMulchTodayStep = ({
         render={({ field: { value, onChange }, fieldState }) => (
           <AppChipGroup
             label="How much of the area is still covered?"
+            description="Covered = the mulch still hides the soil."
             options={coverageLeftOptions}
             value={value}
             onChange={onChange}
@@ -119,6 +121,7 @@ export const TheMulchTodayStep = ({
           render={({ field: { value, onChange }, fieldState }) => (
             <AppChipGroup
               label="Did you add more mulch?"
+              description="Since your last check-in, or since you started if you had none."
               options={yesNoOptions}
               value={toYesNo(value)}
               onChange={(answer) => {
@@ -143,6 +146,7 @@ export const TheMulchTodayStep = ({
               render={({ field: { value, onChange } }) => (
                 <AppDateInput
                   label="When?"
+                  description="If it was more than once, pick the last time."
                   value={value ?? new Date()}
                   onChange={onChange}
                   maximumDate={new Date()}
@@ -155,7 +159,8 @@ export const TheMulchTodayStep = ({
               name="material"
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppChipGroup
-                  label="Material"
+                  label="What did you use as mulch?"
+                  description="If you mixed several, pick the main one."
                   options={materialOptions}
                   value={value}
                   onChange={onChange}
@@ -192,6 +197,7 @@ export const TheMulchTodayStep = ({
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppChipGroup
                   label="Fresh or dry?"
+                  description="Fresh = just cut and still green. It weighs more because it holds water."
                   options={materialStateOptions}
                   value={value}
                   onChange={onChange}
@@ -206,6 +212,7 @@ export const TheMulchTodayStep = ({
               render={({ field: { value, onChange }, fieldState }) => (
                 <AppChipGroup
                   label="Where did it come from?"
+                  description="Brought in = from outside your farm, bought or given to you."
                   options={materialSourceOptions}
                   value={value}
                   onChange={onChange}

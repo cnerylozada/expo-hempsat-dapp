@@ -40,7 +40,7 @@ const STEPS = [
   },
   {
     label: "Review",
-    description: "Check your answers. Once saved, they can't be changed.",
+    description: "Check your answers before you save.",
   },
 ];
 

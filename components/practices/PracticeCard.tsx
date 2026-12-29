@@ -1,12 +1,12 @@
-import { Icon } from "@/components/ui/icon";
-import { ChevronRight } from "lucide-react-native";
 import { PRACTICE_COLORS, TILLAGE_PRACTICES } from "@/components/shared/models";
 import { formatDate } from "@/components/shared/utils";
 import { Box } from "@/components/ui/box";
+import { Icon } from "@/components/ui/icon";
 import { Pressable } from "@/components/ui/pressable";
 import { Text } from "@/components/ui/text";
 import { CROPS } from "@/server/models/farms";
 import { IPracticeSummary } from "@/server/models/practices";
+import { ChevronRight } from "lucide-react-native";
 import { PracticeLabel } from "./PracticeLabel";
 import { PRACTICES } from "./utils";
 
@@ -24,19 +24,20 @@ export const PracticeCard = ({
   practiceSummary,
   onPress,
 }: PracticeCardProps) => {
-  const { type, startedAt, finishedAt, tillagePractice } = practiceSummary;
+  const { type, crop, startedAt, finishedAt, tillagePractice } =
+    practiceSummary;
   const practice = PRACTICES.find((p) => p.id === type);
   // A type the app doesn't know yet has nothing to draw.
   if (!practice) return null;
 
-  const crop = CROPS[practiceSummary.crop];
-  const period = `Practice started ${formatDate(startedAt)} · ${
-    finishedAt
-      ? `Practice finished ${formatDate(finishedAt)}`
-      : "Practice not finished yet"
-  }`;
-  const tillage = TILLAGE_PRACTICES[tillagePractice].label;
   const isActive = finishedAt === null;
+  const facts = [
+    { label: "Started", value: formatDate(startedAt) },
+    ...(finishedAt
+      ? [{ label: "Finished", value: formatDate(finishedAt) }]
+      : []),
+    { label: "Tillage", value: TILLAGE_PRACTICES[tillagePractice].label },
+  ];
 
   const content = (
     <>
@@ -59,17 +60,36 @@ export const PracticeCard = ({
         <Box className="flex-1 gap-3">
           <PracticeLabel name={practice.name} color={PRACTICE_COLORS[type]} />
 
-          <Box className="gap-1">
+          <Box>
+            <Text
+              size="2xs"
+              className="uppercase tracking-wide text-muted-foreground"
+            >
+              Crop
+            </Text>
             <Text
               size={isActive ? "2xl" : "xl"}
               bold
               className="text-foreground"
             >
-              {crop}
+              {CROPS[crop]}
             </Text>
-            <Text size="sm" className="text-muted-foreground">
-              {period} · {tillage}
-            </Text>
+          </Box>
+
+          <Box className="flex-row gap-4 border-t border-border pt-3">
+            {facts.map(({ label, value }) => (
+              <Box key={label} className="shrink gap-1">
+                <Text
+                  size="2xs"
+                  className="uppercase tracking-wide text-muted-foreground"
+                >
+                  {label}
+                </Text>
+                <Text size="sm" className="text-foreground">
+                  {value}
+                </Text>
+              </Box>
+            ))}
           </Box>
         </Box>
 
