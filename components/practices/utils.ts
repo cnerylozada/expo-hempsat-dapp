@@ -15,7 +15,6 @@ export type PracticeInfo = {
   summary: string;
   /** Everything the "what is this?" sheet shows. */
   info: {
-    title: string;
     about: string;
     benefits: string[];
     /** What the forms will ask: a label and a short hint of the answer. */
@@ -85,7 +84,6 @@ export const PRACTICES: PracticeInfo[] = [
     summary:
       "Cover the soil with residue, straw or leaves instead of burning them.",
     info: {
-      title: "Mulch & keep crop residue",
       about:
         "You cover bare soil with crop residue, straw or leaves, and you keep your residue instead of burning it. The cover keeps water in, holds the soil in place and slowly feeds it.",
       benefits: [
@@ -107,7 +105,6 @@ export const PRACTICES: PracticeInfo[] = [
     summary:
       "Feed the soil with compost or manure instead of chemical fertilizer.",
     info: {
-      title: "Compost & manure",
       about:
         "You spread compost or manure on the soil. It feeds the soil and replaces part of your chemical fertilizer.",
       benefits: [
@@ -128,7 +125,6 @@ export const PRACTICES: PracticeInfo[] = [
     name: "Cover crops & beans",
     summary: "Grow beans, clover or other plants between or with your crops.",
     info: {
-      title: "Cover crops & beans",
       about:
         "You grow beans, clover or other plants between harvests or alongside your crop. Their roots and leaves protect and feed the soil.",
       benefits: [

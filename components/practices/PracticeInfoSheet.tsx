@@ -39,15 +39,13 @@ export const PracticeInfoSheet = ({
           <PracticeLabel
             name={practice.name}
             color={PRACTICE_COLORS[practice.id]}
+            size="lg"
           />
           <Pressable onPress={onClose} hitSlop={8}>
             <Icon as={X} size="lg" className="text-muted-foreground" />
           </Pressable>
         </Box>
 
-        <Text size="xl" bold className="text-foreground">
-          {practice.info.title}
-        </Text>
         <Text className="text-muted-foreground">{practice.info.about}</Text>
 
         <InstructionsCard

@@ -23,7 +23,7 @@ export const MOISTURES: Record<Moisture, string> = {
   dry: "Dry",
 };
 
-export const MAX_AMENDMENT_PHOTOS = 10;
+export const MAX_AMENDMENT_PHOTOS = 4;
 
 export const amendmentTypeOptions = (
   Object.keys(AMENDMENT_TYPES) as AmendmentType[]

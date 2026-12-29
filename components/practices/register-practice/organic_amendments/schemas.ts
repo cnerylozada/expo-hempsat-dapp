@@ -3,6 +3,7 @@ import { COVERAGE_LEVELS, FERTILIZER_TYPES } from "@/components/shared/models";
 import {
   BASELINE_EVENTS,
   type BaselineEvent,
+  BURN_MATERIALS,
   MATERIAL_SOURCES,
   tillageTimes,
 } from "@/components/practices/register-practice/mulching/models";
@@ -11,7 +12,10 @@ import {
   type CoverageLevel,
   type FertilizerType,
 } from "@/server/models/practices";
-import type { MaterialSource } from "@/server/models/practices_type/mulching";
+import type {
+  BurnMaterial,
+  MaterialSource,
+} from "@/server/models/practices_type/mulching";
 import type {
   AmendmentType,
   ManureAnimal,
@@ -102,6 +106,23 @@ export const registerOrganicAmendmentsSchema = z
         ),
       })
       .optional(),
+    burning: z
+      .object({
+        material: z.enum(
+          Object.keys(BURN_MATERIALS) as [BurnMaterial, ...BurnMaterial[]],
+          { message: "What you burned is required" },
+        ),
+        other: z.string().optional(),
+        area: z.enum(
+          Object.keys(COVERAGE_LEVELS) as [CoverageLevel, ...CoverageLevel[]],
+          { message: "How much of the area is required" },
+        ),
+      })
+      .refine((data) => data.material !== "other" || !!data.other?.trim(), {
+        path: ["other"],
+        message: "Say what you burned",
+      })
+      .optional(),
   })
   .refine(
     (data) => data.amendmentType !== "other" || !!data.amendmentOther?.trim(),
@@ -113,13 +134,32 @@ export const registerOrganicAmendmentsSchema = z
     message: "Which animals is required",
   })
   .refine(
-    (data) => data.manureAnimal !== "other" || !!data.manureAnimalOther?.trim(),
+    (data) =>
+      data.amendmentType !== "manure" ||
+      data.manureAnimal !== "other" ||
+      !!data.manureAnimalOther?.trim(),
     { path: ["manureAnimalOther"], message: "Say which animal it was" },
   )
   .refine(
     (data) => data.source !== "brought_in" || !!data.sourceDescription?.trim(),
     { path: ["sourceDescription"], message: "Say where it came from" },
-  );
+  )
+  // A ticked event needs its answers. The error goes on its first question.
+  .refine((data) => !data.baselineEvents.includes("tillage") || data.tillage, {
+    path: ["tillage", "times"],
+    message: "How many times is required",
+  })
+  .refine(
+    (data) => !data.baselineEvents.includes("fertilizer") || data.fertilizer,
+    {
+      path: ["fertilizer", "type"],
+      message: "Which fertilizer is required",
+    },
+  )
+  .refine((data) => !data.baselineEvents.includes("burning") || data.burning, {
+    path: ["burning", "material"],
+    message: "What you burned is required",
+  });
 
 export type RegisterOrganicAmendmentsInput = z.infer<
   typeof registerOrganicAmendmentsSchema

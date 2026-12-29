@@ -96,6 +96,17 @@ export const registerOrganicAmendmentsPracticeInArea = async (
       }),
     );
   }
+  if (requestBody.burning) {
+    // Same as the fertilizer: only "other" says what was burned.
+    const { burning } = requestBody;
+    formData.append(
+      "burning",
+      JSON.stringify({
+        ...burning,
+        other: burning.material === "other" ? burning.other : undefined,
+      }),
+    );
+  }
 
   appendPhotos(
     formData,

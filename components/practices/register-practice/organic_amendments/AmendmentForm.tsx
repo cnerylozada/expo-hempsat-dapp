@@ -16,10 +16,6 @@ import {
   useWatch,
   type UseFormGetValues,
 } from "react-hook-form";
-import { Box } from "@/components/ui/box";
-import { Icon } from "@/components/ui/icon";
-import { Text } from "@/components/ui/text";
-import { Info } from "lucide-react-native";
 import { View } from "react-native";
 import {
   amendmentTypeOptions,
@@ -55,7 +51,8 @@ export const AmendmentForm = ({
         name="startedAt"
         render={({ field: { value, onChange } }) => (
           <AppDateInput
-            label="Date applied"
+            label="When did you apply it?"
+            description="This season. It can be before or after planting."
             value={value}
             onChange={onChange}
             maximumDate={new Date()}
@@ -70,7 +67,7 @@ export const AmendmentForm = ({
           <View className="gap-3">
             <AppChipGroup
               label="What did you apply?"
-              description={"Picking \u201cOther\u201d asks you what it was."}
+              description="Compost = plant or animal waste that has already rotted down. If you mixed several, pick the main one."
               options={amendmentTypeOptions}
               value={value}
               onChange={onChange}
@@ -87,7 +84,7 @@ export const AmendmentForm = ({
                   }) => (
                     <AppChipGroup
                       label="From which animals?"
-                      description="Only asked for manure. Each one feeds the soil differently."
+                      description="If it came from several, pick the main one."
                       options={manureAnimalOptions}
                       value={value}
                       onChange={onChange}
@@ -149,7 +146,7 @@ export const AmendmentForm = ({
         render={({ field: { value, onChange }, fieldState: { error } }) => (
           <AppChipGroup
             label="Wet or dry?"
-            description="Fresh manure is mostly water."
+            description="Wet = fresh or still moist. It weighs more because it holds water."
             options={moistureOptions}
             value={value}
             onChange={onChange}
@@ -165,6 +162,7 @@ export const AmendmentForm = ({
           <View className="gap-3">
             <AppChipGroup
               label="Where did it come from?"
+              description="Brought in = from outside your farm, bought or given to you."
               options={materialSourceOptions}
               value={value}
               onChange={onChange}
@@ -226,13 +224,6 @@ export const AmendmentForm = ({
           />
         )}
       />
-
-      <Box className="flex-row items-start gap-3 rounded-xl border border-border bg-card p-3">
-        <Icon as={Info} size="md" className="text-muted-foreground" />
-        <Text size="sm" className="flex-1 text-muted-foreground">
-          Dug it into the soil? Report it as plowing or hoeing in the next step.
-        </Text>
-      </Box>
 
       <PhotoListField
         label="Photos of what you applied"
