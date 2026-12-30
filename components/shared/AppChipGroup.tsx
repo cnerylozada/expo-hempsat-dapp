@@ -12,6 +12,7 @@ import { Text } from "@/components/ui/text";
 export type AppChipOption<T extends string | number> = {
   value: T;
   label: string;
+  disabled?: boolean;
 };
 
 export type AppChipGroupProps<T extends string | number> = {
@@ -57,14 +58,18 @@ export function AppChipGroup<T extends string | number>({
             <Pressable
               key={String(option.value)}
               onPress={() => onChange(option.value)}
+              disabled={option.disabled}
               hitSlop={4} // half the gap: easy to tap without overlapping
               accessibilityRole="radio"
-              accessibilityState={{ checked: isSelected }}
+              accessibilityState={{
+                checked: isSelected,
+                disabled: option.disabled,
+              }}
               className={`rounded-full border px-3 py-2 active:opacity-70 ${
                 isSelected
                   ? "border-primary bg-primary/10"
                   : "border-border bg-card"
-              }`}
+              } ${option.disabled ? "opacity-50" : ""}`}
             >
               <Text
                 bold={isSelected}

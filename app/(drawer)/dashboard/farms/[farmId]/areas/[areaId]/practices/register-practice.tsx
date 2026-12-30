@@ -1,3 +1,4 @@
+import { RegisterCoverCropsForm } from "@/components/practices/register-practice/cover_crops/RegisterCoverCropsForm";
 import { RegisterOrganicAmendmentsForm } from "@/components/practices/register-practice/organic_amendments/RegisterOrganicAmendmentsForm";
 import { RegisterMulchingForm } from "@/components/practices/register-practice/mulching/RegisterMulchingForm";
 import { PracticeLabel } from "@/components/practices/PracticeLabel";
@@ -30,6 +31,9 @@ export default function RegisterPractice() {
         )}
         {type === "organic_amendments" && (
           <RegisterOrganicAmendmentsForm farmId={farmId} areaId={areaId} />
+        )}
+        {type === "cover_crops" && (
+          <RegisterCoverCropsForm farmId={farmId} areaId={areaId} />
         )}
       </View>
     </ScreenLayout>

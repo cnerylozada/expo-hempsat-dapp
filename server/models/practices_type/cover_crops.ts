@@ -1,4 +1,4 @@
-import type { CreateOrganicAmendmentsInput } from "@/server/models/practices_type/organic_amendments";
+import type { RegisterCoverCropsInput } from "@/components/practices/register-practice/cover_crops/schemas";
 
 export type CoverCropSpecies =
   | "common_beans"
@@ -21,18 +21,7 @@ export type CoverCropSpecies =
 
 export type SowingPattern = "alone" | "with_main_crop";
 
-export type CreateCoverCropsInput = Pick<
-  CreateOrganicAmendmentsInput,
-  | "crop"
-  | "plantedAt" // required when sowingPattern is "with_main_crop"
-  | "startedAt"
-  | "coverage"
-  | "tillage"
-  | "fertilizer"
-  | "burning"
-  | "photoList"
-> & {
-  species: CoverCropSpecies[];
-  speciesOther?: string; // only when species has "other_legume" or "other"
-  sowingPattern: SowingPattern;
-};
+export type CreateCoverCropsInput = Omit<
+  RegisterCoverCropsInput,
+  "baselineEvents"
+>;
