@@ -59,7 +59,8 @@
       ],
       "expo-web-browser",
       "expo-secure-store",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "./plugins/withMlkitDependencies"
     ],
     "experiments": {
       "typedRoutes": true,
