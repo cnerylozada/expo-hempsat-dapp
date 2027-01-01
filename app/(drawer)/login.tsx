@@ -1,3 +1,4 @@
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Box } from "@/components/ui/box";
 import { Icon } from "@/components/ui/icon";
@@ -12,17 +13,18 @@ import { useAuth } from "@/providers/AuthProvider";
 import { Leaf } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
-import { ConnectButton, useActiveWallet, useDisconnect } from "thirdweb/react";
+import { ConnectButton, useDisconnect } from "thirdweb/react";
 import type { Wallet } from "thirdweb/wallets";
 
 export default function LoginScreen() {
-  const wallet = useActiveWallet();
   const { disconnect } = useDisconnect();
   const { onSignIn } = useAuth();
   const [error, setError] = useState<string | null>(null);
+  const [isSigning, setIsSigning] = useState(false);
 
   const handleSignIn = async (activeWallet: Wallet) => {
     setError(null);
+    setIsSigning(true);
     try {
       const smartAccount = activeWallet.getAccount();
       const signerAccount = activeWallet.getAdminAccount?.();
@@ -33,7 +35,6 @@ export default function LoginScreen() {
       const message = `HempSat sign in\ndeadline:${deadline}`;
       const signature = await signerAccount.signMessage({ message });
 
-      console.log("LoginScreen handleSignIn", signature);
       await onSignIn(
         signerAccount.address,
         smartAccount.address,
@@ -41,13 +42,16 @@ export default function LoginScreen() {
         signature,
       );
     } catch (err) {
-      console.error("LoginScreen sign-in error...", err);
       disconnect(activeWallet);
-      setError("We couldn't sign you in. Please try again.");
+      setError(
+        `We couldn't sign you in: ${(err as Error).message}. Please try again.`,
+      );
+    } finally {
+      setIsSigning(false);
     }
   };
 
-  console.log("LoginScreen wallet", wallet?.getAdminAccount?.());
+  if (isSigning) return <LoadingScreen />;
 
   return (
     <View className="flex-1 justify-center gap-6 px-6">

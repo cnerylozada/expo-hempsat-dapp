@@ -56,7 +56,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     message: string,
     signature: string,
   ) => {
-    console.log("AuthProvider onSignIn");
     const requestBody = {
       wallet,
       smartAccount,
