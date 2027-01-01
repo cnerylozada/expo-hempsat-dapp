@@ -1,3 +1,4 @@
+import { LoadingScreen } from "@/components/LoadingScreen";
 import { StatusBanner } from "@/components/shared/StatusBanner";
 import { Box } from "@/components/ui/box";
 import { Icon } from "@/components/ui/icon";
@@ -9,15 +10,15 @@ import {
   thirdwebWallets,
 } from "@/libs/thirdweb";
 import { useAuth } from "@/providers/AuthProvider";
-import { Leaf, LogIn, RefreshCw } from "lucide-react-native";
+import { Leaf } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
-import { ConnectButton, useActiveWallet } from "thirdweb/react";
+import { ConnectButton, useDisconnect } from "thirdweb/react";
 import type { Wallet } from "thirdweb/wallets";
 
 export default function LoginScreen() {
-  const wallet = useActiveWallet();
-  const { isAuthenticated, onSignIn } = useAuth();
+  const { disconnect } = useDisconnect();
+  const { onSignIn } = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [isSigning, setIsSigning] = useState(false);
 
@@ -33,6 +34,7 @@ export default function LoginScreen() {
       const deadline = Math.floor(Date.now() / 1000) + 60;
       const message = `HempSat sign in\ndeadline:${deadline}`;
       const signature = await signerAccount.signMessage({ message });
+
       await onSignIn(
         signerAccount.address,
         smartAccount.address,
@@ -40,12 +42,16 @@ export default function LoginScreen() {
         signature,
       );
     } catch (err) {
-      console.error("LoginScreen sign-in error...", err);
-      setError(`${(err as Error).message}. Please retry.`);
+      disconnect(activeWallet);
+      setError(
+        `We couldn't sign you in: ${(err as Error).message}. Please try again.`,
+      );
     } finally {
       setIsSigning(false);
     }
   };
+
+  if (isSigning) return <LoadingScreen />;
 
   return (
     <View className="flex-1 justify-center gap-6 px-6">
@@ -54,28 +60,6 @@ export default function LoginScreen() {
           theme="error"
           title="Sign-in failed"
           description={error}
-          action={
-            wallet
-              ? {
-                  icon: RefreshCw,
-                  label: isSigning ? "Signing in..." : "Retry",
-                  onPress: () => !isSigning && handleSignIn(wallet),
-                }
-              : undefined
-          }
-        />
-      )}
-
-      {!error && wallet && !isAuthenticated && (
-        <StatusBanner
-          theme="warning"
-          title="Wallet connected"
-          description="Sign in to continue."
-          action={{
-            icon: LogIn,
-            label: isSigning ? "Signing in..." : "Sign in",
-            onPress: () => !isSigning && handleSignIn(wallet),
-          }}
         />
       )}
 
@@ -87,11 +71,11 @@ export default function LoginScreen() {
 
           <Box className="items-center gap-1">
             <Text size="2xl" bold className="text-foreground">
-              Welcome Back!
+              Welcome to hempsat
             </Text>
             <Text size="sm" className="text-center text-muted-foreground">
-              Register your farm, map your fields and record regenerative
-              practices like mulching, signed with your wallet.
+              Register your farm, map your areas and keep a trusted record of
+              how you care for your soil.
             </Text>
           </Box>
         </Box>
@@ -104,6 +88,7 @@ export default function LoginScreen() {
             chain={appChain}
             accountAbstraction={smartAccountOptions}
             autoConnect={false}
+            connectButton={{ label: "Continue with Google" }}
             onConnect={handleSignIn}
           />
         </Box>
