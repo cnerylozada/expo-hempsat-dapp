@@ -56,7 +56,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     message: string,
     signature: string,
   ) => {
-    setIsLoading(true);
+    console.log("AuthProvider onSignIn");
     const requestBody = {
       wallet,
       smartAccount,
@@ -64,14 +64,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       signature,
     };
 
-    try {
-      const newToken = await signIn(requestBody);
-      await SecureStore.setItemAsync(KEYS.jwt, newToken);
-      setToken(newToken);
-      router.replace("/(drawer)/dashboard");
-    } finally {
-      setIsLoading(false);
-    }
+    const newToken = await signIn(requestBody);
+    await SecureStore.setItemAsync(KEYS.jwt, newToken);
+    setToken(newToken);
+    router.replace("/(drawer)/dashboard");
   };
 
   const onSignOut = async () => {
